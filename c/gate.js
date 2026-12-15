@@ -12,3 +12,10 @@
   }
   document.addEventListener('click', gate, true);
 })();
+
+/* «اشتري الآن»: add to the cart, then go straight to checkout. */
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-buy]');
+  if (!b) return;
+  setTimeout(function(){ location.href = 'checkout.html'; }, 120);
+});
