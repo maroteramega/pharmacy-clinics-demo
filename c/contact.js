@@ -47,7 +47,23 @@
     if (foot && !foot.querySelector('.ct-row')){
       var row = el('<div class="ct-row">'+btn('wa','واتساب',wa)+btn('fb','فيسبوك',fb)+'</div>');
       foot.appendChild(row);
-      if (addr) foot.appendChild(el('<p class="ct-soon" style="margin:8px 0 0">'+addr+'</p>'));
+    }
+
+    if (addr){
+      var col = document.querySelector('footer .foot-grid > div') || document.querySelector('footer');
+      if (col && !col.querySelector('.ct-addr')){
+        var h4 = col.querySelector('h4');
+        var p = el('<p class="ct-addr" style="margin:6px 0 0">العنوان: '+addr+'</p>');
+        if (h4 && h4.nextSibling) col.insertBefore(p, h4.nextSibling); else col.appendChild(p);
+      }
+    }
+
+    var mapEl = document.querySelector('footer .map');
+    if (mapEl && map){
+      var a = document.createElement('a');
+      a.className = 'map'; a.href = map; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'افتح الموقع على الخريطة'; a.style.textDecoration = 'none';
+      mapEl.replaceWith(a);
     }
 
     var fab = el('<button class="ct-fab" type="button" aria-label="تواصل وموقع الصيدلية" aria-expanded="false">'+ico('more')+'</button>');

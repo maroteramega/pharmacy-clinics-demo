@@ -5,6 +5,6 @@ window.SITE_CONTACT = window.SITE_CONTACT || {
   phone: null,
   whatsapp: null,
   facebook: 'https://www.facebook.com/dr.mohamed.morsy.pharmacy',
-  address: null,
-  mapUrl: null
+  address: 'إسكو، بلقس، قليوب، القليوبية',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=30.15920,31.28138'
 };
