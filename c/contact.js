@@ -18,6 +18,9 @@
   + '.ct-btn.pin{color:var(--accent-line-4);border-color:var(--accent-line-3)}'
   + '.ct-btn[aria-disabled="true"]{opacity:.55;color:var(--mut);border-style:dashed}'
   + '.ct-soon{font-size:11.5px;color:var(--mut)}'
+  + '.ct-qr{display:flex;align-items:center;gap:12px;margin-top:14px}'
+  + '.ct-qr img{width:96px;height:96px;display:block;background:#fff;border-radius:10px;padding:6px;flex:none}'
+  + '.ct-qr span{font-size:12px;line-height:1.55;color:var(--mut);max-width:130px}'
   + '.ct-fab{transition:opacity .16s ease,transform .16s ease}'
   + '.ct-fab.ct-hide{opacity:0;transform:translateY(6px);pointer-events:none}'
   + '.ct-fab{position:fixed;inset-inline-start:14px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:16px;border:1px solid var(--accent-line-3);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer}'
@@ -80,6 +83,17 @@
     document.addEventListener('click', function(e){ if (menu.classList.contains('on') && !menu.contains(e.target) && e.target!==fab) close(); });
     document.addEventListener('keydown', function(e){ if (e.key==='Escape') close(); });
     menu.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
+
+    var host = null;
+    var cols = document.querySelectorAll('footer .foot-grid > div');
+    for (var i=0;i<cols.length;i++){
+      var hh = cols[i].querySelector('h4');
+      if (hh && /تواصل/.test(hh.textContent)) { host = cols[i]; break; }
+    }
+    if (!host) host = document.querySelector('footer .foot-grid > div') || document.querySelector('footer');
+    if (host && !host.querySelector('.ct-qr')){
+      host.appendChild(el('<div class="ct-qr"><img src="../assets/qr-site.png" width="96" height="96" alt="كود QR لفتح موقع الصيدلية على التليفون" loading="lazy"><span>امسح الكود لفتح الموقع على تليفونك</span></div>'));
+    }
 
     if (foot && 'IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
