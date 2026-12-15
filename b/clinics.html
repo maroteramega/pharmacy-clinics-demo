@@ -316,6 +316,7 @@ $('send').onclick = async () => {
     note: $('note').value.trim(), createdAt: serverTimestamp()
   };
   try {
+    try { await setDoc(doc(db,'customers',phone), { name, phone }, { merge:true }); } catch(e){}
     const ref = await addDoc(collection(db,'bookings'), booking);
     try { await setDoc(doc(db,'lookups', phone + '_' + code), {phone, code, kind:'booking', refId: ref.id, createdAt: serverTimestamp()}); } catch(e){}
     try {

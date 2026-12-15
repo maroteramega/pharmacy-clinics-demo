@@ -336,6 +336,7 @@ $('send').onclick = async () => {
   if (receiptB64) { order.receiptBase64 = receiptB64; order.receiptKB = receiptKB; }
   if (rxB64) { order.prescriptionBase64 = rxB64; order.prescriptionKB = rxKB; }
   try {
+    try { await setDoc(doc(db,'customers',phone), { name, phone }, { merge:true }); } catch(e){}
     const ref = await addDoc(collection(db,'orders'), order);
     try { await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() }); } catch(e){}
     try {
