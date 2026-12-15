@@ -145,7 +145,7 @@ tr:last-child td{border-bottom:0}
 
 <script type="module">
 import { auth, db, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-         doc, getDoc, getDocs, setDoc, addDoc, updateDoc, collection, query, orderBy, limit, serverTimestamp } from './app-live.js';
+         doc, getDoc, getDocs, setDoc, addDoc, updateDoc, collection, query, orderBy, serverTimestamp } from './app-live.js';
 
 const $ = id => document.getElementById(id);
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
@@ -216,14 +216,14 @@ async function loadAll(){
 
 async function loadOrders(){
   try {
-    const snap = await getDocs(query(collection(db,'orders'), orderBy('createdAt','desc'), limit(50)));
+    const snap = await getDocs(query(collection(db,'orders'), orderBy('createdAt','desc')));
     ORDERS = snap.docs.map(d=>({id:d.id, ...d.data()}));
   } catch(e) { ORDERS = []; toast('مش قادرين نجيب الطلبات', true); }
   renderOrders();
 }
 async function loadBookings(){
   try {
-    const snap = await getDocs(query(collection(db,'bookings'), orderBy('createdAt','desc'), limit(50)));
+    const snap = await getDocs(query(collection(db,'bookings'), orderBy('createdAt','desc')));
     BOOKINGS = snap.docs.map(d=>({id:d.id, ...d.data()}));
   } catch(e) { BOOKINGS = []; }
   renderBookings();
