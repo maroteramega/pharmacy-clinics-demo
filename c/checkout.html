@@ -43,6 +43,9 @@ h1{font-size:22px;margin:0 0 4px;font-weight:800}
 .vc-num{font-size:24px;font-weight:800;letter-spacing:1.5px;color:var(--accent);direction:ltr;margin:2px 0 10px}
 .vc-copy{min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--accent-line-3);background:var(--accent-soft);color:var(--accent-tint);font-weight:700;font-size:13.5px}
 .vc-hint{margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.5}
+.up-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:13px;border:1px solid var(--accent-line-3);background:var(--accent-soft);color:var(--accent-tint);font-weight:700;font-size:14px;cursor:pointer}
+.up-btn svg{width:18px;height:18px;flex:none}
+.up-name{display:block;margin-top:8px;font-size:12.5px;color:var(--mut);direction:ltr;text-align:center;word-break:break-all}
 .deliv{display:flex;flex-direction:column;gap:2px;border:1px solid var(--accent-line-3);background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .deliv b{color:var(--accent);font-size:14px}
 .deliv span{color:var(--mut);font-size:12.5px;line-height:1.5}
@@ -141,8 +144,10 @@ textarea{min-height:76px;padding:10px 12px}
           <p class="vc-hint">حوّل مبلغ الطلب على الرقم ده، وبعدها ارفع صورة التحويل تحت.</p>
         </div>
         <div class="up" style="margin-top:12px">
-          <label for="receipt">صورة التحويل</label>
-          <input id="receipt" type="file" accept="image/*">
+          <label for="receipt" style="display:block;margin-bottom:8px">صورة التحويل</label>
+          <input id="receipt" type="file" accept="image/*" hidden>
+          <label for="receipt" class="up-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> ارفع صورة التحويل</label>
+          <span class="up-name" id="receiptName">مفيش صورة مختارة</span>
           <p class="hint">صورة واضحة للتحويل. أقصى حجم 5 ميجابايت.</p>
           <p class="err" id="errReceipt"></p>
           <img id="receiptPrev" alt="" style="display:none">
@@ -345,10 +350,11 @@ $('receipt').onchange = e => {
   const f = e.target.files && e.target.files[0];
   $('errReceipt').classList.remove('on');
   receiptUrl = '';
-  if (!f) { receiptFile=null; return; }
+  if (!f) { receiptFile=null; const nm=$('receiptName'); if(nm) nm.textContent='مفيش صورة مختارة'; return; }
   if (!/^image\//.test(f.type)) { receiptFile=null; $('errReceipt').textContent='لازم تكون صورة.'; $('errReceipt').classList.add('on'); return; }
   if (f.size > 5*1024*1024) { receiptFile=null; $('errReceipt').textContent='الصورة أكبر من 5 ميجابايت.'; $('errReceipt').classList.add('on'); return; }
   receiptFile = f;
+  const nm = $('receiptName'); if (nm) nm.textContent = f.name;
   const prev = $('receiptPrev'); prev.src = URL.createObjectURL(f); prev.style.display='block';
 };
 
