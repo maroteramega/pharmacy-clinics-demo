@@ -83,6 +83,9 @@ h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
 .card .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:14.5px;margin:0;font-weight:700;line-height:1.45}
 .card .desc{font-size:12.5px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.tile{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 100% at 30% 0%,var(--surf2) 0%,var(--surf) 60%,var(--bg) 100%);color:var(--accent-tint)}
+.tile svg{width:46%;height:46%;opacity:.9}
+.sthumb .tile svg{width:52%;height:52%}
 .card .price{font-weight:800;color:var(--txt-3);font-size:15px}
 .card .row{display:flex;align-items:center;gap:6px;margin-top:auto;min-width:0;flex-wrap:wrap}
 .card .row .price{flex:1 0 100%;margin:0 0 2px;min-width:0}
@@ -282,6 +285,22 @@ if (window.SITE_DATA && window.SITE_DATA.products && window.SITE_DATA.products.l
 let PRODUCTS = FALLBACK.slice();
 let state = { cat:'الكل', q:'' };
 
+
+const CAT_ICON = {
+  'أدوية':'<path d="M8 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M5 11h14"/>',
+  'فيتامينات':'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+  'عناية بالشعر':'<path d="M9 3h6v3l1.6 2.4A4 4 0 0 1 17 10.5V20a1 1 0 0 1-1 1h-1V11h-2v10H8V11H7v10H6a1 1 0 0 1-1-1v-9.5a4 4 0 0 1 .4-2.1L7 6V3Z"/>',
+  'عناية بالبشرة':'<rect x="7" y="9" width="10" height="12" rx="3"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+  'مستحضرات تجميل':'<path d="M9 9h6v11H9z"/><path d="M10.5 9V5h3v4"/><path d="M8 20h8"/>',
+  'الأم والطفل':'<circle cx="12" cy="9" r="4"/><path d="M5 21c0-4 3.1-6.5 7-6.5S19 17 19 21"/>',
+  'عناية شخصية':'<path d="M7 8h10l-1 13H8L7 8Z"/><path d="M9 8V5h6v3"/>',
+  'مستلزمات طبية':'<path d="M4 12h4l2-4 3 8 2-4h5"/>'
+};
+function tile(p){
+  const ic = CAT_ICON[p.cat] || CAT_ICON['أدوية'];
+  return `<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic}</svg></div>`;
+}
+
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 const el = id => document.getElementById(id);
 
@@ -298,8 +317,7 @@ function render(){
     return okCat && okQ;
   });
   el('grid').innerHTML = list.length ? list.map(p=>{
-    const img = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
-      : `<div class="ph">${(p.name||'?').trim().charAt(0)}<small>صورة المنتج قريبًا</small></div>`;
+    const img = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : tile(p);
     return `<article class="card">
       <div class="thumb">${p.rx?'<span class="tag rx">بروشتة</span>':''}${img}${p.stock===false?'<div class="oos">غير متوفر</div>':''}</div>
       <div class="body">
@@ -317,7 +335,7 @@ function render(){
 
 
 function scard(p, offer){
-  const img = p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.name||'?').trim().charAt(0);
+  const img = p.image ? `<img src="${p.image}" alt="${p.name}">` : tile(p);
   return `<article class="scard">
     <div class="sthumb">${offer?'<span class="offer-tag">عرض</span>':''}${img}</div>
     <div class="sb"><p class="sn">${p.name||''}</p><p class="sp">${money(p.price)}</p>
@@ -362,5 +380,7 @@ function setup3d(){
   }catch(e){ /* keep the built-in demo list if the network or rules refuse */ }
 })();
 </script>
+<script src="../data/contact.js"></script>
+<script src="contact.js" defer></script>
 </body>
 </html>
