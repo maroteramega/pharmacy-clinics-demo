@@ -116,6 +116,18 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
   .card:hover{transform:none}
 }
 
+
+.strip-row{display:flex;gap:12px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.strip-row::-webkit-scrollbar{display:none}
+.scard{flex:0 0 168px;background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.scard .sthumb{aspect-ratio:1/.8;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:24px;overflow:hidden;position:relative}
+.scard .sthumb img{width:100%;height:100%;object-fit:cover}
+.scard .sb{padding:9px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.scard .sn{font-size:12.5px;font-weight:700;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.scard .sp{font-size:13px;font-weight:800;color:var(--accent);margin:0}
+.scard button{margin-top:auto;min-height:34px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-line-3);color:var(--accent);font-weight:700;font-size:11.5px}
+.strip-note{color:var(--mut-2);font-size:11px;margin:-6px 0 10px}
+.offer-tag{position:absolute;top:7px;inset-inline-start:7px;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--rx-bg);border:1px solid var(--rx-line);color:var(--rx-txt)}
 </style>
 </head>
 <body>
@@ -163,6 +175,18 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
     </div>
   </section>
 
+
+  <section class="wrap sect" id="popular">
+    <div class="sect-head"><h2>الأكثر طلبًا</h2></div>
+    <p class="strip-note">ترتيب تجريبي لحد ما تبدأ الطلبات الحقيقية.</p>
+    <div class="strip-row" id="popRow"></div>
+  </section>
+
+  <section class="wrap sect" id="offers">
+    <div class="sect-head"><h2>العروض</h2></div>
+    <p class="strip-note">عروض تجريبية للعرض فقط — الأسعار هي نفس أسعار الكتالوج، ومفيش خصم حقيقي متحسب.</p>
+    <div class="strip-row" id="offRow"></div>
+  </section>
   <section class="wrap sect" id="pharmacy">
     <div class="sect-head"><h2>الكتالوج</h2><a class="more" href="#pharmacy">كل المنتجات</a></div>
     <div class="cat-strip" id="chips"></div>
@@ -215,17 +239,17 @@ import { db, getDocs, collection } from './app-live.js';
 
 const CATS = ['الكل','أدوية','عناية بالشعر','عناية بالبشرة','مستحضرات تجميل','فيتامينات','الأم والطفل'];
 const FALLBACK = [
- {"id":"p1","name":"باراسيتامول 500 مجم","desc":"مسكن للألم وخافض للحرارة، مناسب للصداع وآلام الجسم.","price":21,"cat":"أدوية","rx":false,"stock":true},
- {"id":"p2","name":"أوميبرازول 20 مجم","desc":"لعلاج حموضة المعدة والارتجاع، يُستخدم بوصفة طبية.","price":48,"cat":"أدوية","rx":true,"stock":true},
- {"id":"p3","name":"فيتامين د 1000 وحدة","desc":"مكمل غذائي يومي لدعم العظام والمناعة.","price":120,"cat":"فيتامينات","rx":false,"stock":true},
- {"id":"p4","name":"فيتامين سي 500","desc":"مضاد للأكسدة ودعم للمناعة، بطعم البرتقال.","price":75,"cat":"فيتامينات","rx":false,"stock":true},
- {"id":"p5","name":"شامبو للشعر الدهني","desc":"يقلل الدهون ويترك الشعر نظيفًا لفترة أطول.","price":145,"cat":"عناية بالشعر","rx":false,"stock":true},
+ {"id":"p1","name":"باراسيتامول 500 مجم","desc":"مسكن للألم وخافض للحرارة، مناسب للصداع وآلام الجسم.","price":21,"cat":"أدوية","rx":false,"stock":true,"image":"assets/p1.jpg"},
+ {"id":"p2","name":"أوميبرازول 20 مجم","desc":"لعلاج حموضة المعدة والارتجاع، يُستخدم بوصفة طبية.","price":48,"cat":"أدوية","rx":true,"stock":true,"image":"assets/p2.jpg"},
+ {"id":"p3","name":"فيتامين د 1000 وحدة","desc":"مكمل غذائي يومي لدعم العظام والمناعة.","price":120,"cat":"فيتامينات","rx":false,"stock":true,"image":"assets/p3.jpg"},
+ {"id":"p4","name":"فيتامين سي 500","desc":"مضاد للأكسدة ودعم للمناعة، بطعم البرتقال.","price":75,"cat":"فيتامينات","rx":false,"stock":true,"image":"assets/p4.jpg"},
+ {"id":"p5","name":"شامبو للشعر الدهني","desc":"يقلل الدهون ويترك الشعر نظيفًا لفترة أطول.","price":145,"cat":"عناية بالشعر","rx":false,"stock":true,"image":"assets/p5.jpg"},
  {"id":"p6","name":"زيت شعر بالأرجان","desc":"زيت خفيف للشعر الجاف والمتقصف.","price":210,"cat":"عناية بالشعر","rx":false,"stock":false},
  {"id":"p7","name":"كريم مرطب للبشرة الجافة","desc":"كريم غني بالجليسرين للبشرة الجافة والحساسة.","price":185,"cat":"عناية بالبشرة","rx":false,"stock":true},
  {"id":"p8","name":"واقي شمس SPF 50","desc":"واقي شمس خفيف غير دهني يناسب البشرة الدهنية.","price":260,"cat":"عناية بالبشرة","rx":false,"stock":true},
- {"id":"p9","name":"سيروم فيتامين سي 10%","desc":"سيروم مركّز يقلل البقع الداكنة مع الاستخدام المنتظم.","price":340,"cat":"مستحضرات تجميل","rx":false,"stock":true},
+ {"id":"p9","name":"سيروم فيتامين سي 10%","desc":"سيروم مركّز يقلل البقع الداكنة مع الاستخدام المنتظم.","price":340,"cat":"مستحضرات تجميل","rx":false,"stock":true,"image":"assets/p9.jpg"},
  {"id":"p10","name":"أحمر شفاه مطفي","desc":"لون هادئ مناسب للاستخدام اليومي.","price":150,"cat":"مستحضرات تجميل","rx":false,"stock":true},
- {"id":"p11","name":"حفاضات أطفال مقاس 3","desc":"حفاضات ناعمة على البشرة مع شريط مطاطي مرن.","price":230,"cat":"الأم والطفل","rx":false,"stock":true},
+ {"id":"p11","name":"حفاضات أطفال مقاس 3","desc":"حفاضات ناعمة على البشرة مع شريط مطاطي مرن.","price":230,"cat":"الأم والطفل","rx":false,"stock":true,"image":"assets/p11.jpg"},
  {"id":"p12","name":"غسول وجه للطفل","desc":"غسول خفيف لتنظيف بشرة الطفل يوميًا.","price":95,"cat":"الأم والطفل","rx":false,"stock":true}
 ];
 
@@ -266,6 +290,25 @@ function render(){
   }).join('') : '<div class="empty">مفيش منتجات مطابقة للبحث</div>';
 }
 
+
+function scard(p, offer){
+  const img = p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.name||'?').trim().charAt(0);
+  return `<article class="scard">
+    <div class="sthumb">${offer?'<span class="offer-tag">عرض</span>':''}${img}</div>
+    <div class="sb"><p class="sn">${p.name||''}</p><p class="sp">${money(p.price)}</p>
+    <button data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">أضف للسلة</button></div>
+  </article>`;
+}
+function strips(){
+  const popKeys = ['باراسيتامول','أوميبرازول','فيتامين','شامبو'];
+  const pop = PRODUCTS.filter(p=>popKeys.some(k=>(p.name||'').includes(k))).slice(0,4);
+  const pool = pop.length ? pop : PRODUCTS.slice(0,4);
+  const el1 = document.getElementById('popRow'); if (el1) el1.innerHTML = pool.map(p=>scard(p,false)).join('');
+  const offKeys = ['عناية','سيروم','غسول'];
+  const offers = PRODUCTS.filter(p=>offKeys.some(k=>(p.cat||'').includes(k)||(p.name||'').includes(k))).slice(0,3);
+  const el2 = document.getElementById('offRow'); if (el2) el2.innerHTML = offers.map(p=>scard(p,true)).join('');
+}
+
 function wire(){
   el('q').oninput = e => { state.q = e.target.value; render(); };
   el('pmin').oninput = e => { state.min = e.target.value==='' ? null : Number(e.target.value); render(); };
@@ -286,12 +329,12 @@ function setup3d(){
 }
 
 (async()=>{
-  chips(); wire(); setup3d(); render();
+  chips(); wire(); setup3d(); render(); strips();
   try{
     const snap = await getDocs(collection(db,'products'));
     if (!snap.empty){
       PRODUCTS = snap.docs.map(d=>({id:d.id, ...d.data()}));
-      render();
+      render(); strips();
     }
   }catch(e){ /* keep the built-in demo list if the network or rules refuse */ }
 })();
