@@ -84,9 +84,9 @@ h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
 .card h3{font-size:14.5px;margin:0;font-weight:700;line-height:1.45}
 .card .desc{font-size:12.5px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
 .card .price{font-weight:800;color:var(--txt-3);font-size:15px}
-.card .row{display:flex;align-items:center;gap:6px;margin-top:auto;min-width:0;flex-wrap:nowrap}
-.card .row .price{flex:0 0 auto;margin-inline-end:auto;min-width:0}
-.card .order.buy{flex:1 1 auto;min-width:0;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.card .row{display:flex;align-items:center;gap:6px;margin-top:auto;min-width:0;flex-wrap:wrap}
+.card .row .price{flex:1 0 100%;margin:0 0 2px;min-width:0}
+.card .order.buy{flex:1 1 60px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;font-size:12.5px}
 .card .order.cartico{flex:0 0 40px;width:40px;min-width:40px;padding:0;display:grid;place-items:center;margin-inline-start:0;background:var(--accent-soft);border:1px solid var(--accent-line-3);color:var(--accent)}
 .card .order{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px}
 .card .order[disabled],.card .order.off{background:var(--off-bg);color:var(--off-txt);cursor:not-allowed;pointer-events:none}
