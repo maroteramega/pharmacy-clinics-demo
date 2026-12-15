@@ -4,7 +4,7 @@
 window.SITE_CONTACT = window.SITE_CONTACT || {
   phone: null,
   whatsapp: null,
-  facebook: null,
+  facebook: 'https://www.facebook.com/dr.mohamed.morsy.pharmacy',
   address: null,
   mapUrl: null
 };
