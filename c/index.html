@@ -326,7 +326,7 @@ function render(){
         <div class="row"><span class="price">${money(p.price)}</span>
         ${p.stock===false
           ? '<span class="order off" aria-disabled="true">غير متوفر</span>'
-          : `<a class="order buy" href="checkout.html" data-buynow="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">اشتري الآن</a>
+          : `<a class="order buy" href="checkout.html" onclick="return window.buyNow && window.buyNow(this)" data-buynow="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">اشتري الآن</a>
              <button class="order cartico" data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}" aria-label="أضف ${(p.name||'').replace(/"/g,'')} للسلة" title="أضف للسلة"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>`}</div>
       </div>
     </article>`;
