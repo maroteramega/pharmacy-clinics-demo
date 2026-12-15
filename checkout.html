@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-palette="rose">
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -32,9 +32,25 @@ h1{font-size:22px;margin:0 0 4px;font-weight:800}
 .sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 12px;font-weight:800}
-.prow{display:flex;gap:12px;align-items:center}
+.prow{display:flex;gap:9px;align-items:center;min-width:0}
+.prow > div{min-width:0}
 .pthumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:22px;overflow:hidden;flex:0 0 auto}
-.pthumb img{width:100%;height:100%;object-fit:cover}
+.pthumb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.vc-card{border:1px solid var(--accent-line-3);background:var(--surf2);border-radius:16px;padding:14px;text-align:center}
+.vc-top{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px}
+.vc-logo{width:34px;height:34px;border-radius:10px;background:#E60000;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px}
+.vc-name{font-weight:800;color:var(--txt);font-size:14.5px}
+.vc-num{font-size:24px;font-weight:800;letter-spacing:1.5px;color:var(--accent);direction:ltr;margin:2px 0 10px}
+.vc-copy{min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--accent-line-3);background:var(--accent-soft);color:var(--accent-tint);font-weight:700;font-size:13.5px}
+.vc-hint{margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.5}
+.up-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:13px;border:1px solid var(--accent-line-3);background:var(--accent-soft);color:var(--accent-tint);font-weight:700;font-size:14px;cursor:pointer}
+.up-btn svg{width:18px;height:18px;flex:none}
+.up-name{display:block;margin-top:8px;font-size:12.5px;color:var(--mut);direction:ltr;text-align:center;word-break:break-all}
+.deliv{display:flex;flex-direction:column;gap:2px;border:1px solid var(--accent-line-3);background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.deliv b{color:var(--accent);font-size:14px}
+.deliv span{color:var(--mut);font-size:12.5px;line-height:1.5}
+.rm{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--surf);border:1px solid var(--line);color:var(--mut);margin-inline-start:2px;flex:0 0 auto}
+.rm svg{width:17px;height:17px}
 .pname{font-weight:700;font-size:14.5px;margin:0}
 .pdesc{color:var(--mut);font-size:12px;margin:2px 0 0}
 .price{font-weight:800;color:var(--txt-3);font-size:15px}
@@ -43,8 +59,8 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
 input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
 input:focus,select:focus{border-color:var(--accent-line)}
 textarea{min-height:76px;padding:10px 12px}
-.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--surf2)}
-.qty button{width:34px;height:34px;border-radius:9px;background:var(--surf);border:1px solid var(--line);font-weight:800;color:var(--txt)}
+.qty{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:4px 5px;background:var(--surf2);flex:0 0 auto}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--surf);border:1px solid var(--line);font-weight:800;color:var(--txt)}
 .qty b{min-width:26px;text-align:center;font-size:15px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1 1 140px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt-2);font-weight:600;font-size:13.5px}
@@ -107,11 +123,8 @@ textarea{min-height:76px;padding:10px 12px}
       <p class="err" id="errName">اكتب الاسم.</p>
       <p class="err" id="errPhone">رقم الموبايل مش صحيح. اكتب 11 رقم يبدأوا بـ 01.</p>
       <label>طريقة الاستلام</label>
-      <div class="seg" id="segMode">
-        <button data-v="pickup" class="on">استلام من الصيدلية</button>
-        <button data-v="delivery">توصيل</button>
-      </div>
-      <div id="addrWrap" style="display:none">
+      <div class="deliv"><b>توصيل</b><span>الطلب بيتوصّل لعنوانك، والصيدلية بتأكد معاك بالتليفون قبل الخروج.</span></div>
+      <div id="addrWrap">
         <label for="addr">العنوان</label>
         <textarea id="addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
       </div>
@@ -124,10 +137,18 @@ textarea{min-height:76px;padding:10px 12px}
         <button data-v="transfer">تحويل</button>
       </div>
       <div id="receiptWrap" style="display:none">
-        <label>صورة إيصال التحويل (اختياري دلوقتي، مطلوب قبل التسليم)</label>
-        <div class="up">
-          <input id="receipt" type="file" accept="image/*">
-          <p class="hint">هنضغط الصورة تلقائيًا. أقصى حجم 400 كيلوبايت.</p>
+        <div class="vc-card">
+          <div class="vc-top"><span class="vc-logo">VF</span><span class="vc-name">فودافون كاش</span></div>
+          <div class="vc-num" id="vcNum">01143198563</div>
+          <button type="button" class="vc-copy" id="vcCopy">انسخ الرقم</button>
+          <p class="vc-hint">حوّل مبلغ الطلب على الرقم ده، وبعدها ارفع صورة التحويل تحت.</p>
+        </div>
+        <div class="up" style="margin-top:12px">
+          <label for="receipt" style="display:block;margin-bottom:8px">صورة التحويل</label>
+          <input id="receipt" type="file" accept="image/*" hidden>
+          <label for="receipt" class="up-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> ارفع صورة التحويل</label>
+          <span class="up-name" id="receiptName">مفيش صورة مختارة</span>
+          <p class="hint">صورة واضحة للتحويل. أقصى حجم 5 ميجابايت.</p>
           <p class="err" id="errReceipt"></p>
           <img id="receiptPrev" alt="" style="display:none">
         </div>
@@ -160,7 +181,9 @@ textarea{min-height:76px;padding:10px 12px}
       <div class="code" id="codeOut">—</div>
       <div style="font-size:12.5px;color:var(--mut)" id="orderMeta"></div>
     </div>
-    <p class="note" style="margin-top:16px">الصيدلية هتتصل بيك على الرقم اللي كتبته للتأكيد.</p>
+    <a class="send" id="waSend" href="https://wa.me/201143198563" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;margin-top:14px;text-decoration:none">ابعت الطلب على واتساب الصيدلية</a>
+    <p class="note" style="margin-top:12px">الطلب اتسجل عند الصيدلية وهيظهر في لوحة الإدارة «بانتظار تأكيد» لحد ما رسالة الواتساب توصل. لو التحويل، ابعت صورة التحويل في نفس المحادثة.</p>
+    <p class="note">الصيدلية هتتصل بيك على الرقم اللي كتبته للتأكيد.</p>
     <a class="send" id="trackLink" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;margin-top:16px;text-decoration:none">متابعة الطلب</a>
   </div>
 </main>
@@ -175,8 +198,8 @@ const theme = document.documentElement.getAttribute('data-palette') || 'green';
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 
 const back = $('backLink');
-if (theme !== 'green') { back.href = 'rose.html'; }
-$('trackLink').href = 'orders.html' + (theme !== 'green' ? '?theme=' + theme : '');
+if (theme !== 'emerald') { back.href = 'index.html'; }
+$('trackLink').href = 'orders.html' + (theme !== 'emerald' ? '?theme=' + theme : '');
 
 const FALLBACK = {
   p1:{name:'باراسيتامول 500 مجم',desc:'مسكن للألم وخافض للحرارة.',price:21,rx:false},
@@ -194,8 +217,10 @@ const FALLBACK = {
 };
 
 let ITEMS = [];          // {id,name,price,rx,qty}
-let mode = 'pickup', pay = 'cash';
+let mode = 'delivery', pay = 'cash';
 let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
+let receiptFile = null, receiptUrl = '';
+const CLOUD = { cloud:'vkdrxjy', preset:'pharmacy-receipts', folder:'pharmacy-receipts' };
 
 function cart(){ try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; } }
 function saveCart(c){ try { localStorage.setItem('cart', JSON.stringify(c)); } catch(e){} }
@@ -205,20 +230,33 @@ function anyRx(){ return ITEMS.some(i=>i.rx); }
 function paint(){
   $('items').innerHTML = ITEMS.map((i,idx)=>`
     <div class="prow" style="margin-bottom:10px">
-      <div class="pthumb">${(i.name||'?').trim().charAt(0)}</div>
+      <div class="pthumb">${thumb(i)}</div>
       <div style="flex:1">
         <p class="pname">${i.name}${i.rx?'<span class="rx">بروشتة</span>':''}</p>
         <div class="price">${money(i.price)}</div>
       </div>
       <div class="qty">
         <button data-q="-1" data-i="${idx}" aria-label="تقليل">−</button><b>${i.qty||1}</b><button data-q="1" data-i="${idx}" aria-label="زيادة">+</button>
+        <button class="rm" data-del="${idx}" aria-label="حذف الصنف من الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
       </div>
     </div>`).join('') || '<p class="note">السلة فاضية. اختار منتجات من الكتالوج الأول.</p>';
   $('total').textContent = money(total());
   $('rxCard').style.display = anyRx() ? 'block' : 'none';
   $('send').disabled = ITEMS.length === 0;
 }
+function thumb(i){
+  const src = i.image || (i.id ? 'assets/products/' + i.id + '.webp' : '');
+  if (!src) return (i.name||'?').trim().charAt(0);
+  return '<img src="' + src + '" alt="" onerror="this.remove();this.parentNode.textContent=' + "'" + (i.name||'?').trim().charAt(0) + "'" + '">';
+}
 $('items').onclick = e => {
+  const del = e.target.closest('button[data-del]');
+  if (del) {
+    const k = Number(del.dataset.del);
+    ITEMS.splice(k, 1);
+    if (!productId) { const c = cart(); c.splice(k, 1); saveCart(c); }
+    paint(); return;
+  }
   const b = e.target.closest('button[data-q]'); if (!b) return;
   const i = Number(b.dataset.i), d = Number(b.dataset.q);
   ITEMS[i].qty = Math.max(1, Math.min(20, (ITEMS[i].qty||1) + d));
@@ -241,12 +279,6 @@ async function load(){
   paint();
 }
 
-$('segMode').onclick = e => {
-  const b = e.target.closest('button[data-v]'); if (!b) return;
-  mode = b.dataset.v;
-  [...$('segMode').children].forEach(x => x.classList.toggle('on', x === b));
-  $('addrWrap').style.display = mode === 'delivery' ? 'block' : 'none';
-};
 $('segPay').onclick = e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
   pay = b.dataset.v;
@@ -279,10 +311,6 @@ function compress(file, maxKB, outImg, errEl){
     img.src = url;
   });
 }
-$('receipt').onchange = async e => {
-  const r = await compress(e.target.files[0], 400, $('receiptPrev'), $('errReceipt'));
-  if (r) { receiptB64 = r.data; receiptKB = r.kb; } else { receiptB64=''; receiptKB=0; $('receiptPrev').style.display='none'; }
-};
 $('rx').onchange = async e => {
   const r = await compress(e.target.files[0], 400, $('rxPrev'), $('errRx'));
   if (r) { rxB64 = r.data; rxKB = r.kb; } else { rxB64=''; rxKB=0; $('rxPrev').style.display='none'; }
@@ -299,6 +327,37 @@ function normPhone(v){
   return d;
 }
 
+async function uploadReceipt(file){
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('upload_preset', CLOUD.preset);
+  fd.append('folder', CLOUD.folder);
+  const res = await fetch('https://api.cloudinary.com/v1_1/' + CLOUD.cloud + '/image/upload', { method:'POST', body: fd });
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok || !data.secure_url) throw new Error(data.error && data.error.message ? data.error.message : 'upload failed');
+  return data.secure_url;
+}
+
+$('vcCopy').onclick = async () => {
+  const btn = $('vcCopy');
+  try { await navigator.clipboard.writeText('01143198563'); }
+  catch(e) { const r=document.createRange(); r.selectNodeContents($('vcNum')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  btn.textContent = 'تم النسخ';
+  setTimeout(()=>{ btn.textContent = 'انسخ الرقم'; }, 1600);
+};
+
+$('receipt').onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  $('errReceipt').classList.remove('on');
+  receiptUrl = '';
+  if (!f) { receiptFile=null; const nm=$('receiptName'); if(nm) nm.textContent='مفيش صورة مختارة'; return; }
+  if (!/^image\//.test(f.type)) { receiptFile=null; $('errReceipt').textContent='لازم تكون صورة.'; $('errReceipt').classList.add('on'); return; }
+  if (f.size > 5*1024*1024) { receiptFile=null; $('errReceipt').textContent='الصورة أكبر من 5 ميجابايت.'; $('errReceipt').classList.add('on'); return; }
+  receiptFile = f;
+  const nm = $('receiptName'); if (nm) nm.textContent = f.name;
+  const prev = $('receiptPrev'); prev.src = URL.createObjectURL(f); prev.style.display='block';
+};
+
 $('send').onclick = async () => {
   if (!ITEMS.length) return;
   const name = $('name').value.trim();
@@ -312,8 +371,8 @@ $('send').onclick = async () => {
     $('errSend').textContent = 'اكتب العنوان بالتفصيل للتوصيل.';
     $('errSend').classList.add('on'); return;
   }
-  if (pay === 'transfer' && !receiptB64) {
-    $('errSend').textContent = 'ارفع صورة الإيصال، أو اختار كاش عند الاستلام.';
+  if (pay === 'transfer' && !receiptFile && !receiptUrl) {
+    $('errSend').textContent = 'ارفع صورة التحويل الأول، أو اختار كاش عند الاستلام.';
     $('errSend').classList.add('on'); return;
   }
   if (anyRx() && !rxB64) {
@@ -327,7 +386,7 @@ $('send').onclick = async () => {
     code, name, phone, mode, payment: pay,
     items: ITEMS.map(i=>({ productId: i.id||null, name: i.name, price: Number(i.price)||0, qty: i.qty||1 })),
     total: total(),
-    address: mode === 'delivery' ? $('addr').value.trim() : '',
+    address: $('addr').value.trim(),
     rx: anyRx(),
     status: 'new',
     palette: theme,
@@ -336,6 +395,19 @@ $('send').onclick = async () => {
   if (receiptB64) { order.receiptBase64 = receiptB64; order.receiptKB = receiptKB; }
   if (rxB64) { order.prescriptionBase64 = rxB64; order.prescriptionKB = rxKB; }
   try {
+    if (pay === 'transfer' && receiptFile && !receiptUrl) {
+      $('send').textContent = 'بنرفع صورة التحويل…';
+      try {
+        receiptUrl = await uploadReceipt(receiptFile);
+        order.receiptUrl = receiptUrl;
+        order.receiptVia = 'cloudinary';
+      } catch (upErr) {
+        order.receiptVia = 'whatsapp';
+        $('errReceipt').textContent = 'الرفع مش متاح دلوقتي — الطلب هيتسجل، وابعت صورة التحويل على واتساب الصيدلية.';
+        $('errReceipt').classList.add('on');
+      }
+    }
+    try { await setDoc(doc(db,'customers',phone), { name, phone }, { merge:true }); } catch(e){}
     const ref = await addDoc(collection(db,'orders'), order);
     try { await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() }); } catch(e){}
     try {
@@ -344,6 +416,25 @@ $('send').onclick = async () => {
       localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
     } catch(e){}
     if (!productId) saveCart([]);
+    const waLines = [
+      'طلب جديد من موقع صيدلية وعيادات د. محمد مرسي',
+      'كود الطلب: ' + code,
+      'الاسم: ' + name,
+      'الموبايل: ' + phone,
+      'التوصيل: ' + order.address,
+      'الدفع: ' + (pay === 'transfer' ? 'تحويل على 01143198563' : 'كاش عند الاستلام'),
+      ...(order.receiptUrl ? ['صورة التحويل: ' + order.receiptUrl] : []),
+      'الطلب:',
+      ...ITEMS.map(i => '• ' + i.name + ' × ' + (i.qty||1) + ' = ' + money(Number(i.price||0)*(i.qty||1))),
+      'الإجمالي: ' + money(order.total)
+    ];
+    const waHref = 'https://wa.me/201143198563?text=' + encodeURIComponent(waLines.join('\n'));
+    const waLink = $('waSend');
+    if (waLink) waLink.href = waHref;
+    try {
+      window.open(waHref, '_blank');
+      try { await setDoc(doc(db,'orders',ref.id), { status:'new' }, { merge:true }); } catch(e){}
+    } catch(e){}
     $('codeOut').textContent = code;
     $('orderMeta').textContent = `${ITEMS.length} منتج — ${money(order.total)}`;
     $('formView').style.display = 'none';
@@ -359,7 +450,8 @@ $('send').onclick = async () => {
 
 load();
 </script>
-<script src="data/contact.js"></script>
-<script src="contact.js?v=1" defer></script>
+<script src="data/contact.js?v=2"></script>
+<script src="contact.js?v=2" defer></script>
+<script src="gate.js" defer></script>
 </body>
 </html>
