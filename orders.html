@@ -72,13 +72,16 @@ input:focus{border-color:var(--accent-line)}
     <p class="err" id="err">الكود أو الرقم مش مطابقين لأي طلب. راجعهم وجرب تاني.</p>
   </section>
 
+  <h2 style="font-size:16px;margin:18px 0 10px">رسائل الصيدلية</h2>
+  <div id="msgs"><div class="empty">افتح طلبك بكود الأول، ولو الصيدلية بعتتلك رسالة هتلاقيها هنا.</div></div>
+
   <h2 style="font-size:16px;margin:18px 0 10px">على الجهاز ده</h2>
   <div id="list"><div class="empty">لسه مفيش طلبات على الجهاز ده.</div></div>
   <p class="fine">نسخة تجريبية: البيانات دي بتوصل للصيدلية للتجربة، ومفيش أي مبالغ بتتحصّل.</p>
 </main>
 
 <script type="module">
-import { db, doc, getDoc } from './app-live.js';
+import { db, doc, getDoc, getDocs, collection } from './app-live.js';
 const $ = id => document.getElementById(id);
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 const normPhone = v => { let d=(v||'').replace(/\D/g,''); if(d.startsWith('002'))d=d.slice(2); if(d.startsWith('20'))d='0'+d.slice(2); return d; };
@@ -103,6 +106,23 @@ function card(kind, id, d, code){
     <p class="meta">${d.mode==='delivery'?'توصيل':'استلام من الصيدلية'} · ${d.payment==='transfer'?'تحويل':'كاش عند الاستلام'}</p>
     ${when?`<p class="meta">اتعمل: ${when}</p>`:''}
   </div>`;
+}
+
+async function loadThread(threadId){
+  try {
+    const th = await getDoc(doc(db,'threads', threadId));
+    const snap = await getDocs(collection(db,'threads',threadId,'messages'));
+    const msgs = snap.docs.map(d=>d.data()).sort((a,b)=>{
+      const ta=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate().getTime():0;
+      const tb=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate().getTime():0;
+      return ta-tb;
+    });
+    const title = th.exists() ? (th.data().subject || 'رسالة من الصيدلية') : 'رسالة من الصيدلية';
+    if (!msgs.length) return `<div class="card"><div class="ohead"><b>${title}</b></div><p class="meta">مفيش رسائل في المحادثة دي لسه.</p></div>`;
+    return `<div class="card"><div class="ohead"><b>${title}</b></div>` +
+      msgs.map(m=>`<div style="border-top:1px solid var(--line);padding:8px 0;font-size:13.5px">
+        <div class="meta">${m.from==='owner'?'الصيدلية':'أنت'}</div>${(m.text||'').replace(/</g,'&lt;')}</div>`).join('') + '</div>';
+  } catch(e){ return ''; }
 }
 
 async function load(kind, id, code){
@@ -142,6 +162,10 @@ $('look').onclick = async () => {
       }
     } catch(e){}
     $('list').innerHTML = html + $('list').innerHTML.replace('<div class="empty">لسه مفيش طلبات على الجهاز ده.</div>','');
+    if (l.threadId) {
+      const mt = await loadThread(l.threadId);
+      if (mt) $('msgs').innerHTML = mt;
+    }
     window.scrollTo({top: 300, behavior:'smooth'});
   } catch(e) {
     $('err').classList.add('on');
