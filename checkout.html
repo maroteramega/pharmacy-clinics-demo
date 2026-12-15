@@ -182,7 +182,7 @@ textarea{min-height:76px;padding:10px 12px}
       <div style="font-size:12.5px;color:var(--mut)" id="orderMeta"></div>
     </div>
     <a class="send" id="waSend" href="https://wa.me/201143198563" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;margin-top:14px;text-decoration:none">ابعت الطلب على واتساب الصيدلية</a>
-    <p class="note" style="margin-top:12px">الطلب اتسجل عند الصيدلية وهيظهر في لوحة الإدارة «بانتظار تأكيد» لحد ما رسالة الواتساب توصل. لو التحويل، ابعت صورة التحويل في نفس المحادثة.</p>
+    <p class="note" style="margin-top:12px">الطلب اتسجل عند الصيدلية وهيظهر في لوحة الإدارة «بانتظار تأكيد» لحد ما رسالة الواتساب توصل. لو التحويل، صورة التحويل بتتحفظ مع الطلب وتظهر للصيدلية في سجل الطلب.</p>
     <p class="note">الصيدلية هتتصل بيك على الرقم اللي كتبته للتأكيد.</p>
     <a class="send" id="trackLink" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;margin-top:16px;text-decoration:none">متابعة الطلب</a>
   </div>
@@ -220,7 +220,6 @@ let ITEMS = [];          // {id,name,price,rx,qty}
 let mode = 'delivery', pay = 'cash';
 let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
 let receiptFile = null, receiptUrl = '';
-const CLOUD = { cloud:'vkdrxjy', preset:'pharmacy-receipts', folder:'pharmacy-receipts' };
 
 function cart(){ try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; } }
 function saveCart(c){ try { localStorage.setItem('cart', JSON.stringify(c)); } catch(e){} }
@@ -327,15 +326,36 @@ function normPhone(v){
   return d;
 }
 
-async function uploadReceipt(file){
-  const fd = new FormData();
-  fd.append('file', file);
-  fd.append('upload_preset', CLOUD.preset);
-  fd.append('folder', CLOUD.folder);
-  const res = await fetch('https://api.cloudinary.com/v1_1/' + CLOUD.cloud + '/image/upload', { method:'POST', body: fd });
-  const data = await res.json().catch(()=>({}));
-  if (!res.ok || !data.secure_url) throw new Error(data.error && data.error.message ? data.error.message : 'upload failed');
-  return data.secure_url;
+function shrinkImage(file, maxSide, startQ){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      let side = maxSide;
+      let q = startQ;
+      const draw = () => {
+        const scale = Math.min(1, side / Math.max(img.width, img.height));
+        cv.width = Math.max(1, Math.round(img.width * scale));
+        cv.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        return cv.toDataURL('image/jpeg', q);
+      };
+      let url = draw();
+      while (url.length * 0.75 > 240 * 1024 && q > 0.4) { q -= 0.08; url = cv.toDataURL('image/jpeg', q); }
+      while (url.length * 0.75 > 240 * 1024 && side > 700) { side = Math.round(side * 0.8); url = draw(); }
+      resolve({ dataUrl: url, kb: Math.round(url.length * 0.75 / 1024) });
+    };
+    img.onerror = () => reject(new Error('image read failed'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function uploadReceipt(file, code){
+  const { dataUrl, kb } = await shrinkImage(file, 1400, 0.72);
+  const ref = await addDoc(collection(db, 'receipts'), { dataUrl, kb, code: code || '', createdAt: serverTimestamp() });
+  return { id: ref.id, kb };
 }
 
 $('vcCopy').onclick = async () => {
@@ -398,12 +418,14 @@ $('send').onclick = async () => {
     if (pay === 'transfer' && receiptFile && !receiptUrl) {
       $('send').textContent = 'بنرفع صورة التحويل…';
       try {
-        receiptUrl = await uploadReceipt(receiptFile);
-        order.receiptUrl = receiptUrl;
-        order.receiptVia = 'cloudinary';
+        const rec = await uploadReceipt(receiptFile, code);
+        order.receiptId = rec.id;
+        order.receiptKB = rec.kb;
+        order.receiptVia = 'firestore';
+        receiptUrl = rec.id;
       } catch (upErr) {
         order.receiptVia = 'whatsapp';
-        $('errReceipt').textContent = 'الرفع مش متاح دلوقتي — الطلب هيتسجل، وابعت صورة التحويل على واتساب الصيدلية.';
+        $('errReceipt').textContent = 'مقدرناش نحفظ صورة التحويل دلوقتي — الطلب هيتسجل، وابعت الصورة على واتساب الصيدلية.';
         $('errReceipt').classList.add('on');
       }
     }
@@ -423,7 +445,7 @@ $('send').onclick = async () => {
       'الموبايل: ' + phone,
       'التوصيل: ' + order.address,
       'الدفع: ' + (pay === 'transfer' ? 'تحويل على 01143198563' : 'كاش عند الاستلام'),
-      ...(order.receiptUrl ? ['صورة التحويل: ' + order.receiptUrl] : []),
+      ...(order.receiptId ? ['صورة التحويل مرفقة مع الطلب ' + code + ' (موجودة في سجل الطلب عند الصيدلية).'] : []),
       'الطلب:',
       ...ITEMS.map(i => '• ' + i.name + ' × ' + (i.qty||1) + ' = ' + money(Number(i.price||0)*(i.qty||1))),
       'الإجمالي: ' + money(order.total)
