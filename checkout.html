@@ -90,20 +90,7 @@ textarea{min-height:76px;padding:10px 12px}
 
     <section class="card">
       <h2>الطلب</h2>
-      <div class="prow">
-        <div class="pthumb" id="pthumb">?</div>
-        <div style="flex:1">
-          <p class="pname" id="pname">جاري التحميل…</p>
-          <p class="pdesc" id="pdesc"></p>
-          <div class="price" id="pprice"></div>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
-        <span style="font-size:13px;color:var(--mut)">الكمية</span>
-        <div class="qty">
-          <button id="minus" aria-label="تقليل">−</button><b id="qty">1</b><button id="plus" aria-label="زيادة">+</button>
-        </div>
-      </div>
+      <div id="items"></div>
     </section>
 
     <section class="card">
@@ -180,6 +167,8 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const productId = params.get('p') || '';
 const theme = document.documentElement.getAttribute('data-palette') || 'green';
+const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
+
 const back = $('backLink');
 if (theme !== 'green') { back.href = 'rose.html'; }
 $('trackLink').href = 'orders.html' + (theme !== 'green' ? '?theme=' + theme : '');
@@ -199,42 +188,54 @@ const FALLBACK = {
   p12:{name:'غسول وجه للطفل',desc:'غسول خفيف لتنظيف بشرة الطفل.',price:95,rx:false}
 };
 
-let P = null, qty = 1, mode = 'pickup', pay = 'cash';
+let ITEMS = [];          // {id,name,price,rx,qty}
+let mode = 'pickup', pay = 'cash';
 let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
 
-const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
+function cart(){ try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; } }
+function saveCart(c){ try { localStorage.setItem('cart', JSON.stringify(c)); } catch(e){} }
+function total(){ return ITEMS.reduce((s,i)=>s + Number(i.price||0) * (i.qty||1), 0); }
+function anyRx(){ return ITEMS.some(i=>i.rx); }
 
 function paint(){
-  if (!P) return;
-  $('pname').innerHTML = P.name + (P.rx ? '<span class="rx">بروشتة</span>' : '');
-  $('pdesc').textContent = P.desc || '';
-  $('pprice').textContent = money(P.price);
-  $('qty').textContent = qty;
-  $('total').textContent = money(P.price * qty);
-  $('pthumb').innerHTML = P.image ? `<img src="${P.image}" alt="">` : (P.name||'?').trim().charAt(0);
-  $('rxCard').style.display = P.rx ? 'block' : 'none';
+  $('items').innerHTML = ITEMS.map((i,idx)=>`
+    <div class="prow" style="margin-bottom:10px">
+      <div class="pthumb">${(i.name||'?').trim().charAt(0)}</div>
+      <div style="flex:1">
+        <p class="pname">${i.name}${i.rx?'<span class="rx">بروشتة</span>':''}</p>
+        <div class="price">${money(i.price)}</div>
+      </div>
+      <div class="qty">
+        <button data-q="-1" data-i="${idx}" aria-label="تقليل">−</button><b>${i.qty||1}</b><button data-q="1" data-i="${idx}" aria-label="زيادة">+</button>
+      </div>
+    </div>`).join('') || '<p class="note">السلة فاضية. اختار منتجات من الكتالوج الأول.</p>';
+  $('total').textContent = money(total());
+  $('rxCard').style.display = anyRx() ? 'block' : 'none';
+  $('send').disabled = ITEMS.length === 0;
 }
+$('items').onclick = e => {
+  const b = e.target.closest('button[data-q]'); if (!b) return;
+  const i = Number(b.dataset.i), d = Number(b.dataset.q);
+  ITEMS[i].qty = Math.max(1, Math.min(20, (ITEMS[i].qty||1) + d));
+  if (!productId) { const c = cart(); if (c[i]) { c[i].qty = ITEMS[i].qty; saveCart(c); } }
+  paint();
+};
 
-async function loadProduct(){
-  let data = FALLBACK[productId] || null;
-  if (data) { P = data; paint(); }
+async function load(){
   if (productId) {
+    let data = FALLBACK[productId] || null;
     try {
       const snap = await getDoc(doc(db,'products',productId));
       if (snap.exists()) data = snap.data();
-    } catch(e) {}
+    } catch(e){}
+    if (!data) { data = {name:'منتج غير معروف', price:0, rx:false}; }
+    ITEMS = [{id:productId, name:data.name, price:Number(data.price)||0, rx:!!data.rx, qty:1}];
+  } else {
+    ITEMS = cart().map(i=>({id:i.id, name:i.name, price:Number(i.price)||0, rx:!!i.rx, qty:i.qty||1}));
   }
-  if (!data) {
-    const first = Object.values(FALLBACK)[0];
-    data = first; $('pname').textContent = 'مفيش منتج محدد — ';
-    $('pname').append('اختار منتج من الكتالوج الأول.');
-    $('send').disabled = true;
-  }
-  P = data; paint();
+  paint();
 }
 
-$('plus').onclick = () => { qty = Math.min(20, qty+1); paint(); };
-$('minus').onclick = () => { qty = Math.max(1, qty-1); paint(); };
 $('segMode').onclick = e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
   mode = b.dataset.v;
@@ -248,26 +249,22 @@ $('segPay').onclick = e => {
   $('receiptWrap').style.display = pay === 'transfer' ? 'block' : 'none';
 };
 
-/* compress to keep the document small: the free route stores the image inside the order */
 function compress(file, maxKB, outImg, errEl){
   return new Promise(resolve => {
     if (!file) return resolve('');
-    const img = new Image();
-    const url = URL.createObjectURL(file);
+    const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      let w = img.width, h = img.height, scale = Math.min(1, 1000 / Math.max(w,h));
-      let q = 0.62, data = '';
+      let w = img.width, h = img.height, scale = Math.min(1, 1000 / Math.max(w,h)), q = 0.62, data = '';
       for (let i = 0; i < 6; i++) {
         const c = document.createElement('canvas');
         c.width = Math.round(w*scale); c.height = Math.round(h*scale);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         data = c.toDataURL('image/jpeg', q);
-        const kb = Math.round((data.length * 3/4) / 1024);
-        if (kb <= maxKB) break;
+        if (Math.round((data.length*3/4)/1024) <= maxKB) break;
         if (scale > 0.35) scale *= 0.82; else q = Math.max(0.3, q - 0.1);
       }
       URL.revokeObjectURL(url);
-      const kb = Math.round((data.length * 3/4) / 1024);
+      const kb = Math.round((data.length*3/4)/1024);
       if (kb > maxKB) { errEl.textContent = `الصورة كبيرة (${kb} كيلوبايت). جرّب صورة أصغر.`; errEl.classList.add('on'); return resolve(''); }
       errEl.classList.remove('on'); errEl.textContent = '';
       outImg.src = data; outImg.style.display = 'block';
@@ -277,22 +274,19 @@ function compress(file, maxKB, outImg, errEl){
     img.src = url;
   });
 }
-
 $('receipt').onchange = async e => {
   const r = await compress(e.target.files[0], 400, $('receiptPrev'), $('errReceipt'));
-  if (r) { receiptB64 = r.data; receiptKB = r.kb; } else { receiptB64 = ''; receiptKB = 0; $('receiptPrev').style.display = 'none'; }
+  if (r) { receiptB64 = r.data; receiptKB = r.kb; } else { receiptB64=''; receiptKB=0; $('receiptPrev').style.display='none'; }
 };
 $('rx').onchange = async e => {
   const r = await compress(e.target.files[0], 400, $('rxPrev'), $('errRx'));
-  if (r) { rxB64 = r.data; rxKB = r.kb; } else { rxB64 = ''; rxKB = 0; $('rxPrev').style.display = 'none'; }
+  if (r) { rxB64 = r.data; rxKB = r.kb; } else { rxB64=''; rxKB=0; $('rxPrev').style.display='none'; }
 };
 
 function newCode(){
   const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const a = crypto.getRandomValues(new Uint8Array(6));
-  return [...a].map(n => abc[n % abc.length]).join('');
+  return [...crypto.getRandomValues(new Uint8Array(6))].map(n => abc[n % abc.length]).join('');
 }
-
 function normPhone(v){
   let d = (v||'').replace(/\D/g,'');
   if (d.startsWith('002')) d = d.slice(2);
@@ -301,7 +295,7 @@ function normPhone(v){
 }
 
 $('send').onclick = async () => {
-  if (!P) return;
+  if (!ITEMS.length) return;
   const name = $('name').value.trim();
   const phone = normPhone($('phone').value);
   const okName = name.length >= 2;
@@ -309,24 +303,27 @@ $('send').onclick = async () => {
   $('errName').classList.toggle('on', !okName);
   $('errPhone').classList.toggle('on', !okPhone);
   if (!okName || !okPhone) return;
+  if (mode === 'delivery' && $('addr').value.trim().length < 8) {
+    $('errSend').textContent = 'اكتب العنوان بالتفصيل للتوصيل.';
+    $('errSend').classList.add('on'); return;
+  }
   if (pay === 'transfer' && !receiptB64) {
     $('errSend').textContent = 'ارفع صورة الإيصال، أو اختار كاش عند الاستلام.';
     $('errSend').classList.add('on'); return;
   }
-  if (P.rx && !rxB64) {
-    $('errSend').textContent = 'المنتج بيتصرف بروشتة — ارفع صورة الروشتة الأول.';
+  if (anyRx() && !rxB64) {
+    $('errSend').textContent = 'في منتج بيتصرف بروشتة — ارفع صورة الروشتة الأول.';
     $('errSend').classList.add('on'); return;
   }
   $('errSend').classList.remove('on');
   $('send').disabled = true; $('send').textContent = 'بنرسل…';
   const code = newCode();
   const order = {
-    code, name, phone,
-    mode, payment: pay,
-    items: [{ productId: productId || null, name: P.name, price: Number(P.price)||0, qty }],
-    total: (Number(P.price)||0) * qty,
+    code, name, phone, mode, payment: pay,
+    items: ITEMS.map(i=>({ productId: i.id||null, name: i.name, price: Number(i.price)||0, qty: i.qty||1 })),
+    total: total(),
     address: mode === 'delivery' ? $('addr').value.trim() : '',
-    rx: !!P.rx,
+    rx: anyRx(),
     status: 'new',
     palette: theme,
     createdAt: serverTimestamp()
@@ -335,16 +332,15 @@ $('send').onclick = async () => {
   if (rxB64) { order.prescriptionBase64 = rxB64; order.prescriptionKB = rxKB; }
   try {
     const ref = await addDoc(collection(db,'orders'), order);
-    try {
-      await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() });
-    } catch(e) {}
+    try { await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() }); } catch(e){}
     try {
       const kept = JSON.parse(localStorage.getItem('myOrders') || '[]');
-      kept.unshift({ id: ref.id, code, at: Date.now() });
+      kept.unshift({ kind:'order', id: ref.id, code, at: Date.now() });
       localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
-    } catch(e) {}
+    } catch(e){}
+    if (!productId) saveCart([]);
     $('codeOut').textContent = code;
-    $('orderMeta').textContent = `${P.name} — ${money(order.total)}`;
+    $('orderMeta').textContent = `${ITEMS.length} منتج — ${money(order.total)}`;
     $('formView').style.display = 'none';
     $('doneView').classList.add('on');
     window.scrollTo(0,0);
@@ -356,7 +352,7 @@ $('send').onclick = async () => {
   }
 };
 
-loadProduct();
+load();
 </script>
 </body>
 </html>

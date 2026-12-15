@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="cart.css">
 <script src="theme.js"></script>
+<script src="cart.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 
@@ -258,7 +260,7 @@ function render(){
         <div class="row"><span class="price">${money(p.price)}</span>
         ${p.stock===false
           ? '<span class="order off" aria-disabled="true">غير متوفر</span>'
-          : `<a class="order" href="checkout.html?p=${p.id}">اطلب</a>`}</div>
+          : `<button class="order" data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">أضف للسلة</button>`}</div>
       </div>
     </article>`;
   }).join('') : '<div class="empty">مفيش منتجات مطابقة للبحث</div>';
