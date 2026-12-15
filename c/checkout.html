@@ -36,6 +36,13 @@ h1{font-size:22px;margin:0 0 4px;font-weight:800}
 .prow > div{min-width:0}
 .pthumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:22px;overflow:hidden;flex:0 0 auto}
 .pthumb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.vc-card{border:1px solid var(--accent-line-3);background:var(--surf2);border-radius:16px;padding:14px;text-align:center}
+.vc-top{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px}
+.vc-logo{width:34px;height:34px;border-radius:10px;background:#E60000;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px}
+.vc-name{font-weight:800;color:var(--txt);font-size:14.5px}
+.vc-num{font-size:24px;font-weight:800;letter-spacing:1.5px;color:var(--accent);direction:ltr;margin:2px 0 10px}
+.vc-copy{min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--accent-line-3);background:var(--accent-soft);color:var(--accent-tint);font-weight:700;font-size:13.5px}
+.vc-hint{margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.5}
 .deliv{display:flex;flex-direction:column;gap:2px;border:1px solid var(--accent-line-3);background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .deliv b{color:var(--accent);font-size:14px}
 .deliv span{color:var(--mut);font-size:12.5px;line-height:1.5}
@@ -127,7 +134,19 @@ textarea{min-height:76px;padding:10px 12px}
         <button data-v="transfer">تحويل</button>
       </div>
       <div id="receiptWrap" style="display:none">
-        <p class="note">التحويل على <b>01143198563</b> (فودافون كاش أو إنستاباي). بعد ما تبعت الطلب، هتفتح محادثة واتساب الصيدلية — ابعت فيها صورة التحويل، والطلب ما بيتأكدش غير لما الصورة توصل.</p>
+        <div class="vc-card">
+          <div class="vc-top"><span class="vc-logo">VF</span><span class="vc-name">فودافون كاش</span></div>
+          <div class="vc-num" id="vcNum">01143198563</div>
+          <button type="button" class="vc-copy" id="vcCopy">انسخ الرقم</button>
+          <p class="vc-hint">حوّل مبلغ الطلب على الرقم ده، وبعدها ارفع صورة التحويل تحت.</p>
+        </div>
+        <div class="up" style="margin-top:12px">
+          <label for="receipt">صورة التحويل</label>
+          <input id="receipt" type="file" accept="image/*">
+          <p class="hint">صورة واضحة للتحويل. أقصى حجم 5 ميجابايت.</p>
+          <p class="err" id="errReceipt"></p>
+          <img id="receiptPrev" alt="" style="display:none">
+        </div>
       </div>
     </section>
 
@@ -195,6 +214,8 @@ const FALLBACK = {
 let ITEMS = [];          // {id,name,price,rx,qty}
 let mode = 'delivery', pay = 'cash';
 let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
+let receiptFile = null, receiptUrl = '';
+const CLOUD = { cloud:'e9ea8ef296206a4cbe283280f53135', preset:'pharmacy-receipts', folder:'pharmacy-receipts' };
 
 function cart(){ try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; } }
 function saveCart(c){ try { localStorage.setItem('cart', JSON.stringify(c)); } catch(e){} }
@@ -301,6 +322,36 @@ function normPhone(v){
   return d;
 }
 
+async function uploadReceipt(file){
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('upload_preset', CLOUD.preset);
+  fd.append('folder', CLOUD.folder);
+  const res = await fetch('https://api.cloudinary.com/v1_1/' + CLOUD.cloud + '/image/upload', { method:'POST', body: fd });
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok || !data.secure_url) throw new Error(data.error && data.error.message ? data.error.message : 'upload failed');
+  return data.secure_url;
+}
+
+$('vcCopy').onclick = async () => {
+  const btn = $('vcCopy');
+  try { await navigator.clipboard.writeText('01143198563'); }
+  catch(e) { const r=document.createRange(); r.selectNodeContents($('vcNum')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  btn.textContent = 'تم النسخ';
+  setTimeout(()=>{ btn.textContent = 'انسخ الرقم'; }, 1600);
+};
+
+$('receipt').onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  $('errReceipt').classList.remove('on');
+  receiptUrl = '';
+  if (!f) { receiptFile=null; return; }
+  if (!/^image\//.test(f.type)) { receiptFile=null; $('errReceipt').textContent='لازم تكون صورة.'; $('errReceipt').classList.add('on'); return; }
+  if (f.size > 5*1024*1024) { receiptFile=null; $('errReceipt').textContent='الصورة أكبر من 5 ميجابايت.'; $('errReceipt').classList.add('on'); return; }
+  receiptFile = f;
+  const prev = $('receiptPrev'); prev.src = URL.createObjectURL(f); prev.style.display='block';
+};
+
 $('send').onclick = async () => {
   if (!ITEMS.length) return;
   const name = $('name').value.trim();
@@ -312,6 +363,10 @@ $('send').onclick = async () => {
   if (!okName || !okPhone) return;
   if (mode === 'delivery' && $('addr').value.trim().length < 8) {
     $('errSend').textContent = 'اكتب العنوان بالتفصيل للتوصيل.';
+    $('errSend').classList.add('on'); return;
+  }
+  if (pay === 'transfer' && !receiptFile && !receiptUrl) {
+    $('errSend').textContent = 'ارفع صورة التحويل الأول، أو اختار كاش عند الاستلام.';
     $('errSend').classList.add('on'); return;
   }
   if (anyRx() && !rxB64) {
@@ -334,6 +389,18 @@ $('send').onclick = async () => {
   if (receiptB64) { order.receiptBase64 = receiptB64; order.receiptKB = receiptKB; }
   if (rxB64) { order.prescriptionBase64 = rxB64; order.prescriptionKB = rxKB; }
   try {
+    if (pay === 'transfer' && receiptFile && !receiptUrl) {
+      $('send').textContent = 'بنرفع صورة التحويل…';
+      try {
+        receiptUrl = await uploadReceipt(receiptFile);
+        order.receiptUrl = receiptUrl;
+        order.receiptVia = 'cloudinary';
+      } catch (upErr) {
+        order.receiptVia = 'whatsapp';
+        $('errReceipt').textContent = 'الرفع مش متاح دلوقتي — الطلب هيتسجل، وابعت صورة التحويل على واتساب الصيدلية.';
+        $('errReceipt').classList.add('on');
+      }
+    }
     try { await setDoc(doc(db,'customers',phone), { name, phone }, { merge:true }); } catch(e){}
     const ref = await addDoc(collection(db,'orders'), order);
     try { await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() }); } catch(e){}
@@ -349,7 +416,8 @@ $('send').onclick = async () => {
       'الاسم: ' + name,
       'الموبايل: ' + phone,
       'التوصيل: ' + order.address,
-      'الدفع: ' + (pay === 'transfer' ? 'تحويل — صورة التحويل هتتبعت هنا' : 'كاش عند الاستلام'),
+      'الدفع: ' + (pay === 'transfer' ? 'تحويل على 01143198563' : 'كاش عند الاستلام'),
+      ...(order.receiptUrl ? ['صورة التحويل: ' + order.receiptUrl] : []),
       'الطلب:',
       ...ITEMS.map(i => '• ' + i.name + ' × ' + (i.qty||1) + ' = ' + money(Number(i.price||0)*(i.qty||1))),
       'الإجمالي: ' + money(order.total)
