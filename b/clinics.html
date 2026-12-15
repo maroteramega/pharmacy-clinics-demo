@@ -308,7 +308,7 @@ $('send').onclick = async () => {
   $('send').disabled = true; $('send').textContent='بنبعت…';
   const code = newCode();
   const booking = {
-    code, name, phone, status:'new',
+    code, name, phone, status:'pending',
     specialty: curDoc.sp, doctor: curDoc.name, day, time,
     note: $('note').value.trim(), createdAt: serverTimestamp()
   };

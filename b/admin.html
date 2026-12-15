@@ -158,7 +158,7 @@ const $ = id => document.getElementById(id);
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 const when = ts => ts && ts.toDate ? ts.toDate().toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) : '';
 const normPhone = v => { let d=(v||'').replace(/\D/g,''); if(d.startsWith('002'))d=d.slice(2); if(d.startsWith('20'))d='0'+d.slice(2); return d; };
-const LABEL = {new:'جديد', done:'تم'};
+const LABEL = {new:'جديد', pending:'جديد', done:'تم'};
 
 function toast(msg, err){
   const t = document.createElement('div');
