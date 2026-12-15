@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C · العيادات — صيدلية وعيادات د. محمد مرسي</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<script type="module" src="profile.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.strip{background:var(--accent-soft);color:var(--accent-tint);font-size:12px;text-align:center;padding:7px 10px;border-bottom:1px solid var(--strip-line)}
+.strip b{color:var(--accent)}
+header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.brand .mk span{color:var(--accent);font-weight:800}
+.back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+main{padding:22px 0 60px}
+h1{font-size:26px;margin:0 0 6px;font-weight:800}
+.lead{color:var(--mut);font-size:14.5px;margin:0 0 22px;max-width:52ch}
+.backline{color:var(--accent);font-size:13px;font-weight:700;padding:6px 0;margin-bottom:10px;display:inline-block}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.spec{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:start;width:100%;display:block}
+.spec:active{border-color:var(--accent-line)}
+.spec .ic{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line-3);display:grid;place-items:center;color:var(--accent);margin-bottom:8px}
+.spec h3{font-size:14.5px;margin:0 0 2px;font-weight:700}
+.spec p{margin:0;font-size:12px;color:var(--mut)}
+.spec .n{float:inline-end;color:var(--mut);font-size:11.5px}
+.docs{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+.doc{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;width:100%;text-align:start}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));border:1px solid var(--mark-line);display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:17px;flex:0 0 auto}
+.av.big{width:76px;height:76px;font-size:28px;margin-bottom:12px}
+.doc h4{margin:0;font-size:15px}
+.doc .sp{color:var(--accent);font-size:12.5px;margin:1px 0 3px}
+.doc .dy{color:var(--mut);font-size:12px;margin:0}
+.doc .go{margin-inline-start:auto;color:var(--mut);font-size:18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .note{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+.dp{text-align:center;padding:20px 16px}
+.dp h1{font-size:22px;margin:0 0 2px}
+.dp .sp{color:var(--accent);font-size:13.5px;font-weight:700}
+.fee{display:inline-block;margin:12px 0 4px;padding:9px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line-3);color:var(--accent);font-size:13px;font-weight:700}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 4px;text-align:start}
+.fact{display:flex;gap:8px;font-size:13px;color:var(--txt-2)}
+.fact b{color:var(--mut);font-weight:600;min-width:64px}
+.acts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.send{width:100%;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15.5px}
+.send.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent-line)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
+input,select,textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent-line)}
+textarea{min-height:90px;padding:10px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.slots button{min-width:74px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt-2);font-weight:600;font-size:13.5px}
+.slots button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.err{color:var(--st-cancel);font-size:12.5px;margin:6px 0 0;display:none}
+.err.on{display:block}
+.fine{color:var(--mut-2);font-size:11.5px;text-align:center;margin-top:12px}
+.done{display:none;text-align:center;padding:26px 10px}
+.done.on{display:block}
+.done .tick{width:62px;height:62px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:28px}
+.done h1{font-size:22px}
+.meta{color:var(--mut);font-size:13px}
+[hidden]{display:none !important}
+@media(min-width:700px){.docs{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr 1fr}.dp{text-align:start}}
+@media(max-width:860px){h1{font-size:21px}.two{grid-template-columns:1fr}.brand{font-size:14.5px}}
+@media (max-width:430px){h1{font-size:25px;line-height:1.35}}
+.brand .mk{width:48px;height:48px;border-radius:14px;background:#f4f0ea;display:grid;place-items:center;border:1px solid rgba(0,0,0,.10);box-shadow:0 1px 2px rgba(0,0,0,.35);padding:4px;overflow:hidden;flex:0 0 auto}
+.brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+.brand .mk.haslogo span{display:none}
+</style>
+</head>
+<body>
+<div class="strip"><b>تجريبي</b></div>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html"><span class="mk"><img src="../assets/logo.png" alt="" onerror="this.remove()" onload="this.parentNode.classList.add('haslogo')"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
+  <a class="back" href="index.html">رجوع</a>
+</div></header>
+
+<main class="wrap">
+
+  <!-- level 1: specialties -->
+  <section id="lvl1">
+    <h1>العيادات</h1>
+    <p class="lead">اختار التخصص، بعدها الطبيب، وتشوف أيامه ومواعيده وتحجز أو تفتح محادثة معاه.</p>
+    <div class="specs" id="specs"></div>
+  </section>
+
+  <!-- level 2: doctors of one specialty -->
+  <section id="lvl2" hidden>
+    <button class="backline" data-go="#/">‹ كل التخصصات</button>
+    <h1 id="spTitle"></h1>
+    <p class="lead" id="spDesc"></p>
+    <div class="docs" id="docList"></div>
+  </section>
+
+  <!-- level 3: one doctor -->
+  <section id="lvl3" hidden>
+    <button class="backline" id="backDocs">‹ الأطباء</button>
+    <div class="card dp">
+      <div class="av big" id="dAv">—</div>
+      <h1 id="dName"></h1>
+      <div class="sp" id="dSp"></div>
+      <div class="fee" id="dFee">سعر الكشف يُحدَّد من العيادة</div>
+      <div class="facts">
+        <div class="fact"><b>أيام العمل</b><span id="dDays"></span></div>
+        <div class="fact"><b>المواعيد</b><span id="dTimes" dir="ltr" style="unicode-bidi:isolate"></span></div>
+      </div>
+      <div class="acts">
+        <button class="send" id="bookBtn">احجز مع الطبيب</button>
+        <button class="send ghost" id="chatBtn">ابدأ محادثة مع الطبيب</button>
+      </div>
+    </div>
+
+    <div class="card" id="bookCard" hidden>
+      <h2>حجز مع <span id="bookDoc"></span></h2>
+      <p class="note">الحجز بيوصل للصيدلية، وهي اللي بتأكده معاك بالتليفون.</p>
+      <label>اليوم</label>
+      <div class="slots" id="days"></div>
+      <label>الميعاد</label>
+      <div class="slots" id="times"></div>
+      <div class="two" style="margin-top:6px">
+        <div><label for="name">الاسم</label><input id="name" type="text" placeholder="الاسم"></div>
+        <div><label for="phone">الموبايل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <label for="note">ملاحظة (اختياري)</label>
+      <textarea id="note" placeholder="سبب الزيارة أو أي ملاحظة"></textarea>
+      <p class="err" id="errName">اكتب الاسم.</p>
+      <p class="err" id="errPhone">رقم الموبايل مش صحيح.</p>
+      <p class="err" id="errSlot">اختار اليوم والميعاد.</p>
+      <button class="send" id="send" style="margin-top:14px">تأكيد الحجز</button>
+      <p class="err" id="errSend" style="text-align:center"></p>
+      <p class="fine">المواعيد هنا للعرض، والصيدلية بتأكد كل حجز بالتليفون.</p>
+    </div>
+
+    <div class="card" id="chatCard" hidden>
+      <h2>محادثة مع <span id="chatDoc"></span></h2>
+      <p class="note">رسالتك بتوصل للصيدلية ومعاها اسم الطبيب، وهي بترد عليك من لوحة الصيدلية.</p>
+      <label for="chatText">رسالتك</label>
+      <textarea id="chatText" maxlength="500" placeholder="اكتب سؤالك للطبيب"></textarea>
+      <p class="err" id="errChat">اكتب رسالة قصيرة الأول.</p>
+      <button class="send" id="chatSend" style="margin-top:12px">ابعت الرسالة</button>
+      <p class="err" id="errChatSend" style="text-align:center"></p>
+      <p class="fine">المحادثة دي مش بديل عن الكشف، وفي الحالات الطارئة اتصل بالطوارئ.</p>
+    </div>
+  </section>
+
+  <div class="done" id="doneView">
+    <div class="tick">✓</div>
+    <h1 style="margin-bottom:4px">تم الحجز</h1>
+    <p class="meta" id="doneMeta"></p>
+    <p class="meta" style="font-size:12.5px">تقدر تشوفه في «طلباتي» على الجهاز ده، أو بكود على جهاز تاني.</p>
+    <div class="code" id="codeOut" style="display:none"></div>
+    <a class="send" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:320px;margin:18px auto 0">طلباتي</a>
+  </div>
+
+  <div class="done" id="chatDone">
+    <div class="tick">✓</div>
+    <h1 style="margin-bottom:4px">تم إرسال رسالتك</h1>
+    <p class="meta">الصيدلية هتشوفها ومعاها اسم الطبيب، والرد هيوصلك في «رسائل الصيدلية» في صفحة طلباتي.</p>
+    <a class="send" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:320px;margin:18px auto 0">طلباتي</a>
+  </div>
+</main>
+
+<script type="module">
+import { db, doc, setDoc, addDoc, collection, serverTimestamp } from './app-live.js';
+const $ = id => document.getElementById(id);
+const HOME = 'index.html';
+
+/* Exam fee is one field per doctor. null = not set yet, shown as the clinic's wording. */
+const SPECS = [
+  {k:'باطنة', t:'باطنة', d:'كشف وفحص عام ومتابعة الأمراض المزمنة.'},
+  {k:'أطفال', t:'أطفال', d:'كشف الأطفال والتطعيمات ومتابعة النمو.'},
+  {k:'أسنان', t:'أسنان', d:'كشف وتنظيف وحشو وعلاج اللثة.'},
+  {k:'جلدية', t:'جلدية', d:'مشاكل البشرة والشعر والعلاج التجميلي.'},
+  {k:'نساء وتوليد', t:'نساء وتوليد', d:'متابعة الحمل والفحص النسائي.'},
+  {k:'تغذية', t:'تغذية', d:'أنظمة غذائية ومتابعة الوزن.'}
+];
+const DOCS = [
+  {name:'د. أحمد سامي', sp:'باطنة', days:'السبت والثلاثاء', times:['17:00','18:00','19:00','20:00'], fee:null, photo:null},
+  {name:'د. منى عبد الرحمن', sp:'أطفال', days:'السبت والاثنين والأربعاء', times:['16:00','17:00','18:00'], fee:null, photo:null},
+  {name:'د. كريم فتحي', sp:'أسنان', days:'يوميًا ما عدا الجمعة', times:['14:00','15:00','16:00','19:00'], fee:null, photo:null},
+  {name:'د. هالة منصور', sp:'جلدية', days:'الأحد والثلاثاء والخميس', times:['18:00','19:00','20:00'], fee:null, photo:null},
+  {name:'د. ياسمين عادل', sp:'نساء وتوليد', days:'الاثنين والأربعاء', times:['12:00','13:00','17:00'], fee:null, photo:null},
+  {name:'د. عمر الشريف', sp:'تغذية', days:'الخميس والسبت', times:['11:00','12:00','13:00'], fee:null, photo:null}
+];
+const DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const initial = n => (n||'').replace('د. ','').trim().charAt(0) || 'د';
+const esc = s => String(s||'').replace(/</g,'&lt;');
+
+/* ---------- level 1 ---------- */
+$('specs').innerHTML = SPECS.map(s=>{
+  const n = DOCS.filter(d=>d.sp===s.k).length;
+  return `<button class="spec" data-sp="${s.k}"><span class="n">${n} طبيب</span><div class="ic">+</div><h3>${s.t}</h3><p>${s.d}</p></button>`;
+}).join('');
+
+/* ---------- router ---------- */
+let curSp = null, curDoc = null, day = '', time = '';
+
+function show(which){
+  $('lvl1').hidden = which!=='1';
+  $('lvl2').hidden = which!=='2';
+  $('lvl3').hidden = which!=='3';
+  $('doneView').classList.remove('on');
+  $('chatDone').classList.remove('on');
+  window.scrollTo(0,0);
+}
+
+function renderSpec(k){
+  curSp = SPECS.find(s=>s.k===k) || SPECS[0];
+  $('spTitle').textContent = curSp.t;
+  $('spDesc').textContent = curSp.d;
+  const list = DOCS.filter(d=>d.sp===curSp.k);
+  $('docList').innerHTML = list.map(d=>`<button class="doc" data-doc="${esc(d.name)}">
+      <div class="av">${initial(d.name)}</div>
+      <div><h4>${esc(d.name)}</h4><div class="sp">${esc(d.sp)}</div><p class="dy">${esc(d.days)} · ${d.times.length} مواعيد</p></div>
+      <span class="go">‹</span></button>`).join('') || '<div class="card">مفيش أطباء في التخصص ده لسه.</div>';
+  show('2');
+}
+
+function renderDoc(name){
+  curDoc = DOCS.find(d=>d.name===name) || DOCS[0];
+  $('dAv').textContent = initial(curDoc.name);
+  $('dName').textContent = curDoc.name;
+  $('dSp').textContent = curDoc.sp;
+  $('dFee').textContent = curDoc.fee ? (Number(curDoc.fee).toLocaleString('en-US')+' ج.م') : 'سعر الكشف يُحدَّد من العيادة';
+  $('dDays').textContent = curDoc.days;
+  $('dTimes').textContent = curDoc.times.join(' · ');
+  $('bookCard').hidden = true; $('chatCard').hidden = true;
+  $('bookDoc').textContent = curDoc.name;
+  $('chatDoc').textContent = curDoc.name;
+  $('days').innerHTML = DAYS.map(d=>`<button data-d="${d}">${d}</button>`).join('');
+  $('times').innerHTML = ''; day=''; time='';
+  const p = window.PROFILE && window.PROFILE.get ? window.PROFILE.get() : null;
+  if (p) { $('name').value = p.name||''; $('phone').value = p.phone||''; }
+  show('3');
+}
+
+function route(){
+  const h = location.hash || '#/';
+  const m1 = h.match(/^#\/sp\/(.+)$/);
+  const m2 = h.match(/^#\/doc\/([^/]+)(?:\/(book|chat))?$/);
+  if (m1) return renderSpec(decodeURIComponent(m1[1]));
+  if (m2) { renderDoc(decodeURIComponent(m2[1])); if (m2[2]==='book') openBook(); if (m2[2]==='chat') openChat(); return; }
+  curSp = null; curDoc = null; show('1');
+}
+window.addEventListener('hashchange', route);
+
+document.addEventListener('click', e=>{
+  const s = e.target.closest('[data-sp]');
+  if (s) { location.hash = '#/sp/' + encodeURIComponent(s.dataset.sp); return; }
+  const d = e.target.closest('[data-doc]');
+  if (d) { location.hash = '#/doc/' + encodeURIComponent(d.dataset.doc); return; }
+  const g = e.target.closest('[data-go]');
+  if (g) { location.hash = g.dataset.go; }
+});
+
+function openBook(){ $('bookCard').hidden = false; $('chatCard').hidden = true; $('bookCard').scrollIntoView({behavior:'smooth',block:'start'}); }
+function openChat(){ $('chatCard').hidden = false; $('bookCard').hidden = true; $('chatCard').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+$('bookBtn').onclick = openBook;
+$('chatBtn').onclick = openChat;
+$('backDocs').onclick = () => { location.hash = curDoc ? '#/sp/' + encodeURIComponent(curDoc.sp) : '#/'; };
+
+$('days').onclick = e => {
+  const b = e.target.closest('button[data-d]'); if(!b) return;
+  day = b.dataset.d;
+  [...$('days').children].forEach(x=>x.classList.toggle('on', x===b));
+  $('times').innerHTML = (curDoc?curDoc.times:[]).map(t=>`<button data-t="${t}">${t}</button>`).join('');
+  time='';
+};
+$('times').onclick = e => {
+  const b = e.target.closest('button[data-t]'); if(!b) return;
+  time = b.dataset.t;
+  [...$('times').children].forEach(x=>x.classList.toggle('on', x===b));
+};
+
+const newCode = () => {
+  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return [...crypto.getRandomValues(new Uint8Array(6))].map(n=>abc[n%abc.length]).join('');
+};
+const normPhone = v => {
+  let d=(v||'').replace(/\D/g,'');
+  if(d.startsWith('002')) d=d.slice(2);
+  if(d.startsWith('20')) d='0'+d.slice(2);
+  return d;
+};
+
+$('send').onclick = async () => {
+  const name = $('name').value.trim();
+  const phone = normPhone($('phone').value);
+  const okN = name.length>=2, okP = /^01[0125]\d{8}$/.test(phone);
+  $('errName').classList.toggle('on', !okN);
+  $('errPhone').classList.toggle('on', !okP);
+  $('errSlot').classList.toggle('on', !(day && time));
+  if(!okN || !okP || !day || !time) return;
+  $('errSend').classList.remove('on');
+  $('send').disabled = true; $('send').textContent='بنبعت…';
+  const code = newCode();
+  const booking = {
+    code, name, phone, status:'pending',
+    specialty: curDoc.sp, doctor: curDoc.name, day, time,
+    note: $('note').value.trim(), createdAt: serverTimestamp()
+  };
+  try {
+    const ref = await addDoc(collection(db,'bookings'), booking);
+    try { await setDoc(doc(db,'lookups', phone + '_' + code), {phone, code, kind:'booking', refId: ref.id, createdAt: serverTimestamp()}); } catch(e){}
+    try {
+      const kept = JSON.parse(localStorage.getItem('myOrders')||'[]');
+      kept.unshift({kind:'booking', id: ref.id, code, at: Date.now()});
+      localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
+    } catch(e){}
+    $('doneMeta').textContent = `${curDoc.name} — ${day} ${time}`;
+    $('codeOut').textContent = code;
+    show('done'); $('doneView').classList.add('on');
+  } catch(e) {
+    $('send').disabled=false; $('send').textContent='تأكيد الحجز';
+    $('errSend').textContent='الحجز ما اتبعتش. جرّب تاني بعد شوية.';
+    $('errSend').classList.add('on');
+    console.error(e);
+  }
+};
+
+$('chatSend').onclick = async () => {
+  const text = $('chatText').value.trim();
+  const p = window.PROFILE && window.PROFILE.get ? window.PROFILE.get() : null;
+  const name = (p && p.name || $('name').value || '').trim();
+  const phone = normPhone((p && p.phone) || $('phone').value || '');
+  $('errChat').classList.toggle('on', text.length < 3);
+  if (text.length < 3) return;
+  if (!/^01[0125]\d{8}$/.test(phone)) { $('errChat').classList.add('on'); $('errChat').textContent='محتاجين رقم موبايل صحيح من بياناتك، عدّلها من زر البروفايل في الهيدر.'; return; }
+  $('errChatSend').classList.remove('on');
+  $('chatSend').disabled = true; $('chatSend').textContent='بنبعت…';
+  try {
+    const subject = 'استشارة — ' + curDoc.name;
+    const ref = await addDoc(collection(db,'threads'), {
+      subject, doctor: curDoc.name, specialty: curDoc.sp,
+      customerName: name.slice(0,60), customerPhone: phone,
+      kind: 'doctor', status: 'open', lastText: text.slice(0,180),
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    await addDoc(collection(db,'threads', ref.id, 'messages'), {
+      from: 'customer', text: text.slice(0,1000), createdAt: serverTimestamp()
+    });
+    try {
+      const kept = JSON.parse(localStorage.getItem('myOrders')||'[]');
+      kept.unshift({kind:'thread', id: ref.id, at: Date.now()});
+      localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
+    } catch(e){}
+    show('done'); $('chatDone').classList.add('on');
+  } catch(e) {
+    $('chatSend').disabled=false; $('chatSend').textContent='ابعت الرسالة';
+    $('errChatSend').textContent='الرسالة ما اتبعتتش. جرّب تاني بعد شوية.';
+    $('errChatSend').classList.add('on');
+    console.error(e);
+  }
+};
+
+route();
+</script>
+</body>
+</html>

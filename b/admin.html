@@ -21,8 +21,7 @@ input:focus,select:focus{border-color:var(--accent-line)}
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
 aside{background:var(--surf);border-inline-end:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:18px}
-.logo .mk{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));border:1px solid var(--mark-line);display:grid;place-items:center;color:var(--accent)}
-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--txt-2);font-size:14px;margin-bottom:4px}
+.logo nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--txt-2);font-size:14px;margin-bottom:4px}
 nav a:hover{background:var(--surf2)}
 nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:700;border:1px solid var(--accent-line-3)}
 .side-foot{position:absolute;bottom:14px;inset-inline:12px;font-size:11.5px;color:var(--mut-2)}
@@ -71,8 +70,8 @@ tr:last-child td{border-bottom:0}
   nav a{white-space:nowrap;margin:0}
   .side-foot{display:none}
 }
-.mk{position:relative;overflow:hidden}
-.mk img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.mk{width:48px;height:48px;border-radius:14px;background:#f4f0ea;border:1px solid rgba(0,0,0,.10);display:grid;place-items:center;padding:4px;overflow:hidden;position:relative;flex:0 0 auto}
+.mk img{width:100%;height:100%;object-fit:contain;border-radius:9px}
 .mk.haslogo span{display:none}
 </style>
 </head>

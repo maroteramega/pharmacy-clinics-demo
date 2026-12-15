@@ -25,7 +25,6 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hdr-in{display:flex;align-items:center;gap:12px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
-.brand .mk{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
 .brand .mk span{color:var(--accent);font-weight:800}
 .back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
 main{padding:20px 0 60px}
@@ -72,10 +71,10 @@ textarea{min-height:76px;padding:10px 12px}
 @media(max-width:860px){
   h1{font-size:20px}
   .brand{font-size:14.5px;gap:8px}
-  .brand .mk{width:32px;height:32px}
-  .seg button{flex:1 1 100%}
+    .seg button{flex:1 1 100%}
 }
-.brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:11px}
+.brand .mk{width:48px;height:48px;border-radius:14px;background:#f4f0ea;display:grid;place-items:center;border:1px solid rgba(0,0,0,.10);box-shadow:0 1px 2px rgba(0,0,0,.35);padding:4px;overflow:hidden;flex:0 0 auto}
+.brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:9px}
 .brand .mk.haslogo span{display:none}
 </style>
 </head>

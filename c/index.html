@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-palette="logo">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C · [rose] صيدلية وعيادات د. محمد مرسي</title>
+<meta name="description" content="صيدلية وعيادات د. محمد مرسي: كتالوج منتجات، حجز مواعيد، واستفسارات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="cart.css">
+<script src="theme.js"></script>
+<script src="cart.js" defer></script>
+<script type="module" src="profile.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.strip{background:var(--accent-soft);color:var(--accent-tint);font-size:12px;text-align:center;padding:7px 10px;border-bottom:1px solid var(--strip-line)}
+.strip b{color:var(--accent)}
+header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.brand .mk span{color:var(--accent);font-weight:800}
+.hdr-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;position:relative}
+.icon-btn:hover{border-color:var(--line-2)}
+.badge-dot{position:absolute;top:7px;inset-inline-end:7px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+main{padding-bottom:86px}
+.hero{padding:26px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.hero-logo{height:66px;width:auto;object-fit:contain;margin-bottom:12px}
+h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 20px;color:var(--mut);font-size:15.5px;max-width:46ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15.5px;flex:1 1 190px;max-width:250px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-outline{border:1.5px solid var(--accent);color:var(--accent)}
+.stage3d{position:relative;height:250px;border-radius:22px;background-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.55)),url('../assets/hero.jpg'),radial-gradient(120% 90% at 30% 10%,var(--stage-1) 0%,var(--stage-2) 55%,var(--stage-3) 100%);background-size:cover,cover,auto;background-position:center,center,center;border:1px solid var(--stage-line);display:grid;place-items:center;overflow:hidden;perspective:800px}
+.box3d{width:120px;height:150px;position:relative;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-22deg);transition:transform .2s ease}
+.box3d .face{position:absolute;inset:0;border-radius:14px;background:linear-gradient(150deg,var(--box-1),var(--box-2));border:1px solid var(--box-line);box-shadow:inset 0 0 30px var(--shadow)}
+.box3d .face.front{transform:translateZ(26px)}
+.box3d .face.back{transform:rotateY(180deg) translateZ(26px)}
+.box3d .face.side{width:52px;transform:rotateY(90deg) translateZ(94px)}
+.box3d .cap{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:56px;height:10px;border-radius:6px;background:var(--box-cap)}
+.box3d .lbl{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--accent-tint-2);letter-spacing:.5px}
+.stage3d .fallback{position:absolute;inset:0;display:none;place-items:center}
+.stage3d .fallback svg{width:130px;height:auto;opacity:.95}
+.stage3d.static .box3d{display:none}
+.stage3d.static .fallback{display:grid}
+.sect{margin:34px 0 0}
+.sect-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sect-head h2{font-size:19px;margin:0;font-weight:800}
+.sect-head .more{margin-inline-start:auto;color:var(--accent);font-size:13.5px;font-weight:600}
+.cat-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.cat-strip::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:10px 16px;border-radius:999px;background:var(--surf);border:1px solid var(--line);font-size:13.5px;color:var(--txt-2);white-space:nowrap}
+.chip.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:700}
+.search{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
+.field{background:var(--surf);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:50px}
+.field input{border:0;background:none;color:var(--txt);font:inherit;width:100%;outline:none}
+.field input::placeholder{color:var(--mut-2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.thumb{position:relative;aspect-ratio:1/.82;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ph{color:var(--accent-line-2);font-size:30px;font-weight:800;opacity:.8}
+.thumb .ph small{display:block;font-size:10.5px;color:var(--accent-line-3);font-weight:500;margin-top:4px}
+.tag{position:absolute;top:8px;inset-inline-start:8px;font-size:10.5px;padding:3px 9px;border-radius:999px;background:var(--tag-bg);border:1px solid var(--line-2);color:var(--accent-tint)}
+.tag.rx{color:var(--rx-txt);border-color:var(--rx-line);background:var(--rx-bg)}
+.card .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:14.5px;margin:0;font-weight:700;line-height:1.45}
+.card .desc{font-size:12.5px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.card .price{font-weight:800;color:var(--txt-3);font-size:15px}
+.card .row{display:flex;align-items:center;gap:8px;margin-top:auto}
+.card .order{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px}
+.card .order[disabled],.card .order.off{background:var(--off-bg);color:var(--off-txt);cursor:not-allowed;pointer-events:none}
+.oos{position:absolute;inset:0;background:var(--overlay);display:grid;place-items:center;font-size:13px;color:var(--txt-2);font-weight:700}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--foot-bg);padding:26px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+footer h4{font-size:14px;margin:0 0 8px;color:var(--txt-3)}
+footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
+.map{margin-top:10px;height:110px;border-radius:14px;border:1px solid var(--line);background:
+  repeating-linear-gradient(90deg,var(--map-1) 0 18px,var(--map-2) 18px 36px);display:grid;place-items:center;color:var(--accent-line-4);font-size:12px}
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--nav-bg);border-top:1px solid var(--line);display:none}
+.bottom-nav ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:6px 0 8px}
+.bottom-nav a{display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--mut);padding:6px 0}
+.bottom-nav a.on{color:var(--accent)}
+.bottom-nav svg{width:22px;height:22px}
+.empty{color:var(--mut);font-size:14px;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage3d{order:-1;height:210px}
+  h1{font-size:25px}
+  .foot-grid{grid-template-columns:1fr}
+  .bottom-nav{display:block}
+  .search{grid-template-columns:1fr auto}
+  .brand{font-size:15px;gap:8px}
+    .hdr-actions .icon-btn:first-child{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .card h3{font-size:13.5px}
+  .btn{flex:1 1 100%;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .card:hover{transform:none}
+}
+
+
+.strip-row{display:flex;gap:12px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.strip-row::-webkit-scrollbar{display:none}
+.scard{flex:0 0 168px;background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.scard .sthumb{aspect-ratio:1/.8;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:24px;overflow:hidden;position:relative}
+.scard .sthumb img{width:100%;height:100%;object-fit:cover}
+.scard .sb{padding:9px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.scard .sn{font-size:12.5px;font-weight:700;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.scard .sp{font-size:13px;font-weight:800;color:var(--accent);margin:0}
+.scard button{margin-top:auto;min-height:34px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-line-3);color:var(--accent);font-weight:700;font-size:11.5px}
+.strip-note{color:var(--mut-2);font-size:11px;margin:-6px 0 10px}
+.offer-tag{position:absolute;top:7px;inset-inline-start:7px;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--rx-bg);border:1px solid var(--rx-line);color:var(--rx-txt)}
+.brand .mk{width:48px;height:48px;border-radius:14px;background:#f4f0ea;display:grid;place-items:center;border:1px solid rgba(0,0,0,.10);box-shadow:0 1px 2px rgba(0,0,0,.35);padding:4px;overflow:hidden;flex:0 0 auto}
+.brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+.brand .mk.haslogo span{display:none}
+</style>
+</head>
+<body>
+<div class="strip"><b>تجريبي</b></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html">
+      <span class="mk"><img src="../assets/logo.png" alt="" onerror="this.remove()" onload="this.parentNode.classList.add('haslogo')"><span>M</span></span>
+      <span>صيدلية وعيادات د. محمد مرسي</span>
+    </a>
+    <div class="hdr-actions">
+      <a class="icon-btn" href="orders.html" aria-label="رسايلي">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/></svg>
+        <span class="badge-dot"></span>
+      </a>
+      <a class="icon-btn" href="cart.html" aria-label="السلة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16l-1.4 12.1a2 2 0 0 1-2 1.9H7.4a2 2 0 0 1-2-1.9z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <img class="hero-logo" src="../assets/logo.png" alt="" onerror="this.remove()">
+          <h1>صيدلية وعيادات د. محمد مرسي، رعايتك في مكان واحد</h1>
+        <p>اطلب دواءك ومستحضراتك، احجز كشف في العيادة، وتابع طلبك وحجزك من حسابك — كل ده من الموبايل.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pharmacy">اطلب من الصيدلية</a>
+          <a class="btn btn-outline" href="clinics.html">احجز في العيادة</a>
+        </div>
+      </div>
+      <div class="stage3d" id="stage3d" aria-hidden="true">
+        <div class="box3d" id="box3d">
+          <div class="face front"><div class="cap"></div><div class="lbl">PHARMACY</div></div>
+          <div class="face back"></div>
+          <div class="face side"></div>
+        </div>
+        <div class="fallback">
+          <svg viewBox="0 0 120 150" fill="none"><rect x="18" y="24" width="84" height="108" rx="12" fill="var(--box-2)" stroke="var(--box-line)"/><rect x="46" y="10" width="28" height="16" rx="5" fill="var(--box-cap)"/><rect x="30" y="60" width="60" height="8" rx="4" fill="var(--box-line)"/><rect x="30" y="78" width="40" height="8" rx="4" fill="var(--accent-line)"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="wrap sect" id="popular">
+    <div class="sect-head"><h2>الأكثر طلبًا</h2></div>
+    <p class="strip-note">ترتيب تجريبي لحد ما تبدأ الطلبات الحقيقية.</p>
+    <div class="strip-row" id="popRow"></div>
+  </section>
+
+  <section class="wrap sect" id="offers">
+    <div class="sect-head"><h2>العروض</h2></div>
+    <p class="strip-note">عروض تجريبية للعرض فقط — الأسعار هي نفس أسعار الكتالوج، ومفيش خصم حقيقي متحسب.</p>
+    <div class="strip-row" id="offRow"></div>
+  </section>
+  <section class="wrap sect" id="pharmacy">
+    <div class="sect-head"><h2>الكتالوج</h2><a class="more" href="#pharmacy">كل المنتجات</a></div>
+    <div class="cat-strip" id="chips"></div>
+    <div class="search">
+      <label class="field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut-2)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ابحث باسم المنتج">
+      </label>
+      <button class="btn btn-outline" id="clear" style="min-height:50px;flex:0 0 auto;padding:0 16px">مسح</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <h4>صيدلية وعيادات د. محمد مرسي</h4>
+        <p>العنوان: شارع الجمهورية، الإسكندرية</p>
+        <p>مواعيد العمل: يوميًا من ٩ صباحًا حتى ١١ مساءً</p>
+        <div class="map">خريطة الموقع</div>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <p style="margin-top:6px">أرقام التليفون والواتساب هتتضاف قبل التشغيل.</p>
+        <p>لأي استفسار: اطلب من الكتالوج أو ابعت رسالة من صفحة طلباتي.</p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <p><a href="orders.html">حسابي وطلباتي</a></p>
+        <p><a href="admin.html">لوحة التحكم</a></p>
+        <p><a href="#pharmacy">الكتالوج</a></p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<nav class="bottom-nav">
+  <ul>
+    <li><a class="on" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</a></li>
+    <li><a href="#pharmacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="6" width="17" height="14" rx="3"/><path d="M8 6V4.5h8V6"/></svg>الصيدلية</a></li>
+    <li><a href="clinics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>العيادات</a></li>
+    <li><a href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/></svg>رسايلي</a></li>
+  </ul>
+</nav>
+
+<script type="module">
+import { db, getDocs, collection } from './app-live.js';
+
+const CATS = ['الكل','أدوية','عناية بالشعر','عناية بالبشرة','مستحضرات تجميل','فيتامينات','الأم والطفل'];
+const FALLBACK = [
+ {"id":"p1","name":"باراسيتامول 500 مجم","desc":"مسكن للألم وخافض للحرارة، مناسب للصداع وآلام الجسم.","price":21,"cat":"أدوية","rx":false,"stock":true,"image":"../assets/p1.jpg"},
+ {"id":"p2","name":"أوميبرازول 20 مجم","desc":"لعلاج حموضة المعدة والارتجاع، يُستخدم بوصفة طبية.","price":48,"cat":"أدوية","rx":true,"stock":true,"image":"../assets/p2.jpg"},
+ {"id":"p3","name":"فيتامين د 1000 وحدة","desc":"مكمل غذائي يومي لدعم العظام والمناعة.","price":120,"cat":"فيتامينات","rx":false,"stock":true,"image":"../assets/p3.jpg"},
+ {"id":"p4","name":"فيتامين سي 500","desc":"مضاد للأكسدة ودعم للمناعة، بطعم البرتقال.","price":75,"cat":"فيتامينات","rx":false,"stock":true,"image":"../assets/p4.jpg"},
+ {"id":"p5","name":"شامبو للشعر الدهني","desc":"يقلل الدهون ويترك الشعر نظيفًا لفترة أطول.","price":145,"cat":"عناية بالشعر","rx":false,"stock":true,"image":"../assets/p5.jpg"},
+ {"id":"p6","name":"زيت شعر بالأرجان","desc":"زيت خفيف للشعر الجاف والمتقصف.","price":210,"cat":"عناية بالشعر","rx":false,"stock":false},
+ {"id":"p7","name":"كريم مرطب للبشرة الجافة","desc":"كريم غني بالجليسرين للبشرة الجافة والحساسة.","price":185,"cat":"عناية بالبشرة","rx":false,"stock":true},
+ {"id":"p8","name":"واقي شمس SPF 50","desc":"واقي شمس خفيف غير دهني يناسب البشرة الدهنية.","price":260,"cat":"عناية بالبشرة","rx":false,"stock":true},
+ {"id":"p9","name":"سيروم فيتامين سي 10%","desc":"سيروم مركّز يقلل البقع الداكنة مع الاستخدام المنتظم.","price":340,"cat":"مستحضرات تجميل","rx":false,"stock":true,"image":"../assets/p9.jpg"},
+ {"id":"p10","name":"أحمر شفاه مطفي","desc":"لون هادئ مناسب للاستخدام اليومي.","price":150,"cat":"مستحضرات تجميل","rx":false,"stock":true},
+ {"id":"p11","name":"حفاضات أطفال مقاس 3","desc":"حفاضات ناعمة على البشرة مع شريط مطاطي مرن.","price":230,"cat":"الأم والطفل","rx":false,"stock":true,"image":"../assets/p11.jpg"},
+ {"id":"p12","name":"غسول وجه للطفل","desc":"غسول خفيف لتنظيف بشرة الطفل يوميًا.","price":95,"cat":"الأم والطفل","rx":false,"stock":true}
+];
+
+let PRODUCTS = FALLBACK.slice();
+let state = { cat:'الكل', q:'' };
+
+const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
+const el = id => document.getElementById(id);
+
+function chips(){
+  el('chips').innerHTML = CATS.map(c=>`<button class="chip${c===state.cat?' on':''}" data-cat="${c}">${c}</button>`).join('');
+  el('chips').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{ state.cat=b.dataset.cat; chips(); render(); });
+}
+
+function render(){
+  const q = state.q.trim();
+  let list = PRODUCTS.filter(p=>{
+    const okCat = state.cat==='الكل' || p.cat===state.cat;
+    const okQ = !q || (p.name||'').includes(q) || String(p.price).includes(q);
+    return okCat && okQ;
+  });
+  el('grid').innerHTML = list.length ? list.map(p=>{
+    const img = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+      : `<div class="ph">${(p.name||'?').trim().charAt(0)}<small>صورة المنتج قريبًا</small></div>`;
+    return `<article class="card">
+      <div class="thumb">${p.rx?'<span class="tag rx">بروشتة</span>':''}${img}${p.stock===false?'<div class="oos">غير متوفر</div>':''}</div>
+      <div class="body">
+        <h3>${p.name||''}</h3>
+        <p class="desc">${p.desc||p.sub||''}</p>
+        <div class="row"><span class="price">${money(p.price)}</span>
+        ${p.stock===false
+          ? '<span class="order off" aria-disabled="true">غير متوفر</span>'
+          : `<button class="order" data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">أضف للسلة</button>`}</div>
+      </div>
+    </article>`;
+  }).join('') : '<div class="empty">مفيش منتجات مطابقة للبحث</div>';
+}
+
+
+function scard(p, offer){
+  const img = p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.name||'?').trim().charAt(0);
+  return `<article class="scard">
+    <div class="sthumb">${offer?'<span class="offer-tag">عرض</span>':''}${img}</div>
+    <div class="sb"><p class="sn">${p.name||''}</p><p class="sp">${money(p.price)}</p>
+    <button data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">أضف للسلة</button></div>
+  </article>`;
+}
+function strips(){
+  const popKeys = ['باراسيتامول','أوميبرازول','فيتامين','شامبو'];
+  const pop = PRODUCTS.filter(p=>popKeys.some(k=>(p.name||'').includes(k))).slice(0,4);
+  const pool = pop.length ? pop : PRODUCTS.slice(0,4);
+  const el1 = document.getElementById('popRow'); if (el1) el1.innerHTML = pool.map(p=>scard(p,false)).join('');
+  const offKeys = ['عناية','سيروم','غسول'];
+  const offers = PRODUCTS.filter(p=>offKeys.some(k=>(p.cat||'').includes(k)||(p.name||'').includes(k))).slice(0,3);
+  const el2 = document.getElementById('offRow'); if (el2) el2.innerHTML = offers.map(p=>scard(p,true)).join('');
+}
+
+function wire(){
+  el('q').oninput = e => { state.q = e.target.value; render(); };
+  el('clear').onclick = () => { state={cat:'الكل',q:''}; el('q').value=''; chips(); render(); };
+}
+
+function setup3d(){
+  const stage = el('stage3d'), box = el('box3d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.matchMedia('(hover:hover)').matches) { stage.classList.add('static'); return; }
+  stage.addEventListener('pointermove', e=>{
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    box.style.transform = `rotateX(${-12 - y*10}deg) rotateY(${-22 + x*18}deg)`;
+  });
+  stage.addEventListener('pointerleave', ()=>{ box.style.transform = 'rotateX(-12deg) rotateY(-22deg)'; });
+}
+
+(async()=>{
+  chips(); wire(); setup3d(); render(); strips();
+  try{
+    const snap = await getDocs(collection(db,'products'));
+    if (!snap.empty){
+      PRODUCTS = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      render(); strips();
+    }
+  }catch(e){ /* keep the built-in demo list if the network or rules refuse */ }
+})();
+</script>
+</body>
+</html>
