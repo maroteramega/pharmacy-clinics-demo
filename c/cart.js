@@ -34,7 +34,7 @@
     var id=b.getAttribute('data-add'), c=read(), found=null;
     for(var i=0;i<c.length;i++){ if(c[i].id===id){ found=c[i]; break; } }
     if(found){ found.qty=(found.qty||1)+1; }
-    else { c.push({id:id, name:b.getAttribute('data-name')||'', price:Number(b.getAttribute('data-price'))||0, rx:b.getAttribute('data-rx')==='1', qty:1}); }
+    else { c.push({id:id, name:b.getAttribute('data-name')||'', price:Number(b.getAttribute('data-price'))||0, rx:b.getAttribute('data-rx')==='1', image:'../assets/products/'+id+'.webp', qty:1}); }
     write(c);
     toast('اتضاف للسلة');
   });

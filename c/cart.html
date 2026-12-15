@@ -76,6 +76,11 @@ h1{font-size:23px;margin:0 0 4px;font-weight:800}
   function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
   function save(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} paint(); }
   function money(n){ return Number(n||0).toLocaleString('en-US')+' ج.م'; }
+  function thumb(i){
+    var src=i.image||(i.id?'../assets/products/'+i.id+'.webp':'');
+    if(!src) return (i.name||'?').trim().charAt(0);
+    return '<img src="'+src+'" alt="" onerror="this.remove();this.parentNode.textContent='+JSON.stringify((i.name||'?').trim().charAt(0))+'">';
+  }
   function paint(){
     var c=read();
     if(!c.length){
@@ -84,7 +89,7 @@ h1{font-size:23px;margin:0 0 4px;font-weight:800}
     }
     $('list').innerHTML=c.map(function(i,idx){
       return '<div class="row">'+
-        '<div class="thumb">'+(i.image?'<img src="'+i.image+'" alt="">':(i.name||'?').trim().charAt(0))+'</div>'+
+        '<div class="thumb">'+thumb(i)+'</div>'+
         '<div style="flex:1"><p class="nm">'+(i.name||'')+(i.rx?'<span class="rx">بروشتة</span>':'')+'</p><p class="pr">'+money(i.price)+'</p></div>'+
         '<div class="qty"><button data-q="-1" data-i="'+idx+'">−</button><b>'+(i.qty||1)+'</b><button data-q="1" data-i="'+idx+'">+</button></div>'+
         '<button class="rm" data-r="'+idx+'">حذف</button>'+
@@ -105,8 +110,8 @@ h1{font-size:23px;margin:0 0 4px;font-weight:800}
   paint();
 })();
 </script>
-<script src="../data/contact.js?v=20261215g"></script>
-<script src="contact.js?v=20261215g" defer></script>
+<script src="../data/contact.js?v=20261215h"></script>
+<script src="contact.js?v=20261215h" defer></script>
 <script src="gate.js" defer></script>
 </body>
 </html>

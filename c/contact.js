@@ -68,6 +68,10 @@
 
 
 
+    var page = (location.pathname.split('/').pop()||'').toLowerCase();
+    var formPage = (page==='cart.html' || page==='checkout.html');
+    if (formPage) return;
+
     var fab = el('<button class="ct-fab" type="button" aria-label="تواصل وموقع الصيدلية" aria-expanded="false">'+ico('more')+'</button>');
     var items = ''
       + (map ? '<a href="'+map+'" target="_blank" rel="noopener">'+ico('pin')+'<span>الموقع على الخريطة</span></a>' : '<span class="off">'+ico('pin')+'<span>الموقع — يُضاف قريبًا</span></span>')

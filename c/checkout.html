@@ -34,7 +34,9 @@ h1{font-size:22px;margin:0 0 4px;font-weight:800}
 .card h2{font-size:15px;margin:0 0 12px;font-weight:800}
 .prow{display:flex;gap:12px;align-items:center}
 .pthumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:22px;overflow:hidden;flex:0 0 auto}
-.pthumb img{width:100%;height:100%;object-fit:cover}
+.pthumb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.rm{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--surf);border:1px solid var(--line);color:var(--mut);margin-inline-start:6px}
+.rm svg{width:17px;height:17px}
 .pname{font-weight:700;font-size:14.5px;margin:0}
 .pdesc{color:var(--mut);font-size:12px;margin:2px 0 0}
 .price{font-weight:800;color:var(--txt-3);font-size:15px}
@@ -205,20 +207,33 @@ function anyRx(){ return ITEMS.some(i=>i.rx); }
 function paint(){
   $('items').innerHTML = ITEMS.map((i,idx)=>`
     <div class="prow" style="margin-bottom:10px">
-      <div class="pthumb">${(i.name||'?').trim().charAt(0)}</div>
+      <div class="pthumb">${thumb(i)}</div>
       <div style="flex:1">
         <p class="pname">${i.name}${i.rx?'<span class="rx">بروشتة</span>':''}</p>
         <div class="price">${money(i.price)}</div>
       </div>
       <div class="qty">
         <button data-q="-1" data-i="${idx}" aria-label="تقليل">−</button><b>${i.qty||1}</b><button data-q="1" data-i="${idx}" aria-label="زيادة">+</button>
+        <button class="rm" data-del="${idx}" aria-label="حذف الصنف من الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
       </div>
     </div>`).join('') || '<p class="note">السلة فاضية. اختار منتجات من الكتالوج الأول.</p>';
   $('total').textContent = money(total());
   $('rxCard').style.display = anyRx() ? 'block' : 'none';
   $('send').disabled = ITEMS.length === 0;
 }
+function thumb(i){
+  const src = i.image || (i.id ? '../assets/products/' + i.id + '.webp' : '');
+  if (!src) return (i.name||'?').trim().charAt(0);
+  return '<img src="' + src + '" alt="" onerror="this.remove();this.parentNode.textContent=' + "'" + (i.name||'?').trim().charAt(0) + "'" + '">';
+}
 $('items').onclick = e => {
+  const del = e.target.closest('button[data-del]');
+  if (del) {
+    const k = Number(del.dataset.del);
+    ITEMS.splice(k, 1);
+    if (!productId) { const c = cart(); c.splice(k, 1); saveCart(c); }
+    paint(); return;
+  }
   const b = e.target.closest('button[data-q]'); if (!b) return;
   const i = Number(b.dataset.i), d = Number(b.dataset.q);
   ITEMS[i].qty = Math.max(1, Math.min(20, (ITEMS[i].qty||1) + d));
@@ -359,8 +374,8 @@ $('send').onclick = async () => {
 
 load();
 </script>
-<script src="../data/contact.js?v=20261215g"></script>
-<script src="contact.js?v=20261215g" defer></script>
+<script src="../data/contact.js?v=20261215h"></script>
+<script src="contact.js?v=20261215h" defer></script>
 <script src="gate.js" defer></script>
 </body>
 </html>
