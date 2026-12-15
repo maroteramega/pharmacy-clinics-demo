@@ -342,7 +342,7 @@ function setup3d(){
   chips(); wire(); setup3d(); render(); strips();
   try{
     const snap = await getDocs(collection(db,'products'));
-    if (!snap.empty){
+    if (snap.size > PRODUCTS.length){
       PRODUCTS = snap.docs.map(d=>({id:d.id, ...d.data()}));
       render(); strips();
     }
