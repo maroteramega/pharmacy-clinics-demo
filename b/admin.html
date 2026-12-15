@@ -40,6 +40,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .chip.new,.chip.pending{color:var(--st-wait);border-color:var(--rx-line);background:var(--rx-bg)}
+.chip.done{color:var(--st-ok);border-color:var(--accent-line-3);background:var(--accent-soft)}
 .chip.confirmed{color:var(--st-ok);border-color:var(--accent-line-3);background:var(--accent-soft)}
 .chip.preparing{color:var(--st-prep)}
 .chip.cancelled,.chip.rejected{color:var(--st-cancel)}
@@ -157,7 +158,7 @@ const $ = id => document.getElementById(id);
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 const when = ts => ts && ts.toDate ? ts.toDate().toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) : '';
 const normPhone = v => { let d=(v||'').replace(/\D/g,''); if(d.startsWith('002'))d=d.slice(2); if(d.startsWith('20'))d='0'+d.slice(2); return d; };
-const LABEL = {new:'جديد', pending:'بانتظار التأكيد', confirmed:'مؤكد', preparing:'قيد التجهيز', delivered:'تم التسليم', cancelled:'ملغي', rejected:'مرفوض'};
+const LABEL = {new:'جديد', done:'تم'};
 
 function toast(msg, err){
   const t = document.createElement('div');
@@ -252,7 +253,7 @@ async function loadThreads(){
 
 function stats(){
   $('sOrders').textContent = ORDERS.length;
-  $('sSales').textContent = money(ORDERS.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(Number(o.total)||0),0));
+  $('sSales').textContent = money(ORDERS.reduce((s,o)=>s+(Number(o.total)||0),0));
   $('sBookings').textContent = BOOKINGS.length;
   $('sProducts').textContent = PRODUCTS.length;
   $('latest').innerHTML = ORDERS.slice(0,4).map(o=>`
@@ -274,9 +275,8 @@ function renderOrders(){
       <td><b>${money(o.total)}</b><div style="color:var(--mut);font-size:11.5px">${o.payment==='transfer'?'تحويل':'كاش'}</div></td>
       <td><span class="chip ${o.status||'new'}">${LABEL[o.status]||o.status||''}</span></td>
       <td class="row">
-        <button class="btn" data-ost="confirmed" data-id="${o.id}">تأكيد</button>
-        <button class="btn" data-ost="preparing" data-id="${o.id}">تجهيز</button>
-        <button class="btn dan" data-ost="cancelled" data-id="${o.id}">إلغاء</button>
+        <button class="btn pri" data-ost="done" data-id="${o.id}">تم</button>
+        <button class="btn" data-ost="new" data-id="${o.id}">رجوع لجديد</button>
       </td></tr>`).join('')}
   </tbody></table>`;
 }
@@ -299,8 +299,8 @@ function renderBookings(){
       <td>${b.day||''} ${b.time||''}</td>
       <td><span class="chip ${b.status||'pending'}">${LABEL[b.status]||b.status||''}</span></td>
       <td class="row">
-        <button class="btn" data-bst="confirmed" data-id="${b.id}">تأكيد</button>
-        <button class="btn dan" data-bst="cancelled" data-id="${b.id}">إلغاء</button>
+        <button class="btn pri" data-bst="done" data-id="${b.id}">تم</button>
+        <button class="btn" data-bst="new" data-id="${b.id}">رجوع لجديد</button>
       </td></tr>`).join('')}
   </tbody></table>`;
 }

@@ -1,4 +1,5 @@
-/* Cart shared by the shop pages: localStorage, a floating bar, and the checkout page reads it. */
+/* Cart shared by the shop pages: localStorage, a count on the header cart icon,
+   and a short toast at the top. The checkout page reads the same storage. */
 (function(){
   var KEY='cart';
   function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
@@ -7,27 +8,24 @@
   function count(c){ return c.reduce(function(s,i){ return s+(i.qty||1); },0); }
   function total(c){ return c.reduce(function(s,i){ return s+(Number(i.price)||0)*(i.qty||1); },0); }
 
-  function bar(){
-    var el=document.getElementById('cartbar');
-    if(!el){
-      el=document.createElement('div'); el.id='cartbar'; el.className='cartbar';
-      el.innerHTML='<div class="cb-in"><span class="cb-n"></span><span class="cb-t"></span><a class="cb-go" href="cart.html">السلة</a></div>';
-      document.body.appendChild(el);
-    }
-    return el;
-  }
+  /* the header cart icon carries the count; no bar parked over the page */
   function paint(){
-    var c=read(), el=bar(), n=count(c);
-    if(!n){ el.style.display='none'; return; }
-    el.style.display='block';
-    el.querySelector('.cb-n').textContent = n+' عنصر';
-    el.querySelector('.cb-t').textContent = money(total(c));
+    var n=count(read());
+    var links=document.querySelectorAll('a[href$="cart.html"]');
+    for(var i=0;i<links.length;i++){
+      var a=links[i];
+      var b=a.querySelector('.cart-n');
+      if(!n){ if(b) b.remove(); continue; }
+      if(!b){ b=document.createElement('span'); b.className='cart-n'; a.appendChild(b); }
+      b.textContent = n;
+      a.setAttribute('aria-label','السلة — '+n+' عنصر');
+    }
   }
   function toast(msg){
     var t=document.getElementById('carttoast');
-    if(!t){ t=document.createElement('div'); t.id='carttoast'; t.className='carttoast'; document.body.appendChild(t); }
+    if(!t){ t=document.createElement('div'); t.id='carttoast'; t.className='carttoast'; t.setAttribute('role','status'); document.body.appendChild(t); }
     t.textContent=msg; t.classList.add('on');
-    clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.classList.remove('on'); }, 1800);
+    clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.classList.remove('on'); }, 1600);
   }
   document.addEventListener('click', function(e){
     var b=e.target.closest('[data-add]');

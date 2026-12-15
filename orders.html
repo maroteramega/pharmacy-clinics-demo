@@ -15,69 +15,71 @@
 body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
 .strip{background:var(--accent-soft);color:var(--accent-tint);font-size:12px;text-align:center;padding:7px 10px;border-bottom:1px solid var(--strip-line)}
 .strip b{color:var(--accent)}
 header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hdr-in{display:flex;align-items:center;gap:12px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
-.brand .mk{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
+.brand .mk{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line);position:relative;overflow:hidden}
 .brand .mk span{color:var(--accent);font-weight:800}
+.brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:11px}
+.brand .mk.haslogo span{display:none}
 .back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
-main{padding:20px 0 60px}
-h1{font-size:23px;margin:0 0 4px;font-weight:800}
+main{padding:22px 0 60px}
+h1{font-size:24px;margin:0 0 4px;font-weight:800}
 .sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
-.card h2{font-size:15px;margin:0 0 10px}
-.ohead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+h2{font-size:16px;margin:22px 0 10px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:12px}
+.ohead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .ohead b{font-size:14.5px}
-.st{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.st.new,.st.pending{color:var(--st-wait);border-color:var(--rx-line);background:var(--rx-bg)}
-.st.confirmed{color:var(--st-ok);border-color:var(--accent-line-3);background:var(--accent-soft)}
-.st.preparing{color:var(--st-prep);border-color:var(--line)}
-.st.cancelled,.st.rejected{color:var(--st-cancel);border-color:var(--line)}
-.meta{color:var(--mut);font-size:12px;margin:0}
-.code{font-weight:800;letter-spacing:2px;color:var(--accent);direction:ltr}
-.items{font-size:13px;color:var(--txt-2);margin:6px 0 0}
-.tot{font-weight:800;color:var(--txt-3);margin-top:6px}
-.empty{color:var(--mut);font-size:13.5px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:16px}
-label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
-input{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
+.ok{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line-3);border-radius:999px;padding:3px 10px}
+.code{font-size:12.5px;font-weight:800;letter-spacing:2px;color:var(--mut);direction:ltr}
+.items{margin:4px 0;font-size:13.5px;color:var(--txt-2)}
+.tot{font-weight:800;color:var(--accent);font-size:15px}
+.meta{color:var(--mut);font-size:12.5px;margin:2px 0 0}
+.empty{color:var(--mut);font-size:13px;background:var(--surf);border:1px dashed var(--line);border-radius:var(--r);padding:16px;text-align:center}
+.other{border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+.other p{color:var(--mut);font-size:12.5px;margin:0 0 8px}
+.other .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px}
+input{width:100%;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;font-size:14px;outline:none}
 input:focus{border-color:var(--accent-line)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.send{width:100%;min-height:50px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;margin-top:14px}
+.small{min-height:42px;padding:0 16px;border-radius:11px;background:var(--surf2);border:1px solid var(--line);color:var(--txt);font-weight:700;font-size:13.5px;margin-top:8px}
 .err{color:var(--st-cancel);font-size:12.5px;margin:6px 0 0;display:none}
 .err.on{display:block}
-.fine{color:var(--mut-2);font-size:11.5px;text-align:center;margin-top:14px}
-@media(max-width:860px){h1{font-size:20px}.two{grid-template-columns:1fr}}
+.fine{color:var(--mut-2);font-size:11.5px;margin-top:14px}
+.msg{border-top:1px solid var(--line);padding:8px 0;font-size:13.5px}
+.msg:first-of-type{border-top:0}
+@media(max-width:430px){h1{font-size:22px}.brand{font-size:14.5px}}
 </style>
 </head>
 <body>
 <div class="strip"><b>تجريبي</b></div>
 <header class="hdr"><div class="wrap hdr-in">
-  <a class="brand" href="rose.html"><span class="mk"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
+  <a class="brand" href="rose.html"><span class="mk"><img src="assets/logo.png" alt="" onerror="this.remove()" onload="this.parentNode.classList.add('haslogo')"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
   <a class="back" href="rose.html">رجوع</a>
 </div></header>
 
 <main class="wrap">
   <h1>طلباتي وحجوزاتي</h1>
-  <p class="sub">كل طلب أو حجز بيكوّن كود. الكود هو اللي بيفتح تفاصيله، ومن غيره محدش يقدر يشوف طلباتك.</p>
+  <p class="sub">كل طلب أو حجز اتعمل من الجهاز ده بيظهر هنا على طول، من غير أي كود.</p>
 
-  <section class="card">
-    <h2>افتح طلب أو حجز بكود</h2>
+  <div id="list"><div class="empty">بتجيب طلباتك…</div></div>
+
+  <h2>رسائل الصيدلية</h2>
+  <div id="msgs"><div class="empty">مفيش رسائل لسه.</div></div>
+
+  <div class="other">
+    <p>لعرض طلباتك على جهاز تاني (موبايل تاني أو كمبيوتر): اكتب رقم الموبايل والكود اللي ظهرلك بعد الطلب.</p>
     <div class="two">
       <div><label for="phone">رقم الموبايل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"></div>
       <div><label for="code">الكود</label><input id="code" type="text" maxlength="6" placeholder="AB12CD" style="direction:ltr;text-transform:uppercase"></div>
     </div>
-    <button class="send" id="look">افتح</button>
+    <button class="small" id="look">افتح الطلب</button>
     <p class="err" id="err">الكود أو الرقم مش مطابقين لأي طلب. راجعهم وجرب تاني.</p>
-  </section>
+  </div>
 
-  <h2 style="font-size:16px;margin:18px 0 10px">رسائل الصيدلية</h2>
-  <div id="msgs"><div class="empty">افتح طلبك بكود الأول، ولو الصيدلية بعتتلك رسالة هتلاقيها هنا.</div></div>
-
-  <h2 style="font-size:16px;margin:18px 0 10px">على الجهاز ده</h2>
-  <div id="list"><div class="empty">لسه مفيش طلبات على الجهاز ده.</div></div>
   <p class="fine">نسخة تجريبية: البيانات دي بتوصل للصيدلية للتجربة، ومفيش أي مبالغ بتتحصّل.</p>
 </main>
 
@@ -86,61 +88,64 @@ import { db, doc, getDoc, getDocs, collection } from './app-live.js';
 const $ = id => document.getElementById(id);
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 const normPhone = v => { let d=(v||'').replace(/\D/g,''); if(d.startsWith('002'))d=d.slice(2); if(d.startsWith('20'))d='0'+d.slice(2); return d; };
-const LABEL = {new:'تم الإرسال', pending:'بانتظار التأكيد', confirmed:'تم التأكيد', preparing:'قيد التجهيز', delivered:'تم التسليم', cancelled:'ملغي', rejected:'مرفوض', done:'تم'};
+const esc = s => String(s||'').replace(/</g,'&lt;');
+const when = ts => ts && ts.toDate ? ts.toDate().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}) : '';
 
-function card(kind, id, d, code){
-  const st = d.status || 'new';
-  const items = (d.items||[]).map(i=>`${i.name} × ${i.qty||1}`).join(' · ');
-  const when = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}) : '';
+function orderCard(kind, d, code){
+  const t = when(d.createdAt);
   if (kind === 'booking') {
     return `<div class="card">
-      <div class="ohead"><b>حجز عيادة</b><span class="st ${st}">${LABEL[st]||st}</span><span class="code" style="margin-inline-start:auto">${code||d.code||''}</span></div>
-      <p class="meta">${d.doctor||''} — ${d.specialty||''}</p>
-      <p class="meta">${d.day||''} ${d.time||''}</p>
-      ${when?`<p class="meta">اتعمل: ${when}</p>`:''}
+      <div class="ohead"><b>حجز عيادة</b><span class="ok">تم الحجز</span>${code?`<span class="code">${code}</span>`:''}</div>
+      <p class="meta">${esc(d.doctor)} — ${esc(d.specialty)}</p>
+      <p class="meta">${esc(d.day)} ${esc(d.time)}</p>
+      ${t?`<p class="meta">اتعمل: ${t}</p>`:''}
     </div>`;
   }
+  const items = (d.items||[]).map(i=>`${esc(i.name)} × ${i.qty||1}`).join(' · ');
   return `<div class="card">
-    <div class="ohead"><b>طلب صيدلية</b><span class="st ${st}">${LABEL[st]||st}</span><span class="code" style="margin-inline-start:auto">${code||d.code||''}</span></div>
+    <div class="ohead"><b>طلب صيدلية</b><span class="ok">تم الطلب</span>${code?`<span class="code">${code}</span>`:''}</div>
     <p class="items">${items}</p>
     <div class="tot">${money(d.total)}</div>
     <p class="meta">${d.mode==='delivery'?'توصيل':'استلام من الصيدلية'} · ${d.payment==='transfer'?'تحويل':'كاش عند الاستلام'}</p>
-    ${when?`<p class="meta">اتعمل: ${when}</p>`:''}
+    ${t?`<p class="meta">اتعمل: ${t}</p>`:''}
   </div>`;
 }
 
-async function loadThread(threadId){
+async function threadCard(id){
   try {
-    const th = await getDoc(doc(db,'threads', threadId));
-    const snap = await getDocs(collection(db,'threads',threadId,'messages'));
-    const msgs = snap.docs.map(d=>d.data()).sort((a,b)=>{
+    const th = await getDoc(doc(db,'threads', id));
+    if (!th.exists()) return '';
+    const snap = await getDocs(collection(db,'threads',id,'messages'));
+    const msgs = snap.docs.map(x=>x.data()).sort((a,b)=>{
       const ta=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate().getTime():0;
       const tb=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate().getTime():0;
       return ta-tb;
     });
-    const title = th.exists() ? (th.data().subject || 'رسالة من الصيدلية') : 'رسالة من الصيدلية';
-    if (!msgs.length) return `<div class="card"><div class="ohead"><b>${title}</b></div><p class="meta">مفيش رسائل في المحادثة دي لسه.</p></div>`;
-    return `<div class="card"><div class="ohead"><b>${title}</b></div>` +
-      msgs.map(m=>`<div style="border-top:1px solid var(--line);padding:8px 0;font-size:13.5px">
-        <div class="meta">${m.from==='owner'?'الصيدلية':'أنت'}</div>${(m.text||'').replace(/</g,'&lt;')}</div>`).join('') + '</div>';
+    const body = msgs.length
+      ? msgs.map(m=>`<div class="msg"><div class="meta">${m.from==='owner'?'الصيدلية':'أنت'}</div>${esc(m.text)}</div>`).join('')
+      : '<p class="meta">مفيش رسائل في المحادثة دي لسه.</p>';
+    return `<div class="card"><div class="ohead"><b>${esc(th.data().subject||'محادثة')}</b><span class="ok">تم الإرسال</span></div>${body}</div>`;
   } catch(e){ return ''; }
 }
 
-async function load(kind, id, code){
+async function loadOrder(kind, id, code){
   try {
     const snap = await getDoc(doc(db, kind==='booking'?'bookings':'orders', id));
     if (!snap.exists()) return '';
-    return card(kind, id, snap.data(), code);
+    return orderCard(kind, snap.data(), code);
   } catch(e){ return ''; }
 }
 
 async function render(){
   let kept = [];
   try { kept = JSON.parse(localStorage.getItem('myOrders')||'[]'); } catch(e){}
-  if (!kept.length) return;
-  const parts = await Promise.all(kept.slice(0,10).map(k=>load(k.kind||'order', k.id, k.code)));
-  const html = parts.filter(Boolean).join('');
-  $('list').innerHTML = html || '<div class="empty">مش قادرين نجيب الطلبات دلوقتي.</div>';
+  if (!kept.length) { $('list').innerHTML = '<div class="empty">مفيش طلبات على الجهاز ده لسه.</div>'; return; }
+  const parts = await Promise.all(kept.slice(0,10).map(k => k.kind==='thread' ? Promise.resolve('') : loadOrder(k.kind||'order', k.id, k.code)));
+  const threads = await Promise.all(kept.filter(k=>k.kind==='thread').slice(0,5).map(k=>threadCard(k.id)));
+  const orders = parts.filter(Boolean).join('');
+  $('list').innerHTML = orders || '<div class="empty">مفيش طلبات على الجهاز ده لسه.</div>';
+  const msgs = threads.filter(Boolean).join('');
+  if (msgs) $('msgs').innerHTML = msgs;
 }
 
 $('look').onclick = async () => {
@@ -153,7 +158,7 @@ $('look').onclick = async () => {
     if (!snap.exists()) { $('err').classList.add('on'); return; }
     const l = snap.data();
     const kind = l.kind === 'booking' ? 'booking' : 'order';
-    const html = await load(kind, l.refId || l.orderId, code);
+    const html = await loadOrder(kind, l.refId || l.orderId, code);
     if (!html) { $('err').classList.add('on'); return; }
     try {
       const kept = JSON.parse(localStorage.getItem('myOrders')||'[]');
@@ -162,16 +167,16 @@ $('look').onclick = async () => {
         localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
       }
     } catch(e){}
-    $('list').innerHTML = html + $('list').innerHTML.replace('<div class="empty">لسه مفيش طلبات على الجهاز ده.</div>','');
+    $('list').innerHTML = html + $('list').innerHTML.replace('<div class="empty">مفيش طلبات على الجهاز ده لسه.</div>','');
     if (l.threadId) {
-      const mt = await loadThread(l.threadId);
-      if (mt) $('msgs').innerHTML = mt;
+      const mt = await threadCard(l.threadId);
+      if (mt) $('msgs').innerHTML = mt + $('msgs').innerHTML;
     }
-    window.scrollTo({top: 300, behavior:'smooth'});
+    window.scrollTo({top:0, behavior:'smooth'});
   } catch(e) {
     $('err').classList.add('on');
   } finally {
-    $('look').disabled = false; $('look').textContent = 'افتح';
+    $('look').disabled = false; $('look').textContent = 'افتح الطلب';
   }
 };
 render();
