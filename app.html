@@ -1,0 +1,190 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صيدلية د. محمد مرسي — نسخة اختبار</title>
+<style>
+:root{--bg:#070A08;--panel:#0B110E;--panel2:#101815;--line:#1C2B23;--ac:#2FD37B;--txt:#E8F3EC;--mut:#8AA396}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-weight:700}.badge{font-size:11px;color:#0a0f0c;background:var(--ac);padding:2px 8px;border-radius:99px}
+main{max-width:900px;margin:0 auto;padding:18px;display:grid;gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 6px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit}
+button{padding:10px 14px;border-radius:99px;border:0;background:var(--ac);color:#06110b;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel2)}
+.pthumb{aspect-ratio:1/.8;display:grid;place-items:center;background:linear-gradient(180deg,#0F1A14,#0B1410);color:var(--ac);opacity:.6;font-size:26px;font-weight:700}
+.pbody{padding:10px}.pname{font-size:13px;font-weight:600}.psub{font-size:11px;color:var(--mut);margin:2px 0 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+.msg .who{font-size:11px;color:var(--mut)}
+.empty{color:var(--mut);font-size:13px}
+.hide{display:none}
+</style></head><body>
+<header><span class="brand">صيدلية د. محمد مرسي</span><span class="badge">نسخة اختبار</span>
+<span style="margin-inline-start:auto" id="whoami" class="empty"></span>
+<button class="ghost" id="logoutBtn" style="display:none">خروج</button></header>
+<main>
+  <section id="authBox">
+    <h2>دخول العميل</h2>
+    <label>الإيميل</label><input id="email" value="customer1@demo.test">
+    <label>كلمة السر</label><input id="pass" type="password" value="demo1234">
+    <div class="row" style="margin-top:12px"><button id="signupBtn">حساب جديد</button><button class="ghost" id="signinBtn">دخول</button></div>
+    <p class="empty" id="authMsg" style="margin-top:10px"></p>
+  </section>
+
+  <section id="shopBox" class="hide">
+    <h2>الكتالوج</h2><div class="grid" id="products"></div>
+  </section>
+
+  <section id="orderBox" class="hide">
+    <h2>طلب جديد</h2>
+    <label>المنتج</label><select id="orderProduct"></select>
+    <label>الكمية</label><input id="orderQty" type="number" value="1" min="1">
+    <label>الاستلام</label><select id="orderMode"><option value="pickup">استلام من الصيدلية</option><option value="delivery">توصيل</option></select>
+    <label>العنوان (للتوصيل)</label><input id="orderAddr" value="شارع تجريبي 12، الإسكندرية">
+    <label>طريقة الدفع</label><select id="orderPay">
+      <option value="cash">الدفع عند الاستلام</option>
+      <option value="transfer">تحويل بنكي (مع رفع إيصال)</option>
+    </select>
+    <div id="transferBox" class="hide" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--panel2)">
+      <div class="empty" style="margin-bottom:8px">بيانات تحويل تجريبية (نسخة اختبار — لا تُحوّل أي فلوس):<br>بنك تجريبي — حساب 0000 1111 2222 3333</div>
+      <label>صورة أو PDF للإيصال</label><input id="receiptFile" type="file" accept="image/*,application/pdf">
+      <p class="empty" style="margin:8px 0 0">الإيصال مش إثبات إن الفلوس وصلت. الطلب يفضل «بانتظار تأكيد التحويل» لحد ما الصيدلية تراجعه وتأكده.</p>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="placeOrder">تأكيد الطلب</button><button class="ghost" id="orderWa">إرسال على واتساب</button></div>
+    <p class="empty" id="orderMsg" style="margin-top:10px"></p>
+  </section>
+
+  <section id="bookBox" class="hide">
+    <h2>حجز في العيادة</h2>
+    <label>التخصص</label><select id="bookSpec"><option>الباطنة</option><option>الأسنان</option></select>
+    <label>اليوم</label><select id="bookDay"><option>السبت</option><option>الأحد</option><option>الثلاثاء</option></select>
+    <label>الساعة</label><select id="bookTime"><option>٥ العصر</option><option>٦ المغرب</option><option>٧ مساءً</option></select>
+    <div class="row" style="margin-top:12px"><button id="placeBooking">تأكيد الحجز</button></div>
+    <p class="empty" id="bookMsg" style="margin-top:10px"></p>
+  </section>
+
+  <section id="inboxBox" class="hide">
+    <h2>رسايلي</h2><div id="threads"></div>
+  </section>
+</main>
+<script type="module">
+import { auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  doc, getDoc, setDoc, addDoc, getDocs, collection, query, where, orderBy, serverTimestamp, el, money, timeAr,
+  storage, storageRef, uploadBytes, getDownloadURL } from './app-live.js';
+
+const setMsg=(id,t)=>{ const n=el(id); if(n) n.textContent=t; };
+function show(on){ ['shopBox','orderBox','bookBox','inboxBox'].forEach(id=>el(id).classList.toggle('hide', !on)); }
+
+el('signupBtn').onclick = async () => {
+  try { await createUserWithEmailAndPassword(auth, el('email').value, el('pass').value); }
+  catch(e){ setMsg('authMsg', e.code === 'auth/email-already-in-use' ? 'الحساب موجود، اضغط دخول' : e.code); }
+};
+el('signinBtn').onclick = async () => {
+  try { await signInWithEmailAndPassword(auth, el('email').value, el('pass').value); }
+  catch(e){ setMsg('authMsg', e.code); }
+};
+el('logoutBtn').onclick = () => signOut(auth);
+
+let products = [];
+async function loadProducts(){
+  const snap = await getDocs(collection(db,'products'));
+  products = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  el('products').innerHTML = products.map(p=>`
+    <article class="pcard"><div class="pthumb">${(p.name||'?').trim().slice(0,1)}</div>
+    <div class="pbody"><div class="pname">${p.name}</div><div class="psub">${p.sub||''} · ${p.size||''}</div>
+    <div class="row"><strong>${money(p.price)}</strong></div></div></article>`).join('') || '<p class="empty">لا توجد منتجات</p>';
+  el('orderProduct').innerHTML = products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if(!user){ show(false); el('authBox').classList.remove('hide'); el('logoutBtn').style.display='none'; el('whoami').textContent=''; return; }
+  el('authBox').classList.add('hide'); el('logoutBtn').style.display='inline-block';
+  el('whoami').textContent = user.email;
+  await setDoc(doc(db,'users/'+user.uid), { email:user.email, name:user.email.split('@')[0] }, { merge:true });
+  show(true);
+  await loadProducts();
+  await loadInbox(user.uid);
+});
+
+el('orderPay').onchange = () => {
+  el('transferBox').classList.toggle('hide', el('orderPay').value !== 'transfer');
+};
+
+el('placeOrder').onclick = async () => {
+  const u = auth.currentUser; if(!u) return;
+  const p = products.find(x=>x.id===el('orderProduct').value) || {};
+  const qty = Number(el('orderQty').value||1);
+  const pay = el('orderPay').value;
+  try {
+    if (pay === 'transfer') {
+      const file = el('receiptFile').files[0];
+      if (!file) { setMsg('orderMsg','ارفع صورة أو PDF للإيصال الأول'); return; }
+      setMsg('orderMsg','جاري رفع الإيصال…');
+      const orderRef = doc(collection(db,'orders'));
+      const path = 'receipts/' + u.uid + '/' + orderRef.id + '/' + file.name;
+      const snap = await uploadBytes(storageRef(storage, path), file, { contentType: file.type });
+      const url = await getDownloadURL(snap.ref);
+      await setDoc(orderRef, {
+        userId: u.uid, userName: u.email, items:[{productId:p.id,name:p.name,qty,price:p.price}],
+        total: (p.price||0)*qty, mode: el('orderMode').value, address: el('orderAddr').value,
+        payment:'transfer', status:'awaiting_transfer',
+        receiptPath: path, receiptUrl: url, receiptName: file.name, receiptType: file.type,
+        createdAt: serverTimestamp()
+      });
+      setMsg('orderMsg','تم تسجيل الطلب مع الإيصال — بانتظار تأكيد التحويل من الصيدلية. الإيصال لوحده مش إثبات إن الفلوس وصلت.');
+    } else {
+      await addDoc(collection(db,'orders'), {
+        userId: u.uid, userName: u.email, items:[{productId:p.id,name:p.name,qty,price:p.price}],
+        total: (p.price||0)*qty, mode: el('orderMode').value, address: el('orderAddr').value,
+        payment:'cash', status:'new', createdAt: serverTimestamp()
+      });
+      setMsg('orderMsg','تم تسجيل الطلب — يظهر عند الصيدلية للمراجعة');
+    }
+  } catch(e){ setMsg('orderMsg','مرفوض: '+(e.code||e.message)); }
+};
+
+el('orderWa').onclick = () => {
+  const p = products.find(x=>x.id===el('orderProduct').value) || {};
+  const qty = Number(el('orderQty').value||1);
+  const text = `طلب من صيدلية د. محمد مرسي\n${p.name} × ${qty}\nالإجمالي: ${money((p.price||0)*qty)}\nالاستلام: ${el('orderMode').value==='pickup'?'من الصيدلية':'توصيل'}\nالاسم: ${auth.currentUser?auth.currentUser.email:''}\nالعنوان: ${el('orderAddr').value}`;
+  setMsg('orderMsg','الرسالة الجاهزة (لن تُرسل تلقائيًا):\n'+text);
+};
+
+el('placeBooking').onclick = async () => {
+  const u = auth.currentUser; if(!u) return;
+  try {
+    await addDoc(collection(db,'bookings'), {
+      userId:u.uid, userName:u.email, specialty:el('bookSpec').value, day:el('bookDay').value,
+      time:el('bookTime').value, status:'pending', createdAt: serverTimestamp()
+    });
+    setMsg('bookMsg','تم تسجيل الحجز — بانتظار تأكيد الصيدلية');
+  } catch(e){ setMsg('bookMsg','مرفوض: '+e.code); }
+};
+
+async function loadInbox(uid){
+  const box = el('threads');
+  try {
+    const ths = await getDocs(query(collection(db,'threads'), where('userId','==',uid)));
+    if (ths.empty){ box.innerHTML = '<p class="empty">لا توجد رسائل</p>'; return; }
+    let html = '';
+    for (const t of ths.docs){
+      const msgs = await getDocs(collection(db,'threads/'+t.id+'/messages'));
+      html += `<div style="margin-bottom:14px"><h3>${t.data().subject||'محادثة'}</h3>`;
+      msgs.forEach(m=>{ const d=m.data(); html += `<div class="msg"><div class="who">${d.from==='staff'?'الصيدلية':'أنا'} · ${timeAr(d.createdAt)}</div>${d.text}</div>`; });
+      html += `<div class="row" style="margin-top:8px"><input id="reply-${t.id}" placeholder="اكتب ردك"><button class="ghost" data-reply="${t.id}">إرسال</button></div></div>`;
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('[data-reply]').forEach(btn=>{
+      btn.onclick = async () => {
+        const tid = btn.dataset.reply; const input = el('reply-'+tid);
+        if(!input.value.trim()) return;
+        await addDoc(collection(db,'threads/'+tid+'/messages'), { from:'user', authorId: uid, text: input.value.trim(), createdAt: serverTimestamp() });
+        await loadInbox(uid);
+      };
+    });
+  } catch(e){ box.innerHTML = '<p class="empty">تعذر تحميل الرسائل: '+e.code+'</p>'; }
+}
+</script></body></html>

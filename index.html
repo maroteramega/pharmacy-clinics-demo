@@ -538,6 +538,17 @@ p,li,small,label{font-weight:400}
 }
 /* dialogs stay centred on phones too, never pinned to a side */
 /* product art sizing */
+
+/* design pass 2: bigger product art, tighter mobile hero */
+.card .thumb{padding:8px}
+.card .thumb svg{width:100%;height:100%}
+.ps-art{padding:14px}
+@media(max-width:760px){
+  .hero-art{aspect-ratio:1/.62}
+  .hero-art .logo-big{width:44%}
+  .float{max-width:42%;font-size:10px}
+  .vgrid .vcard{padding:10px 12px}
+}
 .ps-art svg{width:min(340px,86%)}
 @media(max-width:760px){
   .ps-art{padding:18px 16px 26px}
@@ -558,6 +569,42 @@ p,li,small,label{font-weight:400}
   .card{border-radius:18px}
   .search,.select{border-radius:100px}
 }
+</style>
+
+<style id="realism">
+/* Realism pass: calmer, closer to a real pharmacy catalogue.
+   Cartoon product illustrations are replaced by honest photo placeholders. */
+.card .thumb{background:linear-gradient(180deg,#0F1A14 0%,#0B1410 100%);padding:0}
+.card .thumb .tile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card .thumb .tile-initial{font-size:30px;font-weight:700;color:#2FD37B;opacity:.55;letter-spacing:.5px}
+.card .thumb .tile-note{font-size:10.5px;color:#6E8A7C;letter-spacing:.2px}
+.card .thumb svg{display:none}
+.card:hover .thumb svg{transform:none}
+.card .body h3{font-weight:600;letter-spacing:0}
+.card .price-row .price{font-weight:700}
+.hero-art .leaf,.hero-art .leaf2{opacity:.25;filter:blur(6px)}
+</style>
+
+<style id="realism2">
+/* Hero calmed down: the oversized decorative logo is now a modest mark, and the
+   hero panel gives the headline the room instead of the ornament. */
+.hero-art .logo-big{width:26%;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.hero-art .halo{opacity:.6}
+@media (max-width:700px){ .hero-art .logo-big{width:30%} }
+/* Capture and reduced-motion: no fade-in, no transforms, full opacity. */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+
+<style id="realism3">
+/* Shorter placeholder tile so the card is not mostly empty, and the placeholder
+   mark reads clearly without pretending to be a product photo. */
+.card .thumb{aspect-ratio:1/.58}
+.card .thumb .tile-initial{font-size:34px;opacity:.72}
+.card .thumb .tile-note{font-size:11px;color:#7E9A8B}
+@media (max-width:700px){ .card .thumb{aspect-ratio:1/.62} }
 </style>
 </head>
 <body>
@@ -651,7 +698,7 @@ p,li,small,label{font-weight:400}
         </div>
         <div class="float f2">
           <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.4-.6L3 21l1.7-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span>
-          <span>استفسار ورد من الدكتور<small>خاص بينك وبين اللي بيرد</small></span>
+          <span>استفسار ورد من الدكتور<small>رد تجريبي — محفوظ في متصفحك</small></span>
         </div>
         <div class="float f3">
           <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
@@ -981,7 +1028,7 @@ function cardHTML(p){
   return `<article class="card reveal" data-id="${p.id}">
     <div class="thumb" data-open="${p.id}">
       ${p.tag?`<span class="tag">${p.tag}</span>`:''}
-      ${art(p.art,ACCENT[p.cat])}
+      <div class="tile"><span class="tile-initial">${(p.name||"?").trim().slice(0,1)}</span><span class="tile-note">صورة المنتج قريبًا</span></div>
     </div>
     <div class="body">
       <span class="cat-name">${cat}</span>
@@ -1408,6 +1455,21 @@ document.addEventListener('copy',e=>{const a=document.activeElement;if(!a||!['IN
 /* init */
 $('#statProducts').textContent=PRODUCTS.length;
 renderCats();renderGrid();renderSpecTabs();renderSpecPanel();renderAccount();renderCartBadge();observeReveal();
+</script>
+
+<script id="live-app-links">
+/* Point the primary actions at the working app (real accounts, real data).
+   The in-page demo widgets stay as a preview until they are merged. */
+document.addEventListener('DOMContentLoaded', function(){
+  var order = [...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='اطلب من الصيدلية');
+  var book  = [...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='احجز في العيادة');
+  if(order) order.setAttribute('href','app.html');
+  if(book)  book.setAttribute('href','app.html');
+  var bar = document.createElement('div');
+  bar.setAttribute('style','background:#101815;border-bottom:1px solid #1C2B23;color:#8AA396;font-size:12.5px;padding:8px 14px;text-align:center;font-family:Cairo,system-ui,sans-serif');
+  bar.innerHTML = 'الحساب والطلب والحجز الفعلي: <a href="app.html" style="color:#2FD37B;font-weight:700;text-decoration:none">افتح صفحة الحساب</a> &nbsp;·&nbsp; <a href="admin.html" style="color:#2FD37B;text-decoration:none">لوحة صاحب الصيدلية</a>';
+  document.body.insertBefore(bar, document.body.firstChild);
+});
 </script>
 </body>
 </html>
