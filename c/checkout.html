@@ -32,13 +32,14 @@ h1{font-size:22px;margin:0 0 4px;font-weight:800}
 .sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 12px;font-weight:800}
-.prow{display:flex;gap:12px;align-items:center}
+.prow{display:flex;gap:9px;align-items:center;min-width:0}
+.prow > div{min-width:0}
 .pthumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:22px;overflow:hidden;flex:0 0 auto}
 .pthumb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
 .deliv{display:flex;flex-direction:column;gap:2px;border:1px solid var(--accent-line-3);background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .deliv b{color:var(--accent);font-size:14px}
 .deliv span{color:var(--mut);font-size:12.5px;line-height:1.5}
-.rm{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--surf);border:1px solid var(--line);color:var(--mut);margin-inline-start:6px}
+.rm{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--surf);border:1px solid var(--line);color:var(--mut);margin-inline-start:2px;flex:0 0 auto}
 .rm svg{width:17px;height:17px}
 .pname{font-weight:700;font-size:14.5px;margin:0}
 .pdesc{color:var(--mut);font-size:12px;margin:2px 0 0}
@@ -48,8 +49,8 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
 input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
 input:focus,select:focus{border-color:var(--accent-line)}
 textarea{min-height:76px;padding:10px 12px}
-.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--surf2)}
-.qty button{width:34px;height:34px;border-radius:9px;background:var(--surf);border:1px solid var(--line);font-weight:800;color:var(--txt)}
+.qty{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:4px 5px;background:var(--surf2);flex:0 0 auto}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--surf);border:1px solid var(--line);font-weight:800;color:var(--txt)}
 .qty b{min-width:26px;text-align:center;font-size:15px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1 1 140px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt-2);font-weight:600;font-size:13.5px}
@@ -326,13 +327,14 @@ $('send').onclick = async () => {
     total: total(),
     address: $('addr').value.trim(),
     rx: anyRx(),
-    status: 'pending',
+    status: 'new',
     palette: theme,
     createdAt: serverTimestamp()
   };
   if (receiptB64) { order.receiptBase64 = receiptB64; order.receiptKB = receiptKB; }
   if (rxB64) { order.prescriptionBase64 = rxB64; order.prescriptionKB = rxKB; }
   try {
+    try { await setDoc(doc(db,'customers',phone), { name, phone }, { merge:true }); } catch(e){}
     const ref = await addDoc(collection(db,'orders'), order);
     try { await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() }); } catch(e){}
     try {
