@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="cart.css">
 <script src="theme.js"></script>
 <script src="cart.js" defer></script>
+<script src="data/catalog.js"></script>
 <script type="module" src="profile.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -262,6 +263,10 @@ const FALLBACK = [
  {"id":"p12","name":"غسول وجه للطفل","desc":"غسول خفيف لتنظيف بشرة الطفل يوميًا.","price":95,"cat":"الأم والطفل","rx":false,"stock":true}
 ];
 
+if (window.SITE_DATA && window.SITE_DATA.products && window.SITE_DATA.products.length){
+  FALLBACK.length = 0;
+  window.SITE_DATA.products.forEach(p => FALLBACK.push(Object.assign({}, p)));
+}
 let PRODUCTS = FALLBACK.slice();
 let state = { cat:'الكل', q:'' };
 
