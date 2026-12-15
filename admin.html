@@ -1,16 +1,15 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><link rel="stylesheet" href="theme.css"><script src="theme.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة صاحب الصيدلية — نسخة اختبار</title>
 <style>
-:root{--bg:#070A08;--panel:#0B110E;--panel2:#101815;--line:#1C2B23;--ac:#2FD37B;--txt:#E8F3EC;--mut:#8AA396}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
 header{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
-.brand{font-weight:700}.badge{font-size:11px;color:#0a0f0c;background:var(--ac);padding:2px 8px;border-radius:99px}
+.brand{font-weight:700}.badge{font-size:11px;color:var(--ac-ink);background:var(--ac);padding:2px 8px;border-radius:99px}
 main{max-width:1000px;margin:0 auto;padding:18px;display:grid;gap:16px}
 section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 6px}
 label{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
 input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit}
-button{padding:8px 12px;border-radius:99px;border:0;background:var(--ac);color:#06110b;font-weight:700;cursor:pointer}
+button{padding:8px 12px;border-radius:99px;border:0;background:var(--ac);color:var(--ac-ink);font-weight:700;cursor:pointer}
 button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 .item{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
 .meta{font-size:11px;color:var(--mut)}
@@ -102,7 +101,7 @@ async function loadOrders(){
       const isImage = (o.receiptType||'').startsWith('image/') || /\.(png|jpe?g|webp|gif)(\?|$)/i.test(String(o.receiptUrl||''));
       const receipt = o.receiptUrl ? (isImage
         ? `<div style="margin-top:8px"><div class="meta">إيصال التحويل (${o.receiptName||'ملف'}):</div><a href="${o.receiptUrl}" target="_blank" rel="noopener"><img src="${o.receiptUrl}" alt="إيصال" style="max-width:220px;border:1px solid #1C2B23;border-radius:10px;margin-top:6px"></a></div>`
-        : `<div style="margin-top:8px"><div class="meta">إيصال التحويل (${o.receiptName||'ملف'}):</div><a href="${o.receiptUrl}" target="_blank" rel="noopener" style="color:#2FD37B">فتح الملف</a></div>`) : '';
+        : `<div style="margin-top:8px"><div class="meta">إيصال التحويل (${o.receiptName||'ملف'}):</div><a href="${o.receiptUrl}" target="_blank" rel="noopener" style="color:var(--ac)">فتح الملف</a></div>`) : '';
       const payNote = o.payment === 'transfer'
         ? `<div class="meta" style="color:#E9C46A">الدفع: تحويل — الإيصال مش إثبات إن الفلوس وصلت</div>` : '';
       const actions = o.payment === 'transfer' && o.status === 'awaiting_transfer'
