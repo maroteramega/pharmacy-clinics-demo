@@ -58,3 +58,5 @@
   --thumb-b:#0E1A17;
   --r:18px;
 }
+
+@media (max-width:430px){h1{font-size:25px;line-height:1.35}}

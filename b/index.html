@@ -46,7 +46,7 @@ h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15.5px;flex:1 1 190px;max-width:250px}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-outline{border:1.5px solid var(--accent);color:var(--accent)}
-.stage3d{position:relative;height:250px;border-radius:22px;background-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.55)),url('assets/hero.jpg'),radial-gradient(120% 90% at 30% 10%,var(--stage-1) 0%,var(--stage-2) 55%,var(--stage-3) 100%);background-size:cover,cover,auto;background-position:center,center,center;border:1px solid var(--stage-line);display:grid;place-items:center;overflow:hidden;perspective:800px}
+.stage3d{position:relative;height:250px;border-radius:22px;background-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.55)),url('../assets/hero.jpg'),radial-gradient(120% 90% at 30% 10%,var(--stage-1) 0%,var(--stage-2) 55%,var(--stage-3) 100%);background-size:cover,cover,auto;background-position:center,center,center;border:1px solid var(--stage-line);display:grid;place-items:center;overflow:hidden;perspective:800px}
 .box3d{width:120px;height:150px;position:relative;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-22deg);transition:transform .2s ease}
 .box3d .face{position:absolute;inset:0;border-radius:14px;background:linear-gradient(150deg,var(--box-1),var(--box-2));border:1px solid var(--box-line);box-shadow:inset 0 0 30px var(--shadow)}
 .box3d .face.front{transform:translateZ(26px)}
@@ -140,7 +140,7 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html">
-      <span class="mk"><img src="assets/logo.png" alt="" onerror="this.remove()" onload="this.parentNode.classList.add('haslogo')"><span>M</span></span>
+      <span class="mk"><img src="../assets/logo.png" alt="" onerror="this.remove()" onload="this.parentNode.classList.add('haslogo')"><span>M</span></span>
       <span>صيدلية وعيادات د. محمد مرسي</span>
     </a>
     <div class="hdr-actions">
@@ -159,7 +159,7 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <img class="hero-logo" src="assets/logo.png" alt="" onerror="this.remove()">
+        <img class="hero-logo" src="../assets/logo.png" alt="" onerror="this.remove()">
           <h1>صيدلية وعيادات د. محمد مرسي، رعايتك في مكان واحد</h1>
         <p>اطلب دواءك ومستحضراتك، احجز كشف في العيادة، وتابع طلبك وحجزك من حسابك — كل ده من الموبايل.</p>
         <div class="cta-row">
