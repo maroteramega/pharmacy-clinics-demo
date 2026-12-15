@@ -35,6 +35,9 @@ h1{font-size:22px;margin:0 0 4px;font-weight:800}
 .prow{display:flex;gap:12px;align-items:center}
 .pthumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:22px;overflow:hidden;flex:0 0 auto}
 .pthumb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.deliv{display:flex;flex-direction:column;gap:2px;border:1px solid var(--accent-line-3);background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.deliv b{color:var(--accent);font-size:14px}
+.deliv span{color:var(--mut);font-size:12.5px;line-height:1.5}
 .rm{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--surf);border:1px solid var(--line);color:var(--mut);margin-inline-start:6px}
 .rm svg{width:17px;height:17px}
 .pname{font-weight:700;font-size:14.5px;margin:0}
@@ -109,11 +112,8 @@ textarea{min-height:76px;padding:10px 12px}
       <p class="err" id="errName">اكتب الاسم.</p>
       <p class="err" id="errPhone">رقم الموبايل مش صحيح. اكتب 11 رقم يبدأوا بـ 01.</p>
       <label>طريقة الاستلام</label>
-      <div class="seg" id="segMode">
-        <button data-v="pickup" class="on">استلام من الصيدلية</button>
-        <button data-v="delivery">توصيل</button>
-      </div>
-      <div id="addrWrap" style="display:none">
+      <div class="deliv"><b>توصيل</b><span>الطلب بيتوصّل لعنوانك، والصيدلية بتأكد معاك بالتليفون قبل الخروج.</span></div>
+      <div id="addrWrap">
         <label for="addr">العنوان</label>
         <textarea id="addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
       </div>
@@ -126,13 +126,7 @@ textarea{min-height:76px;padding:10px 12px}
         <button data-v="transfer">تحويل</button>
       </div>
       <div id="receiptWrap" style="display:none">
-        <label>صورة إيصال التحويل (اختياري دلوقتي، مطلوب قبل التسليم)</label>
-        <div class="up">
-          <input id="receipt" type="file" accept="image/*">
-          <p class="hint">هنضغط الصورة تلقائيًا. أقصى حجم 400 كيلوبايت.</p>
-          <p class="err" id="errReceipt"></p>
-          <img id="receiptPrev" alt="" style="display:none">
-        </div>
+        <p class="note">التحويل على <b>01143198563</b> (فودافون كاش أو إنستاباي). بعد ما تبعت الطلب، هتفتح محادثة واتساب الصيدلية — ابعت فيها صورة التحويل، والطلب ما بيتأكدش غير لما الصورة توصل.</p>
       </div>
     </section>
 
@@ -162,7 +156,9 @@ textarea{min-height:76px;padding:10px 12px}
       <div class="code" id="codeOut">—</div>
       <div style="font-size:12.5px;color:var(--mut)" id="orderMeta"></div>
     </div>
-    <p class="note" style="margin-top:16px">الصيدلية هتتصل بيك على الرقم اللي كتبته للتأكيد.</p>
+    <a class="send" id="waSend" href="https://wa.me/201143198563" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;margin-top:14px;text-decoration:none">ابعت الطلب على واتساب الصيدلية</a>
+    <p class="note" style="margin-top:12px">الطلب اتسجل عند الصيدلية وهيظهر في لوحة الإدارة «بانتظار تأكيد» لحد ما رسالة الواتساب توصل. لو التحويل، ابعت صورة التحويل في نفس المحادثة.</p>
+    <p class="note">الصيدلية هتتصل بيك على الرقم اللي كتبته للتأكيد.</p>
     <a class="send" id="trackLink" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;margin-top:16px;text-decoration:none">متابعة الطلب</a>
   </div>
 </main>
@@ -196,7 +192,7 @@ const FALLBACK = {
 };
 
 let ITEMS = [];          // {id,name,price,rx,qty}
-let mode = 'pickup', pay = 'cash';
+let mode = 'delivery', pay = 'cash';
 let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
 
 function cart(){ try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; } }
@@ -256,12 +252,6 @@ async function load(){
   paint();
 }
 
-$('segMode').onclick = e => {
-  const b = e.target.closest('button[data-v]'); if (!b) return;
-  mode = b.dataset.v;
-  [...$('segMode').children].forEach(x => x.classList.toggle('on', x === b));
-  $('addrWrap').style.display = mode === 'delivery' ? 'block' : 'none';
-};
 $('segPay').onclick = e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
   pay = b.dataset.v;
@@ -294,10 +284,6 @@ function compress(file, maxKB, outImg, errEl){
     img.src = url;
   });
 }
-$('receipt').onchange = async e => {
-  const r = await compress(e.target.files[0], 400, $('receiptPrev'), $('errReceipt'));
-  if (r) { receiptB64 = r.data; receiptKB = r.kb; } else { receiptB64=''; receiptKB=0; $('receiptPrev').style.display='none'; }
-};
 $('rx').onchange = async e => {
   const r = await compress(e.target.files[0], 400, $('rxPrev'), $('errRx'));
   if (r) { rxB64 = r.data; rxKB = r.kb; } else { rxB64=''; rxKB=0; $('rxPrev').style.display='none'; }
@@ -327,10 +313,6 @@ $('send').onclick = async () => {
     $('errSend').textContent = 'اكتب العنوان بالتفصيل للتوصيل.';
     $('errSend').classList.add('on'); return;
   }
-  if (pay === 'transfer' && !receiptB64) {
-    $('errSend').textContent = 'ارفع صورة الإيصال، أو اختار كاش عند الاستلام.';
-    $('errSend').classList.add('on'); return;
-  }
   if (anyRx() && !rxB64) {
     $('errSend').textContent = 'في منتج بيتصرف بروشتة — ارفع صورة الروشتة الأول.';
     $('errSend').classList.add('on'); return;
@@ -342,9 +324,9 @@ $('send').onclick = async () => {
     code, name, phone, mode, payment: pay,
     items: ITEMS.map(i=>({ productId: i.id||null, name: i.name, price: Number(i.price)||0, qty: i.qty||1 })),
     total: total(),
-    address: mode === 'delivery' ? $('addr').value.trim() : '',
+    address: $('addr').value.trim(),
     rx: anyRx(),
-    status: 'new',
+    status: 'pending',
     palette: theme,
     createdAt: serverTimestamp()
   };
@@ -359,6 +341,24 @@ $('send').onclick = async () => {
       localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
     } catch(e){}
     if (!productId) saveCart([]);
+    const waLines = [
+      'طلب جديد من موقع صيدلية وعيادات د. محمد مرسي',
+      'كود الطلب: ' + code,
+      'الاسم: ' + name,
+      'الموبايل: ' + phone,
+      'التوصيل: ' + order.address,
+      'الدفع: ' + (pay === 'transfer' ? 'تحويل — صورة التحويل هتتبعت هنا' : 'كاش عند الاستلام'),
+      'الطلب:',
+      ...ITEMS.map(i => '• ' + i.name + ' × ' + (i.qty||1) + ' = ' + money(Number(i.price||0)*(i.qty||1))),
+      'الإجمالي: ' + money(order.total)
+    ];
+    const waHref = 'https://wa.me/201143198563?text=' + encodeURIComponent(waLines.join('\n'));
+    const waLink = $('waSend');
+    if (waLink) waLink.href = waHref;
+    try {
+      window.open(waHref, '_blank');
+      try { await setDoc(doc(db,'orders',ref.id), { status:'new' }, { merge:true }); } catch(e){}
+    } catch(e){}
     $('codeOut').textContent = code;
     $('orderMeta').textContent = `${ITEMS.length} منتج — ${money(order.total)}`;
     $('formView').style.display = 'none';
