@@ -123,7 +123,7 @@ textarea{min-height:90px;padding:10px 12px}
       </div>
       <div class="acts">
         <button class="send" id="bookBtn">احجز مع الطبيب</button>
-        <button class="send ghost" id="chatBtn">تواصل معاه</button>
+        <button class="send ghost" id="chatBtn" hidden>تواصل معاه</button>
       </div>
     </div>
 
@@ -166,7 +166,9 @@ textarea{min-height:90px;padding:10px 12px}
     <p class="meta" id="doneMeta"></p>
     <p class="meta" style="font-size:12.5px">تقدر تشوفه في «طلباتي» على الجهاز ده، أو بكود على جهاز تاني.</p>
     <div class="code" id="codeOut" style="display:none"></div>
-    <a class="send" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:320px;margin:18px auto 0">طلباتي</a>
+    <a class="send" id="waBook" href="https://wa.me/201143198563" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:320px;margin:18px auto 0">ابعت الحجز على واتساب</a>
+    <p class="meta" style="font-size:12.5px;margin-top:10px">لو الواتساب مفتحش لوحده، اضغط الزر ده لإرسال تفاصيل الحجز للطبيب.</p>
+    <a class="send ghost" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:320px;margin:10px auto 0">طلباتي</a>
   </div>
 
   <div class="done" id="chatDone">
@@ -193,12 +195,12 @@ const SPECS = [
   {k:'تغذية', t:'تغذية', d:'أنظمة غذائية ومتابعة الوزن.'}
 ];
 const DOCS = [
-  {name:'د. أحمد سامي', sp:'باطنة', days:'السبت والثلاثاء', times:['17:00','18:00','19:00','20:00'], fee:null, photo:null},
-  {name:'د. منى عبد الرحمن', sp:'أطفال', days:'السبت والاثنين والأربعاء', times:['16:00','17:00','18:00'], fee:null, photo:null},
-  {name:'د. كريم فتحي', sp:'أسنان', days:'يوميًا ما عدا الجمعة', times:['14:00','15:00','16:00','19:00'], fee:null, photo:null},
-  {name:'د. هالة منصور', sp:'جلدية', days:'الأحد والثلاثاء والخميس', times:['18:00','19:00','20:00'], fee:null, photo:null},
-  {name:'د. ياسمين عادل', sp:'نساء وتوليد', days:'الاثنين والأربعاء', times:['12:00','13:00','17:00'], fee:null, photo:null},
-  {name:'د. عمر الشريف', sp:'تغذية', days:'الخميس والسبت', times:['11:00','12:00','13:00'], fee:null, photo:null}
+  {name:'د. أحمد سامي', sp:'باطنة', days:'السبت والثلاثاء', times:['17:00','18:00','19:00','20:00'], fee:null, phone:null, photo:null},
+  {name:'د. منى عبد الرحمن', sp:'أطفال', days:'السبت والاثنين والأربعاء', times:['16:00','17:00','18:00'], fee:null, phone:null, photo:null},
+  {name:'د. كريم فتحي', sp:'أسنان', days:'يوميًا ما عدا الجمعة', times:['14:00','15:00','16:00','19:00'], fee:null, phone:null, photo:null},
+  {name:'د. هالة منصور', sp:'جلدية', days:'الأحد والثلاثاء والخميس', times:['18:00','19:00','20:00'], fee:null, phone:null, photo:null},
+  {name:'د. ياسمين عادل', sp:'نساء وتوليد', days:'الاثنين والأربعاء', times:['12:00','13:00','17:00'], fee:null, phone:null, photo:null},
+  {name:'د. عمر الشريف', sp:'تغذية', days:'الخميس والسبت', times:['11:00','12:00','13:00'], fee:null, phone:null, photo:null}
 ];
 if (window.SITE_DATA && window.SITE_DATA.doctors && window.SITE_DATA.doctors.length){
   DOCS.length = 0;
@@ -327,6 +329,7 @@ $('send').onclick = async () => {
     note: $('note').value.trim(), createdAt: serverTimestamp()
   };
   try {
+    try { await setDoc(doc(db,'customers',phone), { name, phone }, { merge:true }); } catch(e){}
     const ref = await addDoc(collection(db,'bookings'), booking);
     try { await setDoc(doc(db,'lookups', phone + '_' + code), {phone, code, kind:'booking', refId: ref.id, createdAt: serverTimestamp()}); } catch(e){}
     try {
@@ -334,6 +337,19 @@ $('send').onclick = async () => {
       kept.unshift({kind:'booking', id: ref.id, code, at: Date.now()});
       localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
     } catch(e){}
+    const docPhone = (curDoc.phone||'').replace(/\D/g,'') || '201143198563';
+    const waText = [
+      'حجز جديد من موقع صيدلية وعيادات د. محمد مرسي',
+      'الطبيب: ' + curDoc.name + ' — ' + curDoc.sp,
+      'اليوم: ' + day,
+      'الميعاد: ' + time,
+      'الاسم: ' + name,
+      'الموبايل: ' + phone,
+      'كود الحجز: ' + code
+    ].concat(booking.note ? ['ملاحظة: ' + booking.note] : []).join('\n');
+    const waHref = 'https://wa.me/' + docPhone + '?text=' + encodeURIComponent(waText);
+    const wl = $('waBook'); if (wl) wl.href = waHref;
+    try { window.open(waHref, '_blank'); } catch(e){}
     $('doneMeta').textContent = `${curDoc.name} — ${day} ${time}`;
     $('codeOut').textContent = code;
     show('done'); $('doneView').classList.add('on');
@@ -397,8 +413,8 @@ $('chatSend').onclick = async () => {
 
 route();
 </script>
-<script src="../data/contact.js?v=20261215h"></script>
-<script src="contact.js?v=20261215h" defer></script>
+<script src="../data/contact.js?v=20261215i"></script>
+<script src="contact.js?v=20261215i" defer></script>
 <script src="gate.js" defer></script>
 </body>
 </html>

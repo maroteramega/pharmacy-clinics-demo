@@ -69,7 +69,7 @@
 
 
     var page = (location.pathname.split('/').pop()||'').toLowerCase();
-    var formPage = (page==='cart.html' || page==='checkout.html');
+    var formPage = (page==='cart.html' || page==='checkout.html' || page==='clinics.html' || page==='orders.html');
     if (formPage) return;
 
     var fab = el('<button class="ct-fab" type="button" aria-label="تواصل وموقع الصيدلية" aria-expanded="false">'+ico('more')+'</button>');
