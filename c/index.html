@@ -61,6 +61,7 @@ h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
 .sect{margin:34px 0 0}
 .sect-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .sect-head h2{font-size:19px;margin:0;font-weight:800}
+}.demo-note{margin:-4px 0 12px;font-size:12px;color:var(--mut);line-height:1.5}
 .sect-head .more{margin-inline-start:auto;color:var(--accent);font-size:13.5px;font-weight:600}
 .cat-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .cat-strip::-webkit-scrollbar{display:none}
@@ -83,7 +84,10 @@ h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
 .card h3{font-size:14.5px;margin:0;font-weight:700;line-height:1.45}
 .card .desc{font-size:12.5px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
 .card .price{font-weight:800;color:var(--txt-3);font-size:15px}
-.card .row{display:flex;align-items:center;gap:8px;margin-top:auto}
+.card .row{display:flex;align-items:center;gap:6px;margin-top:auto;min-width:0;flex-wrap:nowrap}
+.card .row .price{flex:0 0 auto;margin-inline-end:auto;min-width:0}
+.card .order.buy{flex:1 1 auto;min-width:0;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.card .order.cartico{flex:0 0 40px;width:40px;min-width:40px;padding:0;display:grid;place-items:center;margin-inline-start:0;background:var(--accent-soft);border:1px solid var(--accent-line-3);color:var(--accent)}
 .card .order{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px}
 .card .order[disabled],.card .order.off{background:var(--off-bg);color:var(--off-txt);cursor:not-allowed;pointer-events:none}
 .oos{position:absolute;inset:0;background:var(--overlay);display:grid;place-items:center;font-size:13px;color:var(--txt-2);font-weight:700}
@@ -201,6 +205,7 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
   </section>
   <section class="wrap sect" id="pharmacy">
     <div class="sect-head"><h2>الكتالوج</h2><a class="more" href="#pharmacy">كل المنتجات</a></div>
+    <p class="demo-note" id="demoNote">منتجات وأسعار تجريبية للعرض — الأسعار والصور الحقيقية تُضاف من لوحة الإدارة.</p>
     <div class="cat-strip" id="chips"></div>
     <div class="search">
       <label class="field">
@@ -243,10 +248,11 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
   </ul>
 </nav>
 
+<script src="../data/catalog.js"></script>
 <script type="module">
 import { db, getDocs, collection } from './app-live.js';
 
-const CATS = ['الكل','أدوية','عناية بالشعر','عناية بالبشرة','مستحضرات تجميل','فيتامينات','الأم والطفل'];
+const CATS = ['الكل','أدوية','فيتامينات','عناية بالشعر','عناية بالبشرة','مستحضرات تجميل','الأم والطفل','عناية شخصية','مستلزمات طبية'];
 const FALLBACK = [
  {"id":"p1","name":"باراسيتامول 500 مجم","desc":"مسكن للألم وخافض للحرارة، مناسب للصداع وآلام الجسم.","price":21,"cat":"أدوية","rx":false,"stock":true,"image":"../assets/p1.jpg"},
  {"id":"p2","name":"أوميبرازول 20 مجم","desc":"لعلاج حموضة المعدة والارتجاع، يُستخدم بوصفة طبية.","price":48,"cat":"أدوية","rx":true,"stock":true,"image":"../assets/p2.jpg"},
@@ -262,6 +268,10 @@ const FALLBACK = [
  {"id":"p12","name":"غسول وجه للطفل","desc":"غسول خفيف لتنظيف بشرة الطفل يوميًا.","price":95,"cat":"الأم والطفل","rx":false,"stock":true}
 ];
 
+if (window.SITE_DATA && window.SITE_DATA.products && window.SITE_DATA.products.length){
+  FALLBACK.length = 0;
+  window.SITE_DATA.products.forEach(p => FALLBACK.push(Object.assign({}, p, {image: p.image ? '../'+p.image : null})));
+}
 let PRODUCTS = FALLBACK.slice();
 let state = { cat:'الكل', q:'' };
 
@@ -291,7 +301,8 @@ function render(){
         <div class="row"><span class="price">${money(p.price)}</span>
         ${p.stock===false
           ? '<span class="order off" aria-disabled="true">غير متوفر</span>'
-          : `<button class="order" data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">أضف للسلة</button>`}</div>
+          : `<button class="order buy" data-add="${p.id}" data-buy="1" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">اشتري الآن</button>
+             <button class="order cartico" data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}" aria-label="أضف ${(p.name||'').replace(/"/g,'')} للسلة" title="أضف للسلة"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>`}</div>
       </div>
     </article>`;
   }).join('') : '<div class="empty">مفيش منتجات مطابقة للبحث</div>';
@@ -337,7 +348,7 @@ function setup3d(){
   chips(); wire(); setup3d(); render(); strips();
   try{
     const snap = await getDocs(collection(db,'products'));
-    if (!snap.empty){
+    if (snap.size > PRODUCTS.length){
       PRODUCTS = snap.docs.map(d=>({id:d.id, ...d.data()}));
       render(); strips();
     }

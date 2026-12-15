@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
+.clinic-shot{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin:0 0 16px}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -96,6 +97,7 @@ textarea{min-height:90px;padding:10px 12px}
   <section id="lvl1">
     <h1>العيادات</h1>
     <p class="lead">اختار التخصص، بعدها الطبيب، وتشوف أيامه ومواعيده وتحجز أو تفتح محادثة معاه.</p>
+    <img class="clinic-shot" src="../assets/products/clinic.webp" alt="صورة توضيحية لعيادة — صورة عامة وليست صورة العيادة الحقيقية" loading="lazy" width="900" height="500">
     <div class="specs" id="specs"></div>
   </section>
 
@@ -121,7 +123,7 @@ textarea{min-height:90px;padding:10px 12px}
       </div>
       <div class="acts">
         <button class="send" id="bookBtn">احجز مع الطبيب</button>
-        <button class="send ghost" id="chatBtn">ابدأ محادثة مع الطبيب</button>
+        <button class="send ghost" id="chatBtn">تواصل معاه</button>
       </div>
     </div>
 
@@ -175,6 +177,7 @@ textarea{min-height:90px;padding:10px 12px}
   </div>
 </main>
 
+<script src="../data/catalog.js"></script>
 <script type="module">
 import { db, doc, setDoc, addDoc, collection, serverTimestamp } from './app-live.js';
 const $ = id => document.getElementById(id);
@@ -197,6 +200,14 @@ const DOCS = [
   {name:'د. ياسمين عادل', sp:'نساء وتوليد', days:'الاثنين والأربعاء', times:['12:00','13:00','17:00'], fee:null, photo:null},
   {name:'د. عمر الشريف', sp:'تغذية', days:'الخميس والسبت', times:['11:00','12:00','13:00'], fee:null, photo:null}
 ];
+if (window.SITE_DATA && window.SITE_DATA.doctors && window.SITE_DATA.doctors.length){
+  DOCS.length = 0;
+  window.SITE_DATA.doctors.forEach(d => DOCS.push(d));
+  if (window.SITE_DATA.specs && window.SITE_DATA.specs.length){
+    SPECS.length = 0;
+    window.SITE_DATA.specs.forEach(x => SPECS.push(x));
+  }
+}
 const DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 const initial = n => (n||'').replace('د. ','').trim().charAt(0) || 'د';
 const esc = s => String(s||'').replace(/</g,'&lt;');
@@ -345,19 +356,34 @@ $('chatSend').onclick = async () => {
   $('errChatSend').classList.remove('on');
   $('chatSend').disabled = true; $('chatSend').textContent='بنبعت…';
   try {
+    /* One thread per visitor and per doctor: no booking, no code. */
+    const key = 'docThread_' + curDoc.name;
+    let threadId = null;
+    try { threadId = localStorage.getItem(key); } catch(e){}
     const subject = 'استشارة — ' + curDoc.name;
-    const ref = await addDoc(collection(db,'threads'), {
-      subject, doctor: curDoc.name, specialty: curDoc.sp,
-      customerName: name.slice(0,60), customerPhone: phone,
-      kind: 'doctor', status: 'open', lastText: text.slice(0,180),
-      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
-    });
-    await addDoc(collection(db,'threads', ref.id, 'messages'), {
-      from: 'customer', text: text.slice(0,1000), createdAt: serverTimestamp()
-    });
+    if (threadId) {
+      await addDoc(collection(db,'threads', threadId, 'messages'), {
+        from: 'customer', text: text.slice(0,1000), createdAt: serverTimestamp()
+      });
+      try {
+        await setDoc(doc(db,'threads',threadId), { lastText: text.slice(0,180), updatedAt: serverTimestamp() }, { merge:true });
+      } catch(e){}
+    } else {
+      const ref = await addDoc(collection(db,'threads'), {
+        subject, doctor: curDoc.name, specialty: curDoc.sp,
+        customerName: name.slice(0,60), customerPhone: phone,
+        kind: 'doctor', status: 'open', lastText: text.slice(0,180),
+        createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+      });
+      threadId = ref.id;
+      try { localStorage.setItem(key, threadId); } catch(e){}
+      await addDoc(collection(db,'threads', threadId, 'messages'), {
+        from: 'customer', text: text.slice(0,1000), createdAt: serverTimestamp()
+      });
+    }
     try {
       const kept = JSON.parse(localStorage.getItem('myOrders')||'[]');
-      kept.unshift({kind:'thread', id: ref.id, at: Date.now()});
+      kept.unshift({kind:'thread', id: threadId, at: Date.now()});
       localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
     } catch(e){}
     show('done'); $('chatDone').classList.add('on');
