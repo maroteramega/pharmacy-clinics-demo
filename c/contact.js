@@ -15,8 +15,11 @@
   + '.ct-btn svg{width:18px;height:18px}'
   + '.ct-btn.wa{color:#25D366;border-color:#1f5f3f}'
   + '.ct-btn.fb{color:#8AB4F8;border-color:#26456b}'
+  + '.ct-btn.pin{color:var(--accent-line-4);border-color:var(--accent-line-3)}'
   + '.ct-btn[aria-disabled="true"]{opacity:.55;color:var(--mut);border-style:dashed}'
   + '.ct-soon{font-size:11.5px;color:var(--mut)}'
+  + '.ct-fab{transition:opacity .16s ease,transform .16s ease}'
+  + '.ct-fab.ct-hide{opacity:0;transform:translateY(6px);pointer-events:none}'
   + '.ct-fab{position:fixed;inset-inline-start:14px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:16px;border:1px solid var(--accent-line-3);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer}'
   + '.ct-fab svg{width:22px;height:22px}'
   + '.ct-menu{position:fixed;inset-inline-start:14px;bottom:calc(160px + env(safe-area-inset-bottom));z-index:60;width:min(240px,calc(100vw - 28px));background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:8px;display:none}'
@@ -47,7 +50,7 @@
 
     var foot = document.querySelector('footer');
     if (foot && !foot.querySelector('.ct-row')){
-      var row = el('<div class="ct-row">'+btn('wa','واتساب',wa)+btn('fb','فيسبوك',fb)+'</div>');
+      var row = el('<div class="ct-row">'+btn('wa','واتساب',wa)+btn('fb','فيسبوك',fb)+btn('pin','الموقع',map)+'</div>');
       foot.appendChild(row);
     }
 
@@ -60,13 +63,7 @@
       }
     }
 
-    var mapEl = document.querySelector('footer .map');
-    if (mapEl && map){
-      var a = document.createElement('a');
-      a.className = 'map'; a.href = map; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'افتح الموقع على الخريطة'; a.style.textDecoration = 'none';
-      mapEl.replaceWith(a);
-    }
+
 
     var fab = el('<button class="ct-fab" type="button" aria-label="تواصل وموقع الصيدلية" aria-expanded="false">'+ico('more')+'</button>');
     var items = ''
@@ -83,6 +80,16 @@
     document.addEventListener('click', function(e){ if (menu.classList.contains('on') && !menu.contains(e.target) && e.target!==fab) close(); });
     document.addEventListener('keydown', function(e){ if (e.key==='Escape') close(); });
     menu.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
+
+    if (foot && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var on = en.isIntersecting;
+          fab.classList.toggle('ct-hide', on);
+          if (on) close();
+        });
+      }, {threshold: 0.12}).observe(foot);
+    }
   }
 
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', mount); else mount();
