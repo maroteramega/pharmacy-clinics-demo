@@ -89,7 +89,7 @@ h1{font-size:32px;line-height:1.35;margin:0 0 10px;font-weight:800}
 .card .price{font-weight:800;color:var(--txt-3);font-size:15px}
 .card .row{display:flex;align-items:center;gap:6px;margin-top:auto;min-width:0;flex-wrap:wrap}
 .card .row .price{flex:1 0 100%;margin:0 0 2px;min-width:0}
-.card .order.buy{flex:1 1 60px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;font-size:12.5px}
+.card .order.buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 60px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;font-size:12.5px}
 .card .order.cartico{flex:0 0 40px;width:40px;min-width:40px;padding:0;display:grid;place-items:center;margin-inline-start:0;background:var(--accent-soft);border:1px solid var(--accent-line-3);color:var(--accent)}
 .card .order{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px}
 .card .order[disabled],.card .order.off{background:var(--off-bg);color:var(--off-txt);cursor:not-allowed;pointer-events:none}
@@ -326,7 +326,7 @@ function render(){
         <div class="row"><span class="price">${money(p.price)}</span>
         ${p.stock===false
           ? '<span class="order off" aria-disabled="true">غير متوفر</span>'
-          : `<button class="order buy" data-add="${p.id}" data-buy="1" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">اشتري الآن</button>
+          : `<a class="order buy" href="checkout.html" data-add="${p.id}" data-buy="1" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}">اشتري الآن</a>
              <button class="order cartico" data-add="${p.id}" data-name="${(p.name||'').replace(/"/g,'')}" data-price="${p.price||0}" data-rx="${p.rx?1:0}" aria-label="أضف ${(p.name||'').replace(/"/g,'')} للسلة" title="أضف للسلة"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>`}</div>
       </div>
     </article>`;
