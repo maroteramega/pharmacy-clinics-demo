@@ -9,7 +9,7 @@
   else{document.documentElement.removeAttribute('data-palette')}
   window.__palette=p;
   function carry(){
-    var keep=['app.html','index.html','admin.html'];
+    var keep=['app.html','index.html','checkout.html','orders.html'];
     var as=document.querySelectorAll('a[href]');
     for(var i=0;i<as.length;i++){
       var h=as[i].getAttribute('href');

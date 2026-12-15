@@ -258,7 +258,7 @@ function render(){
         <div class="row"><span class="price">${money(p.price)}</span>
         ${p.stock===false
           ? '<span class="order off" aria-disabled="true">غير متوفر</span>'
-          : '<a class="order" href="app.html">اطلب</a>'}</div>
+          : `<a class="order" href="checkout.html?p=${p.id}">اطلب</a>`}</div>
       </div>
     </article>`;
   }).join('') : '<div class="empty">مفيش منتجات مطابقة للبحث</div>';

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إتمام الطلب — صيدلية وعيادات د. محمد مرسي</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.strip{background:var(--accent-soft);color:var(--accent-tint);font-size:12px;text-align:center;padding:7px 10px;border-bottom:1px solid var(--strip-line)}
+.strip b{color:var(--accent)}
+header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.brand .mk{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
+.brand .mk span{color:var(--accent);font-weight:800}
+.back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+main{padding:20px 0 60px}
+h1{font-size:22px;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:800}
+.prow{display:flex;gap:12px;align-items:center}
+.pthumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--thumb-1),var(--thumb-2));display:grid;place-items:center;color:var(--accent-line-2);font-weight:800;font-size:22px;overflow:hidden;flex:0 0 auto}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.pname{font-weight:700;font-size:14.5px;margin:0}
+.pdesc{color:var(--mut);font-size:12px;margin:2px 0 0}
+.price{font-weight:800;color:var(--txt-3);font-size:15px}
+.rx{display:inline-block;font-size:10.5px;padding:2px 9px;border-radius:999px;color:var(--rx-txt);border:1px solid var(--rx-line);background:var(--rx-bg);margin-inline-start:6px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--accent-line)}
+textarea{min-height:76px;padding:10px 12px}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--surf2)}
+.qty button{width:34px;height:34px;border-radius:9px;background:var(--surf);border:1px solid var(--line);font-weight:800;color:var(--txt)}
+.qty b{min-width:26px;text-align:center;font-size:15px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt-2);font-weight:600;font-size:13.5px}
+.seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.up{border:1px dashed var(--line);border-radius:14px;padding:12px;background:var(--surf2)}
+.up input[type=file]{width:100%;font-size:12.5px;color:var(--mut)}
+.up .hint{font-size:11.5px;color:var(--mut-2);margin:6px 0 0}
+.up img{margin-top:10px;max-width:100%;max-height:150px;border-radius:10px;border:1px solid var(--line)}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.err{color:var(--st-cancel);font-size:12.5px;margin:6px 0 0;display:none}
+.err.on{display:block}
+.total{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:15px}
+.total b{margin-inline-start:auto;font-size:19px;color:var(--accent)}
+.send{width:100%;min-height:54px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px}
+.send[disabled]{background:var(--off-bg);color:var(--off-txt)}
+.fine{color:var(--mut-2);font-size:11.5px;text-align:center;margin-top:12px}
+/* confirmation */
+.done{display:none;text-align:center;padding:26px 16px}
+.done.on{display:block}
+.done .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:30px}
+.code{font-size:30px;font-weight:800;letter-spacing:4px;color:var(--accent);margin:8px 0 2px;direction:ltr}
+.keep{color:var(--mut);font-size:12.5px;max-width:34ch;margin:0 auto}
+.bigbox{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px}
+@media(max-width:860px){
+  h1{font-size:20px}
+  .brand{font-size:14.5px;gap:8px}
+  .brand .mk{width:32px;height:32px}
+  .seg button{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="strip"><b>تجريبي</b></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="rose.html"><span class="mk"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
+    <a class="back" id="backLink" href="rose.html">رجوع</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="formView">
+    <h1>إتمام الطلب</h1>
+    <p class="sub">من غير حساب: اسم ورقم موبايل بس، وهنكلمك للتأكيد.</p>
+
+    <section class="card">
+      <h2>الطلب</h2>
+      <div class="prow">
+        <div class="pthumb" id="pthumb">?</div>
+        <div style="flex:1">
+          <p class="pname" id="pname">جاري التحميل…</p>
+          <p class="pdesc" id="pdesc"></p>
+          <div class="price" id="pprice"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+        <span style="font-size:13px;color:var(--mut)">الكمية</span>
+        <div class="qty">
+          <button id="minus" aria-label="تقليل">−</button><b id="qty">1</b><button id="plus" aria-label="زيادة">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>بياناتك</h2>
+      <label for="name">الاسم</label>
+      <input id="name" type="text" autocomplete="name" placeholder="الاسم اللي هنكلمك بيه">
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="11">
+      <p class="err" id="errName">اكتب الاسم.</p>
+      <p class="err" id="errPhone">رقم الموبايل مش صحيح. اكتب 11 رقم يبدأوا بـ 01.</p>
+      <label>طريقة الاستلام</label>
+      <div class="seg" id="segMode">
+        <button data-v="pickup" class="on">استلام من الصيدلية</button>
+        <button data-v="delivery">توصيل</button>
+      </div>
+      <div id="addrWrap" style="display:none">
+        <label for="addr">العنوان</label>
+        <textarea id="addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>الدفع</h2>
+      <div class="seg" id="segPay">
+        <button data-v="cash" class="on">كاش عند الاستلام</button>
+        <button data-v="transfer">تحويل</button>
+      </div>
+      <div id="receiptWrap" style="display:none">
+        <label>صورة إيصال التحويل (اختياري دلوقتي، مطلوب قبل التسليم)</label>
+        <div class="up">
+          <input id="receipt" type="file" accept="image/*">
+          <p class="hint">هنضغط الصورة تلقائيًا. أقصى حجم 800 كيلوبايت.</p>
+          <p class="err" id="errReceipt"></p>
+          <img id="receiptPrev" alt="" style="display:none">
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="rxCard" style="display:none">
+      <h2>الروشتة</h2>
+      <p class="note">المنتج ده بيتصرف بروشتة. ارفع صورة الروشتة، والصيدلي هيراجعها قبل التسليم.</p>
+      <div class="up">
+        <input id="rx" type="file" accept="image/*">
+        <p class="hint">صورة واضحة للروشتة. أقصى حجم 800 كيلوبايت.</p>
+        <p class="err" id="errRx"></p>
+        <img id="rxPrev" alt="" style="display:none">
+      </div>
+    </section>
+
+    <div class="total">الإجمالي <b id="total">—</b></div>
+    <button class="send" id="send">تأكيد الطلب</button>
+    <p class="err" id="errSend" style="text-align:center"></p>
+    <p class="fine">نسخة تجريبية: الطلب بيوصل للصيدلية للتجربة، ومش بيتحسب عليه أي مبلغ.</p>
+  </div>
+
+  <div class="done" id="doneView">
+    <div class="tick">✓</div>
+    <h1 style="margin-bottom:6px">وصل طلبك</h1>
+    <p class="keep">احتفظ بالكود ده، بيه تقدر تتابع طلبك أو ترجعله من أي موبايل.</p>
+    <div class="bigbox">
+      <div style="font-size:12.5px;color:var(--mut)">كود الطلب</div>
+      <div class="code" id="codeOut">—</div>
+      <div style="font-size:12.5px;color:var(--mut)" id="orderMeta"></div>
+    </div>
+    <p class="note" style="margin-top:16px">الصيدلية هتتصل بيك على الرقم اللي كتبته للتأكيد.</p>
+    <a class="send" id="trackLink" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;margin-top:16px;text-decoration:none">متابعة الطلب</a>
+  </div>
+</main>
+
+<script type="module">
+import { db, doc, getDoc, addDoc, collection, serverTimestamp } from './app-live.js';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const productId = params.get('p') || '';
+const theme = document.documentElement.getAttribute('data-palette') || 'green';
+const back = $('backLink');
+if (theme !== 'green') { back.href = 'rose.html'; }
+$('trackLink').href = 'orders.html' + (theme !== 'green' ? '?theme=' + theme : '');
+
+const FALLBACK = {
+  p1:{name:'باراسيتامول 500 مجم',desc:'مسكن للألم وخافض للحرارة.',price:21,rx:false},
+  p2:{name:'أوميبرازول 20 مجم',desc:'لعلاج حموضة المعدة والارتجاع.',price:48,rx:true},
+  p3:{name:'فيتامين د 1000 وحدة',desc:'مكمل غذائي يومي لدعم العظام والمناعة.',price:120,rx:false},
+  p4:{name:'فيتامين سي 500',desc:'مضاد للأكسدة ودعم للمناعة.',price:75,rx:false},
+  p5:{name:'شامبو للشعر الدهني',desc:'يقلل الدهون ويترك الشعر نظيفًا.',price:145,rx:false},
+  p6:{name:'زيت شعر بالأرجان',desc:'زيت خفيف للشعر الجاف والمتقصف.',price:210,rx:false},
+  p7:{name:'كريم مرطب للبشرة الجافة',desc:'كريم غني بالجليسرين.',price:185,rx:false},
+  p8:{name:'واقي شمس SPF 50',desc:'واقي شمس خفيف غير دهني.',price:260,rx:false},
+  p9:{name:'سيروم فيتامين سي 10%',desc:'سيروم مركّز يقلل البقع الداكنة.',price:340,rx:false},
+  p10:{name:'أحمر شفاه مطفي',desc:'لون هادئ للاستخدام اليومي.',price:150,rx:false},
+  p11:{name:'حفاضات أطفال مقاس 3',desc:'حفاضات ناعمة على البشرة.',price:230,rx:false},
+  p12:{name:'غسول وجه للطفل',desc:'غسول خفيف لتنظيف بشرة الطفل.',price:95,rx:false}
+};
+
+let P = null, qty = 1, mode = 'pickup', pay = 'cash';
+let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
+
+const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
+
+function paint(){
+  if (!P) return;
+  $('pname').innerHTML = P.name + (P.rx ? '<span class="rx">بروشتة</span>' : '');
+  $('pdesc').textContent = P.desc || '';
+  $('pprice').textContent = money(P.price);
+  $('qty').textContent = qty;
+  $('total').textContent = money(P.price * qty);
+  $('pthumb').innerHTML = P.image ? `<img src="${P.image}" alt="">` : (P.name||'?').trim().charAt(0);
+  $('rxCard').style.display = P.rx ? 'block' : 'none';
+}
+
+async function loadProduct(){
+  let data = FALLBACK[productId] || null;
+  if (data) { P = data; paint(); }
+  if (productId) {
+    try {
+      const snap = await getDoc(doc(db,'products',productId));
+      if (snap.exists()) data = snap.data();
+    } catch(e) {}
+  }
+  if (!data) {
+    const first = Object.values(FALLBACK)[0];
+    data = first; $('pname').textContent = 'مفيش منتج محدد — ';
+    $('pname').append('اختار منتج من الكتالوج الأول.');
+    $('send').disabled = true;
+  }
+  P = data; paint();
+}
+
+$('plus').onclick = () => { qty = Math.min(20, qty+1); paint(); };
+$('minus').onclick = () => { qty = Math.max(1, qty-1); paint(); };
+$('segMode').onclick = e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  mode = b.dataset.v;
+  [...$('segMode').children].forEach(x => x.classList.toggle('on', x === b));
+  $('addrWrap').style.display = mode === 'delivery' ? 'block' : 'none';
+};
+$('segPay').onclick = e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  pay = b.dataset.v;
+  [...$('segPay').children].forEach(x => x.classList.toggle('on', x === b));
+  $('receiptWrap').style.display = pay === 'transfer' ? 'block' : 'none';
+};
+
+/* compress to keep the document small: the free route stores the image inside the order */
+function compress(file, maxKB, outImg, errEl){
+  return new Promise(resolve => {
+    if (!file) return resolve('');
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.width, h = img.height, scale = Math.min(1, 1000 / Math.max(w,h));
+      let q = 0.62, data = '';
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('canvas');
+        c.width = Math.round(w*scale); c.height = Math.round(h*scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        data = c.toDataURL('image/jpeg', q);
+        const kb = Math.round((data.length * 3/4) / 1024);
+        if (kb <= maxKB) break;
+        if (scale > 0.35) scale *= 0.82; else q = Math.max(0.3, q - 0.1);
+      }
+      URL.revokeObjectURL(url);
+      const kb = Math.round((data.length * 3/4) / 1024);
+      if (kb > maxKB) { errEl.textContent = `الصورة كبيرة (${kb} كيلوبايت). جرّب صورة أصغر.`; errEl.classList.add('on'); return resolve(''); }
+      errEl.classList.remove('on'); errEl.textContent = '';
+      outImg.src = data; outImg.style.display = 'block';
+      resolve({data, kb});
+    };
+    img.onerror = () => { errEl.textContent = 'مش قادرين نقرا الصورة دي. جرّب صورة تانية.'; errEl.classList.add('on'); resolve(''); };
+    img.src = url;
+  });
+}
+
+$('receipt').onchange = async e => {
+  const r = await compress(e.target.files[0], 800, $('receiptPrev'), $('errReceipt'));
+  if (r) { receiptB64 = r.data; receiptKB = r.kb; } else { receiptB64 = ''; receiptKB = 0; $('receiptPrev').style.display = 'none'; }
+};
+$('rx').onchange = async e => {
+  const r = await compress(e.target.files[0], 800, $('rxPrev'), $('errRx'));
+  if (r) { rxB64 = r.data; rxKB = r.kb; } else { rxB64 = ''; rxKB = 0; $('rxPrev').style.display = 'none'; }
+};
+
+function newCode(){
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const a = crypto.getRandomValues(new Uint8Array(6));
+  return [...a].map(n => abc[n % abc.length]).join('');
+}
+
+function normPhone(v){
+  let d = (v||'').replace(/\D/g,'');
+  if (d.startsWith('002')) d = d.slice(2);
+  if (d.startsWith('20')) d = '0' + d.slice(2);
+  return d;
+}
+
+$('send').onclick = async () => {
+  if (!P) return;
+  const name = $('name').value.trim();
+  const phone = normPhone($('phone').value);
+  const okName = name.length >= 2;
+  const okPhone = /^01[0125]\d{8}$/.test(phone);
+  $('errName').classList.toggle('on', !okName);
+  $('errPhone').classList.toggle('on', !okPhone);
+  if (!okName || !okPhone) return;
+  if (pay === 'transfer' && !receiptB64) {
+    $('errSend').textContent = 'ارفع صورة الإيصال، أو اختار كاش عند الاستلام.';
+    $('errSend').classList.add('on'); return;
+  }
+  if (P.rx && !rxB64) {
+    $('errSend').textContent = 'المنتج بيتصرف بروشتة — ارفع صورة الروشتة الأول.';
+    $('errSend').classList.add('on'); return;
+  }
+  $('errSend').classList.remove('on');
+  $('send').disabled = true; $('send').textContent = 'بنرسل…';
+  const code = newCode();
+  const order = {
+    code, name, phone,
+    mode, payment: pay,
+    items: [{ productId: productId || null, name: P.name, price: Number(P.price)||0, qty }],
+    total: (Number(P.price)||0) * qty,
+    address: mode === 'delivery' ? $('addr').value.trim() : '',
+    rx: !!P.rx,
+    status: 'new',
+    palette: theme,
+    createdAt: serverTimestamp()
+  };
+  if (receiptB64) { order.receiptBase64 = receiptB64; order.receiptKB = receiptKB; }
+  if (rxB64) { order.prescriptionBase64 = rxB64; order.prescriptionKB = rxKB; }
+  try {
+    const ref = await addDoc(collection(db,'orders'), order);
+    try {
+      await addDoc(collection(db,'lookups'), { phone, code, orderId: ref.id, createdAt: serverTimestamp() });
+    } catch(e) {}
+    try {
+      const kept = JSON.parse(localStorage.getItem('myOrders') || '[]');
+      kept.unshift({ id: ref.id, code, at: Date.now() });
+      localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
+    } catch(e) {}
+    $('codeOut').textContent = code;
+    $('orderMeta').textContent = `${P.name} — ${money(order.total)}`;
+    $('formView').style.display = 'none';
+    $('doneView').classList.add('on');
+    window.scrollTo(0,0);
+  } catch (e) {
+    $('send').disabled = false; $('send').textContent = 'تأكيد الطلب';
+    $('errSend').textContent = 'الطلب ما اتحفظش. جرّب تاني بعد شوية، أو كلم الصيدلية على الرقم اللي في الصفحة.';
+    $('errSend').classList.add('on');
+    console.error(e);
+  }
+};
+
+loadProduct();
+</script>
+</body>
+</html>
