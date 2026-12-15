@@ -135,7 +135,7 @@ textarea{min-height:76px;padding:10px 12px}
         <label>صورة إيصال التحويل (اختياري دلوقتي، مطلوب قبل التسليم)</label>
         <div class="up">
           <input id="receipt" type="file" accept="image/*">
-          <p class="hint">هنضغط الصورة تلقائيًا. أقصى حجم 800 كيلوبايت.</p>
+          <p class="hint">هنضغط الصورة تلقائيًا. أقصى حجم 400 كيلوبايت.</p>
           <p class="err" id="errReceipt"></p>
           <img id="receiptPrev" alt="" style="display:none">
         </div>
@@ -147,7 +147,7 @@ textarea{min-height:76px;padding:10px 12px}
       <p class="note">المنتج ده بيتصرف بروشتة. ارفع صورة الروشتة، والصيدلي هيراجعها قبل التسليم.</p>
       <div class="up">
         <input id="rx" type="file" accept="image/*">
-        <p class="hint">صورة واضحة للروشتة. أقصى حجم 800 كيلوبايت.</p>
+        <p class="hint">صورة واضحة للروشتة. أقصى حجم 400 كيلوبايت.</p>
         <p class="err" id="errRx"></p>
         <img id="rxPrev" alt="" style="display:none">
       </div>
@@ -174,7 +174,7 @@ textarea{min-height:76px;padding:10px 12px}
 </main>
 
 <script type="module">
-import { db, doc, getDoc, addDoc, collection, serverTimestamp } from './app-live.js';
+import { db, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } from './app-live.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -279,11 +279,11 @@ function compress(file, maxKB, outImg, errEl){
 }
 
 $('receipt').onchange = async e => {
-  const r = await compress(e.target.files[0], 800, $('receiptPrev'), $('errReceipt'));
+  const r = await compress(e.target.files[0], 400, $('receiptPrev'), $('errReceipt'));
   if (r) { receiptB64 = r.data; receiptKB = r.kb; } else { receiptB64 = ''; receiptKB = 0; $('receiptPrev').style.display = 'none'; }
 };
 $('rx').onchange = async e => {
-  const r = await compress(e.target.files[0], 800, $('rxPrev'), $('errRx'));
+  const r = await compress(e.target.files[0], 400, $('rxPrev'), $('errRx'));
   if (r) { rxB64 = r.data; rxKB = r.kb; } else { rxB64 = ''; rxKB = 0; $('rxPrev').style.display = 'none'; }
 };
 
@@ -336,7 +336,7 @@ $('send').onclick = async () => {
   try {
     const ref = await addDoc(collection(db,'orders'), order);
     try {
-      await addDoc(collection(db,'lookups'), { phone, code, orderId: ref.id, createdAt: serverTimestamp() });
+      await setDoc(doc(db,'lookups', phone + '_' + code), { phone, code, kind:'order', refId: ref.id, createdAt: serverTimestamp() });
     } catch(e) {}
     try {
       const kept = JSON.parse(localStorage.getItem('myOrders') || '[]');

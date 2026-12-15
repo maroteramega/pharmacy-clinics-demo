@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العيادات — صيدلية وعيادات د. محمد مرسي</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.strip{background:var(--accent-soft);color:var(--accent-tint);font-size:12px;text-align:center;padding:7px 10px;border-bottom:1px solid var(--strip-line)}
+.strip b{color:var(--accent)}
+header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.brand .mk{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
+.brand .mk span{color:var(--accent);font-weight:800}
+.back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+main{padding:22px 0 60px}
+h1{font-size:26px;margin:0 0 6px;font-weight:800}
+.lead{color:var(--mut);font-size:14.5px;margin:0 0 22px;max-width:52ch}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:26px}
+.spec{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.spec .ic{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line-3);display:grid;place-items:center;color:var(--accent);margin-bottom:8px}
+.spec h3{font-size:14.5px;margin:0 0 2px;font-weight:700}
+.spec p{margin:0;font-size:12px;color:var(--mut)}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:26px}
+.doc{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));border:1px solid var(--mark-line);display:grid;place-items:center;color:var(--accent);font-weight:800;flex:0 0 auto}
+.doc h4{margin:0;font-size:14.5px}
+.doc .sp{color:var(--accent);font-size:12px;margin:1px 0 4px}
+.doc .dy{color:var(--mut);font-size:12px;margin:0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .note{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
+input,select,textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--accent-line)}
+textarea{min-height:70px;padding:10px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.slots button{min-width:74px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt-2);font-weight:600;font-size:13.5px}
+.slots button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.send{width:100%;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15.5px;margin-top:16px}
+.send[disabled]{background:var(--off-bg);color:var(--off-txt)}
+.err{color:var(--st-cancel);font-size:12.5px;margin:6px 0 0;display:none}
+.err.on{display:block}
+.fine{color:var(--mut-2);font-size:11.5px;text-align:center;margin-top:12px}
+.done{display:none;text-align:center;padding:26px 10px}
+.done.on{display:block}
+.done .tick{width:62px;height:62px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:28px}
+.code{font-size:28px;font-weight:800;letter-spacing:4px;color:var(--accent);direction:ltr;margin:6px 0}
+@media(max-width:860px){h1{font-size:21px}.two{grid-template-columns:1fr}.brand{font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="strip"><b>تجريبي</b></div>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="rose.html"><span class="mk"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
+  <a class="back" href="rose.html">رجوع</a>
+</div></header>
+
+<main class="wrap">
+  <div id="view">
+    <h1>العيادات</h1>
+    <p class="lead">اختار التخصص والطبيب والموعد، وابعت الحجز، والصيدلية هتأكدلك بالمكالمة.</p>
+
+    <div class="specs" id="specs"></div>
+    <h2 style="font-size:17px;margin:0 0 12px">الأطباء والمواعيد</h2>
+    <div class="docs" id="docs"></div>
+
+    <section class="card">
+      <h2>احجز موعد</h2>
+      <p class="note">الحجز بيتبعت للصيدلية للتأكيد، ومش بيتأكد لوحده.</p>
+      <div class="two">
+        <div><label for="sp">التخصص</label><select id="sp"></select></div>
+        <div><label for="doc">الطبيب</label><select id="doc"></select></div>
+      </div>
+      <label>اليوم</label>
+      <div class="slots" id="days"></div>
+      <label>الميعاد</label>
+      <div class="slots" id="times"></div>
+      <div class="two" style="margin-top:6px">
+        <div><label for="name">الاسم</label><input id="name" type="text" placeholder="الاسم"></div>
+        <div><label for="phone">الموبايل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <label for="note">ملاحظة (اختياري)</label>
+      <textarea id="note" placeholder="سبب الزيارة أو أي ملاحظة"></textarea>
+      <p class="err" id="errName">اكتب الاسم.</p>
+      <p class="err" id="errPhone">رقم الموبايل مش صحيح.</p>
+      <p class="err" id="errSlot">اختار اليوم والميعاد.</p>
+      <button class="send" id="send">تأكيد الحجز</button>
+      <p class="err" id="errSend" style="text-align:center"></p>
+      <p class="fine">أسماء الأطباء والمواعيد هنا بيانات تجريبية للعرض، والصيدلية بتأكد كل حجز بالتليفون.</p>
+    </section>
+  </div>
+
+  <div class="done" id="doneView">
+    <div class="tick">✓</div>
+    <h1 style="margin-bottom:4px">وصلك الحجز</h1>
+    <p class="keep" style="color:var(--mut);font-size:13px">احتفظ بالكود، بيه تتابع الحجز من أي موبايل.</p>
+    <div class="code" id="codeOut">—</div>
+    <div style="color:var(--mut);font-size:13px" id="doneMeta"></div>
+    <a class="send" href="orders.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:320px;margin:18px auto 0">متابعة الحجز</a>
+  </div>
+</main>
+
+<script type="module">
+import { db, doc, setDoc, addDoc, collection, serverTimestamp, getDocs } from './app-live.js';
+const $ = id => document.getElementById(id);
+
+const SPECS = [
+  {k:'باطنة', t:'باطنة', d:'كشف وفحص عام ومتابعة الأمراض المزمنة.'},
+  {k:'أطفال', t:'أطفال', d:'كشف الأطفال والتطعيمات ومتابعة النمو.'},
+  {k:'أسنان', t:'أسنان', d:'كشف وتنظيف وحشو وعلاج اللثة.'},
+  {k:'جلدية', t:'جلدية', d:'مشاكل البشرة والشعر والعلاج التجميلي.'},
+  {k:'نساء وتوليد', t:'نساء وتوليد', d:'متابعة الحمل والفحص النسائي.'},
+  {k:'تغذية', t:'تغذية', d:'أنظمة غذائية ومتابعة الوزن.'}
+];
+const DOCS = [
+  {name:'د. أحمد سامي', sp:'باطنة', days:'السبت والثلاثاء', times:['17:00','18:00','19:00','20:00']},
+  {name:'د. منى عبد الرحمن', sp:'أطفال', days:'السبت والاثنين والأربعاء', times:['16:00','17:00','18:00']},
+  {name:'د. كريم فتحي', sp:'أسنان', days:'يوميًا ما عدا الجمعة', times:['14:00','15:00','16:00','19:00']},
+  {name:'د. هالة منصور', sp:'جلدية', days:'الأحد والثلاثاء والخميس', times:['18:00','19:00','20:00']},
+  {name:'د. ياسمين عادل', sp:'نساء وتوليد', days:'الاثنين والأربعاء', times:['12:00','13:00','17:00']},
+  {name:'د. عمر الشريف', sp:'تغذية', days:'الخميس والسبت', times:['11:00','12:00','13:00']}
+];
+const DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+
+$('specs').innerHTML = SPECS.map(s=>`<div class="spec"><div class="ic">+</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+$('docs').innerHTML = DOCS.map(d=>`<div class="doc"><div class="av">${d.name.replace('د. ','').charAt(0)}</div><div><h4>${d.name}</h4><div class="sp">${d.sp}</div><p class="dy">${d.days}</p><p class="dy">${d.times.join(' · ')}</p></div></div>`).join('');
+$('sp').innerHTML = SPECS.map(s=>`<option value="${s.k}">${s.t}</option>`).join('');
+
+let day = '', time = '';
+function fillDocs(){
+  const sp = $('sp').value;
+  const list = DOCS.filter(d=>d.sp===sp);
+  $('doc').innerHTML = list.map(d=>`<option value="${d.name}">${d.name} — ${d.days}</option>`).join('') || '<option value="">مفيش طبيب في التخصص ده</option>';
+  $('days').innerHTML = DAYS.map(d=>`<button data-d="${d}">${d}</button>`).join('');
+  day=''; time='';
+  $('times').innerHTML = '';
+}
+$('sp').onchange = fillDocs;
+$('days').onclick = e => {
+  const b = e.target.closest('button[data-d]'); if(!b) return;
+  day = b.dataset.d;
+  [...$('days').children].forEach(x=>x.classList.toggle('on', x===b));
+  const d = DOCS.find(x=>x.name===$('doc').value);
+  $('times').innerHTML = (d?d.times:[]).map(t=>`<button data-t="${t}">${t}</button>`).join('');
+  time='';
+};
+$('times').onclick = e => {
+  const b = e.target.closest('button[data-t]'); if(!b) return;
+  time = b.dataset.t;
+  [...$('times').children].forEach(x=>x.classList.toggle('on', x===b));
+};
+fillDocs();
+
+const newCode = () => {
+  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return [...crypto.getRandomValues(new Uint8Array(6))].map(n=>abc[n%abc.length]).join('');
+};
+const normPhone = v => {
+  let d=(v||'').replace(/\D/g,'');
+  if(d.startsWith('002')) d=d.slice(2);
+  if(d.startsWith('20')) d='0'+d.slice(2);
+  return d;
+};
+
+$('send').onclick = async () => {
+  const name = $('name').value.trim();
+  const phone = normPhone($('phone').value);
+  const okN = name.length>=2, okP = /^01[0125]\d{8}$/.test(phone);
+  $('errName').classList.toggle('on', !okN);
+  $('errPhone').classList.toggle('on', !okP);
+  $('errSlot').classList.toggle('on', !(day && time));
+  if(!okN || !okP || !day || !time) return;
+  $('errSend').classList.remove('on');
+  $('send').disabled = true; $('send').textContent='بنبعت…';
+  const code = newCode();
+  const booking = {
+    code, name, phone, status:'pending',
+    specialty: $('sp').value, doctor: $('doc').value, day, time,
+    note: $('note').value.trim(), createdAt: serverTimestamp()
+  };
+  try {
+    const ref = await addDoc(collection(db,'bookings'), booking);
+    try { await setDoc(doc(db,'lookups', phone + '_' + code), {phone, code, kind:'booking', refId: ref.id, createdAt: serverTimestamp()}); } catch(e){}
+    try {
+      const kept = JSON.parse(localStorage.getItem('myOrders')||'[]');
+      kept.unshift({kind:'booking', id: ref.id, code, at: Date.now()});
+      localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
+    } catch(e){}
+    $('codeOut').textContent = code;
+    $('doneMeta').textContent = `${$('doc').value} — ${day} ${time}`;
+    $('view').style.display='none';
+    $('doneView').classList.add('on');
+    window.scrollTo(0,0);
+  } catch(e) {
+    $('send').disabled=false; $('send').textContent='تأكيد الحجز';
+    $('errSend').textContent='الحجز ما اتبعتش. جرّب تاني بعد شوية.';
+    $('errSend').classList.add('on');
+    console.error(e);
+  }
+};
+</script>
+</body>
+</html>

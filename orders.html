@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلباتي وحجوزاتي — صيدلية وعيادات د. محمد مرسي</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.strip{background:var(--accent-soft);color:var(--accent-tint);font-size:12px;text-align:center;padding:7px 10px;border-bottom:1px solid var(--strip-line)}
+.strip b{color:var(--accent)}
+header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.brand .mk{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
+.brand .mk span{color:var(--accent);font-weight:800}
+.back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+main{padding:20px 0 60px}
+h1{font-size:23px;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px}
+.ohead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ohead b{font-size:14.5px}
+.st{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.st.new,.st.pending{color:var(--st-wait);border-color:var(--rx-line);background:var(--rx-bg)}
+.st.confirmed{color:var(--st-ok);border-color:var(--accent-line-3);background:var(--accent-soft)}
+.st.preparing{color:var(--st-prep);border-color:var(--line)}
+.st.cancelled,.st.rejected{color:var(--st-cancel);border-color:var(--line)}
+.meta{color:var(--mut);font-size:12px;margin:0}
+.code{font-weight:800;letter-spacing:2px;color:var(--accent);direction:ltr}
+.items{font-size:13px;color:var(--txt-2);margin:6px 0 0}
+.tot{font-weight:800;color:var(--txt-3);margin-top:6px}
+.empty{color:var(--mut);font-size:13.5px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
+input{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
+input:focus{border-color:var(--accent-line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.send{width:100%;min-height:50px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;margin-top:14px}
+.err{color:var(--st-cancel);font-size:12.5px;margin:6px 0 0;display:none}
+.err.on{display:block}
+.fine{color:var(--mut-2);font-size:11.5px;text-align:center;margin-top:14px}
+@media(max-width:860px){h1{font-size:20px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip"><b>تجريبي</b></div>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="rose.html"><span class="mk"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
+  <a class="back" href="rose.html">رجوع</a>
+</div></header>
+
+<main class="wrap">
+  <h1>طلباتي وحجوزاتي</h1>
+  <p class="sub">كل طلب أو حجز بيكوّن كود. الكود هو اللي بيفتح تفاصيله، ومن غيره محدش يقدر يشوف طلباتك.</p>
+
+  <section class="card">
+    <h2>افتح طلب أو حجز بكود</h2>
+    <div class="two">
+      <div><label for="phone">رقم الموبايل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"></div>
+      <div><label for="code">الكود</label><input id="code" type="text" maxlength="6" placeholder="AB12CD" style="direction:ltr;text-transform:uppercase"></div>
+    </div>
+    <button class="send" id="look">افتح</button>
+    <p class="err" id="err">الكود أو الرقم مش مطابقين لأي طلب. راجعهم وجرب تاني.</p>
+  </section>
+
+  <h2 style="font-size:16px;margin:18px 0 10px">على الجهاز ده</h2>
+  <div id="list"><div class="empty">لسه مفيش طلبات على الجهاز ده.</div></div>
+  <p class="fine">نسخة تجريبية: البيانات دي بتوصل للصيدلية للتجربة، ومفيش أي مبالغ بتتحصّل.</p>
+</main>
+
+<script type="module">
+import { db, doc, getDoc } from './app-live.js';
+const $ = id => document.getElementById(id);
+const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
+const normPhone = v => { let d=(v||'').replace(/\D/g,''); if(d.startsWith('002'))d=d.slice(2); if(d.startsWith('20'))d='0'+d.slice(2); return d; };
+const LABEL = {new:'تم الإرسال', pending:'بانتظار التأكيد', confirmed:'تم التأكيد', preparing:'قيد التجهيز', delivered:'تم التسليم', cancelled:'ملغي', rejected:'مرفوض', done:'تم'};
+
+function card(kind, id, d, code){
+  const st = d.status || 'new';
+  const items = (d.items||[]).map(i=>`${i.name} × ${i.qty||1}`).join(' · ');
+  const when = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}) : '';
+  if (kind === 'booking') {
+    return `<div class="card">
+      <div class="ohead"><b>حجز عيادة</b><span class="st ${st}">${LABEL[st]||st}</span><span class="code" style="margin-inline-start:auto">${code||d.code||''}</span></div>
+      <p class="meta">${d.doctor||''} — ${d.specialty||''}</p>
+      <p class="meta">${d.day||''} ${d.time||''}</p>
+      ${when?`<p class="meta">اتعمل: ${when}</p>`:''}
+    </div>`;
+  }
+  return `<div class="card">
+    <div class="ohead"><b>طلب صيدلية</b><span class="st ${st}">${LABEL[st]||st}</span><span class="code" style="margin-inline-start:auto">${code||d.code||''}</span></div>
+    <p class="items">${items}</p>
+    <div class="tot">${money(d.total)}</div>
+    <p class="meta">${d.mode==='delivery'?'توصيل':'استلام من الصيدلية'} · ${d.payment==='transfer'?'تحويل':'كاش عند الاستلام'}</p>
+    ${when?`<p class="meta">اتعمل: ${when}</p>`:''}
+  </div>`;
+}
+
+async function load(kind, id, code){
+  try {
+    const snap = await getDoc(doc(db, kind==='booking'?'bookings':'orders', id));
+    if (!snap.exists()) return '';
+    return card(kind, id, snap.data(), code);
+  } catch(e){ return ''; }
+}
+
+async function render(){
+  let kept = [];
+  try { kept = JSON.parse(localStorage.getItem('myOrders')||'[]'); } catch(e){}
+  if (!kept.length) return;
+  const parts = await Promise.all(kept.slice(0,10).map(k=>load(k.kind||'order', k.id, k.code)));
+  const html = parts.filter(Boolean).join('');
+  $('list').innerHTML = html || '<div class="empty">مش قادرين نجيب الطلبات دلوقتي.</div>';
+}
+
+$('look').onclick = async () => {
+  const phone = normPhone($('phone').value), code = ($('code').value||'').trim().toUpperCase();
+  if (!/^01[0125]\d{8}$/.test(phone) || code.length !== 6) { $('err').classList.add('on'); return; }
+  $('err').classList.remove('on');
+  $('look').disabled = true; $('look').textContent = 'بنفتح…';
+  try {
+    const snap = await getDoc(doc(db,'lookups', phone + '_' + code));
+    if (!snap.exists()) { $('err').classList.add('on'); return; }
+    const l = snap.data();
+    const kind = l.kind === 'booking' ? 'booking' : 'order';
+    const html = await load(kind, l.refId || l.orderId, code);
+    if (!html) { $('err').classList.add('on'); return; }
+    try {
+      const kept = JSON.parse(localStorage.getItem('myOrders')||'[]');
+      if (!kept.some(k=>k.id===(l.refId||l.orderId))) {
+        kept.unshift({kind, id: l.refId||l.orderId, code, at: Date.now()});
+        localStorage.setItem('myOrders', JSON.stringify(kept.slice(0,20)));
+      }
+    } catch(e){}
+    $('list').innerHTML = html + $('list').innerHTML.replace('<div class="empty">لسه مفيش طلبات على الجهاز ده.</div>','');
+    window.scrollTo({top: 300, behavior:'smooth'});
+  } catch(e) {
+    $('err').classList.add('on');
+  } finally {
+    $('look').disabled = false; $('look').textContent = 'افتح';
+  }
+};
+render();
+</script>
+</body>
+</html>
