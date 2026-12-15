@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إتمام الطلب — صيدلية وعيادات د. محمد مرسي</title>
 <link rel="stylesheet" href="theme.css">
@@ -22,7 +25,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 header.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hdr-in{display:flex;align-items:center;gap:12px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
-.brand .mk{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
+.brand .mk{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));display:grid;place-items:center;border:1px solid var(--mark-line)}
 .brand .mk span{color:var(--accent);font-weight:800}
 .back{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
 main{padding:20px 0 60px}
@@ -72,6 +75,8 @@ textarea{min-height:76px;padding:10px 12px}
   .brand .mk{width:32px;height:32px}
   .seg button{flex:1 1 100%}
 }
+.brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:11px}
+.brand .mk.haslogo span{display:none}
 </style>
 </head>
 <body>
@@ -79,7 +84,7 @@ textarea{min-height:76px;padding:10px 12px}
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="rose.html"><span class="mk"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
+    <a class="brand" href="rose.html"><span class="mk"><img src="assets/logo.png" alt="" onerror="this.remove()" onload="this.parentNode.classList.add('haslogo')"><span>M</span></span><span>صيدلية وعيادات د. محمد مرسي</span></a>
     <a class="back" id="backLink" href="rose.html">رجوع</a>
   </div>
 </header>
