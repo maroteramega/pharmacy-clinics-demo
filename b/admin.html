@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · لوحة التحكم — صيدلية وعيادات د. محمد مرسي</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font:inherit;outline:none}
+textarea{min-height:80px;padding:10px 12px}
+input:focus,select:focus{border-color:var(--accent-line)}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+aside{background:var(--surf);border-inline-end:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:18px}
+.logo .mk{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--mark-1),var(--mark-2));border:1px solid var(--mark-line);display:grid;place-items:center;color:var(--accent)}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--txt-2);font-size:14px;margin-bottom:4px}
+nav a:hover{background:var(--surf2)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:700;border:1px solid var(--accent-line-3)}
+.side-foot{position:absolute;bottom:14px;inset-inline:12px;font-size:11.5px;color:var(--mut-2)}
+main{padding:18px 20px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top h1{font-size:20px;margin:0;font-weight:800}
+.top .who{margin-inline-start:auto;font-size:12.5px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .k{font-size:12px;color:var(--mut)}
+.stat .v{font-size:23px;font-weight:800;margin-top:2px}
+.stat .v.ac{color:var(--accent)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
+.panel h2{font-size:15px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:start;color:var(--mut);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.chip.new,.chip.pending{color:var(--st-wait);border-color:var(--rx-line);background:var(--rx-bg)}
+.chip.confirmed{color:var(--st-ok);border-color:var(--accent-line-3);background:var(--accent-soft)}
+.chip.preparing{color:var(--st-prep)}
+.chip.cancelled,.chip.rejected{color:var(--st-cancel)}
+.btn{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);font-size:12.5px;font-weight:700}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.dan{color:var(--st-cancel)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surf2),var(--line),var(--surf2));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.empty{color:var(--mut);font-size:13px;padding:18px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:80;padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 12px;font-size:16px}
+.toasts{position:fixed;inset-inline-end:16px;bottom:16px;display:grid;gap:8px;z-index:90}
+.toast{background:var(--surf2);border:1px solid var(--accent-line-3);color:var(--txt);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.err{border-color:var(--st-cancel)}
+#login{display:grid;place-items:center;min-height:100vh;padding:20px}
+#login .box{width:min(380px,100%);background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:22px}
+.hide{display:none!important}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-inline-end:0;border-bottom:1px solid var(--line)}
+  nav{display:flex;gap:6px;overflow:auto}
+  nav a{white-space:nowrap;margin:0}
+  .side-foot{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <div class="logo"><span class="mk">M</span><span>لوحة التحكم</span></div>
+    <label style="font-size:12.5px;color:var(--mut)">البريد</label>
+    <input id="email" type="text" placeholder="owner.live@demo.test" autocomplete="username">
+    <label style="font-size:12.5px;color:var(--mut);display:block;margin-top:10px">كلمة السر</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <button class="btn pri" id="loginBtn" style="width:100%;min-height:46px;margin-top:14px;font-size:14px">دخول</button>
+    <p id="loginErr" style="color:var(--st-cancel);font-size:12.5px;margin:8px 0 0;display:none"></p>
+    <p style="color:var(--mut-2);font-size:11.5px;margin-top:12px">نسخة تجريبية — حساب الصيدلية التجريبي.</p>
+  </div>
+</div>
+
+<div class="app hide" id="app">
+  <aside>
+    <div class="logo"><span class="mk">M</span><span>صيدلية د. محمد مرسي</span></div>
+    <nav id="nav">
+      <a href="#" data-tab="overview" class="on">نظرة عامة</a>
+      <a href="#" data-tab="orders">الطلبات</a>
+      <a href="#" data-tab="bookings">الحجوزات</a>
+      <a href="#" data-tab="products">المنتجات</a>
+      <a href="#" data-tab="threads">الرسائل</a>
+    </nav>
+    <div class="side-foot"><a href="index.html">← الموقع</a> · <a href="#" id="logout">خروج</a></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <h1 id="title">نظرة عامة</h1>
+      <span class="who" id="who"></span>
+    </div>
+
+    <section id="tab-overview">
+      <div class="cards">
+        <div class="stat"><div class="k">الطلبات</div><div class="v ac" id="sOrders">—</div></div>
+        <div class="stat"><div class="k">إجمالي المبيعات</div><div class="v" id="sSales">—</div></div>
+        <div class="stat"><div class="k">الحجوزات</div><div class="v" id="sBookings">—</div></div>
+        <div class="stat"><div class="k">المنتجات</div><div class="v" id="sProducts">—</div></div>
+      </div>
+      <div class="panel">
+        <h2>أحدث الطلبات</h2>
+        <div id="latest"><div class="skel"></div><div class="skel" style="margin-top:8px"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="hide">
+      <div class="panel"><h2>الطلبات</h2><div id="ordersBox"><div class="skel"></div></div></div>
+    </section>
+
+    <section id="tab-bookings" class="hide">
+      <div class="panel"><h2>الحجوزات</h2><div id="bookingsBox"><div class="skel"></div></div></div>
+    </section>
+
+    <section id="tab-products" class="hide">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">المنتجات</h2>
+          <button class="btn pri" id="addProduct">إضافة منتج</button>
+        </div>
+        <div id="productsBox"><div class="skel"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-threads" class="hide">
+      <div class="panel"><h2>الرسائل</h2><div id="threadsBox"><div class="skel"></div></div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mTitle">منتج</h3><div id="mBody"></div></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script type="module">
+import { auth, db, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+         doc, getDoc, getDocs, setDoc, addDoc, updateDoc, collection, query, orderBy, limit, serverTimestamp } from './app-live.js';
+
+const $ = id => document.getElementById(id);
+const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
+const when = ts => ts && ts.toDate ? ts.toDate().toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) : '';
+const LABEL = {new:'جديد', pending:'بانتظار التأكيد', confirmed:'مؤكد', preparing:'قيد التجهيز', delivered:'تم التسليم', cancelled:'ملغي', rejected:'مرفوض'};
+
+function toast(msg, err){
+  const t = document.createElement('div');
+  t.className = 'toast' + (err ? ' err' : '');
+  t.textContent = msg;
+  $('toasts').appendChild(t);
+  setTimeout(()=>t.remove(), 3200);
+}
+function modal(html, title){
+  $('mTitle').textContent = title || '';
+  $('mBody').innerHTML = html;
+  $('modal').classList.add('on');
+}
+$('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('on'); };
+
+/* ---------- auth ---------- */
+$('loginBtn').onclick = async () => {
+  $('loginErr').style.display = 'none';
+  $('loginBtn').textContent = 'بندخل…';
+  try {
+    await signInWithEmailAndPassword(auth, $('email').value.trim(), $('pass').value);
+  } catch(e) {
+    $('loginErr').textContent = 'البريد أو كلمة السر مش صح.';
+    $('loginErr').style.display = 'block';
+  } finally {
+    $('loginBtn').textContent = 'دخول';
+  }
+};
+$('logout').onclick = async e => { e.preventDefault(); await signOut(auth); };
+
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    $('login').classList.add('hide');
+    $('app').classList.remove('hide');
+    $('who').textContent = user.email || '';
+    loadAll();
+  } else {
+    $('login').classList.remove('hide');
+    $('app').classList.add('hide');
+  }
+});
+
+/* ---------- nav ---------- */
+const TITLES = {overview:'نظرة عامة', orders:'الطلبات', bookings:'الحجوزات', products:'المنتجات', threads:'الرسائل'};
+$('nav').onclick = e => {
+  const a = e.target.closest('a[data-tab]'); if (!a) return;
+  e.preventDefault();
+  const tab = a.dataset.tab;
+  [...$('nav').children].forEach(x=>x.classList.toggle('on', x===a));
+  ['overview','orders','bookings','products','threads'].forEach(t=>{
+    $('tab-'+t).classList.toggle('hide', t!==tab);
+  });
+  $('title').textContent = TITLES[tab] || '';
+};
+
+/* ---------- data ---------- */
+let ORDERS = [], BOOKINGS = [], PRODUCTS = [], THREADS = [];
+
+async function loadAll(){
+  await Promise.all([loadOrders(), loadBookings(), loadProducts(), loadThreads()]);
+  stats();
+}
+
+async function loadOrders(){
+  try {
+    const snap = await getDocs(query(collection(db,'orders'), orderBy('createdAt','desc'), limit(50)));
+    ORDERS = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  } catch(e) { ORDERS = []; toast('مش قادرين نجيب الطلبات', true); }
+  renderOrders();
+}
+async function loadBookings(){
+  try {
+    const snap = await getDocs(query(collection(db,'bookings'), orderBy('createdAt','desc'), limit(50)));
+    BOOKINGS = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  } catch(e) { BOOKINGS = []; }
+  renderBookings();
+}
+async function loadProducts(){
+  try {
+    const snap = await getDocs(collection(db,'products'));
+    PRODUCTS = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  } catch(e) { PRODUCTS = []; }
+  renderProducts();
+}
+async function loadThreads(){
+  try {
+    const snap = await getDocs(collection(db,'threads'));
+    THREADS = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  } catch(e) { THREADS = []; }
+  renderThreads();
+}
+
+function stats(){
+  $('sOrders').textContent = ORDERS.length;
+  $('sSales').textContent = money(ORDERS.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(Number(o.total)||0),0));
+  $('sBookings').textContent = BOOKINGS.length;
+  $('sProducts').textContent = PRODUCTS.length;
+  $('latest').innerHTML = ORDERS.slice(0,4).map(o=>`
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0">
+      <span>${o.name||''} · <span style="color:var(--mut)">${(o.items||[]).length} منتج</span></span>
+      <span class="chip ${o.status||'new'}">${LABEL[o.status]||o.status||''}</span>
+      <b style="color:var(--accent)">${money(o.total)}</b>
+    </div>`).join('') || '<div class="empty">مفيش طلبات لسه.</div>';
+}
+
+function renderOrders(){
+  if (!ORDERS.length) { $('ordersBox').innerHTML = '<div class="empty">مفيش طلبات.</div>'; return; }
+  $('ordersBox').innerHTML = `<table><thead><tr><th>العميل</th><th>الطلب</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
+    ${ORDERS.map(o=>`<tr>
+      <td>${o.name||''}<div style="color:var(--mut);font-size:11.5px">${o.phone||''} · ${when(o.createdAt)}</div>
+        ${o.rx?'<span class="chip pending">روشتة</span>':''}</td>
+      <td>${(o.items||[]).map(i=>`${i.name} × ${i.qty||1}`).join('<br>')}
+        ${o.mode==='delivery'?`<div style="color:var(--mut);font-size:11.5px">توصيل: ${o.address||''}</div>`:'<div style="color:var(--mut);font-size:11.5px">استلام</div>'}</td>
+      <td><b>${money(o.total)}</b><div style="color:var(--mut);font-size:11.5px">${o.payment==='transfer'?'تحويل':'كاش'}</div></td>
+      <td><span class="chip ${o.status||'new'}">${LABEL[o.status]||o.status||''}</span></td>
+      <td class="row">
+        <button class="btn" data-ost="confirmed" data-id="${o.id}">تأكيد</button>
+        <button class="btn" data-ost="preparing" data-id="${o.id}">تجهيز</button>
+        <button class="btn dan" data-ost="cancelled" data-id="${o.id}">إلغاء</button>
+      </td></tr>`).join('')}
+  </tbody></table>`;
+}
+$('ordersBox').onclick = async e => {
+  const b = e.target.closest('button[data-ost]'); if (!b) return;
+  b.disabled = true; b.textContent = '…';
+  try {
+    await updateDoc(doc(db,'orders',b.dataset.id), {status:b.dataset.ost});
+    toast('اتحدّثت حالة الطلب');
+    await loadOrders(); stats();
+  } catch(err) { toast('التحديث ما نجحش', true); b.disabled=false; b.textContent='تأكيد'; }
+};
+
+function renderBookings(){
+  if (!BOOKINGS.length) { $('bookingsBox').innerHTML = '<div class="empty">مفيش حجوزات.</div>'; return; }
+  $('bookingsBox').innerHTML = `<table><thead><tr><th>العميل</th><th>الطبيب</th><th>الموعد</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
+    ${BOOKINGS.map(b=>`<tr>
+      <td>${b.name||''}<div style="color:var(--mut);font-size:11.5px">${b.phone||''}</div></td>
+      <td>${b.doctor||''}<div style="color:var(--mut);font-size:11.5px">${b.specialty||''}</div></td>
+      <td>${b.day||''} ${b.time||''}</td>
+      <td><span class="chip ${b.status||'pending'}">${LABEL[b.status]||b.status||''}</span></td>
+      <td class="row">
+        <button class="btn" data-bst="confirmed" data-id="${b.id}">تأكيد</button>
+        <button class="btn dan" data-bst="cancelled" data-id="${b.id}">إلغاء</button>
+      </td></tr>`).join('')}
+  </tbody></table>`;
+}
+$('bookingsBox').onclick = async e => {
+  const b = e.target.closest('button[data-bst]'); if (!b) return;
+  b.disabled = true;
+  try {
+    await updateDoc(doc(db,'bookings',b.dataset.id), {status:b.dataset.bst});
+    toast('اتحدّث الحجز'); await loadBookings(); stats();
+  } catch(err) { toast('التحديث ما نجحش', true); b.disabled=false; }
+};
+
+function renderProducts(){
+  if (!PRODUCTS.length) { $('productsBox').innerHTML = '<div class="empty">مفيش منتجات.</div>'; return; }
+  $('productsBox').innerHTML = `<table><thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th></th></tr></thead><tbody>
+    ${PRODUCTS.map(p=>`<tr>
+      <td>${p.image?`<img src="${p.image}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-inline-end:8px">`:''}${p.name||''}</td>
+      <td>${p.cat||''}</td>
+      <td><b>${money(p.price)}</b></td>
+      <td>${p.stock===false?'<span class="chip cancelled">غير متوفر</span>':'<span class="chip confirmed">متوفر</span>'}</td>
+      <td><button class="btn" data-edit="${p.id}">تعديل</button></td>
+    </tr>`).join('')}
+  </tbody></table>`;
+}
+$('productsBox').onclick = e => {
+  const b = e.target.closest('button[data-edit]'); if (!b) return;
+  const p = PRODUCTS.find(x=>x.id===b.dataset.edit); if (!p) return;
+  modal(`
+    <label style="font-size:12.5px;color:var(--mut)">الاسم</label>
+    <input id="fName" value="${(p.name||'').replace(/"/g,'&quot;')}">
+    <label style="font-size:12.5px;color:var(--mut);display:block;margin-top:10px">القسم</label>
+    <input id="fCat" value="${p.cat||''}">
+    <label style="font-size:12.5px;color:var(--mut);display:block;margin-top:10px">السعر</label>
+    <input id="fPrice" type="number" value="${p.price||0}">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="fStock" style="width:auto;min-height:auto" ${p.stock===false?'':'checked'}> متوفر</label>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" id="fCancel">إلغاء</button>
+      <button class="btn pri" id="fSave">حفظ</button>
+    </div>`, 'تعديل منتج');
+  $('fCancel').onclick = () => $('modal').classList.remove('on');
+  $('fSave').onclick = async () => {
+    try {
+      await updateDoc(doc(db,'products',p.id), {
+        name: $('fName').value.trim(), cat: $('fCat').value.trim(),
+        price: Number($('fPrice').value)||0, stock: $('fStock').checked
+      });
+      $('modal').classList.remove('on');
+      toast('اتحفظ المنتج');
+      await loadProducts(); stats();
+    } catch(err){ toast('الحفظ ما نجحش', true); }
+  };
+};
+$('addProduct').onclick = () => {
+  modal(`
+    <label style="font-size:12.5px;color:var(--mut)">الاسم</label><input id="nName">
+    <label style="font-size:12.5px;color:var(--mut);display:block;margin-top:10px">الوصف</label><textarea id="nDesc"></textarea>
+    <label style="font-size:12.5px;color:var(--mut);display:block;margin-top:10px">القسم</label>
+    <select id="nCat"><option>أدوية</option><option>عناية بالشعر</option><option>عناية بالبشرة</option><option>مستحضرات تجميل</option><option>فيتامينات</option><option>الأم والطفل</option></select>
+    <label style="font-size:12.5px;color:var(--mut);display:block;margin-top:10px">السعر</label><input id="nPrice" type="number">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="nRx" style="width:auto;min-height:auto"> بيتصرف بروشتة</label>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" id="nCancel">إلغاء</button><button class="btn pri" id="nSave">إضافة</button>
+    </div>`, 'إضافة منتج');
+  $('nCancel').onclick = () => $('modal').classList.remove('on');
+  $('nSave').onclick = async () => {
+    try {
+      await addDoc(collection(db,'products'), {
+        name: $('nName').value.trim(), desc: $('nDesc').value.trim(), cat: $('nCat').value,
+        price: Number($('nPrice').value)||0, rx: $('nRx').checked, stock: true, createdAt: serverTimestamp()
+      });
+      $('modal').classList.remove('on');
+      toast('اتضاف المنتج');
+      await loadProducts(); stats();
+    } catch(err){ toast('الإضافة ما نجحتش', true); }
+  };
+};
+
+function renderThreads(){
+  if (!THREADS.length) { $('threadsBox').innerHTML = '<div class="empty">مفيش محادثات لسه.</div>'; return; }
+  $('threadsBox').innerHTML = THREADS.map(t=>`
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:10px 0">
+      <div><b>${t.subject||t.userName||'محادثة'}</b>
+        <div style="color:var(--mut);font-size:11.5px">${t.phone||t.userName||''} · ${when(t.lastAt)}</div></div>
+      <button class="btn" data-th="${t.id}">فتح</button>
+    </div>`).join('');
+}
+$('threadsBox').onclick = async e => {
+  const b = e.target.closest('button[data-th]'); if (!b) return;
+  const id = b.dataset.th;
+  const snap = await getDocs(collection(db,'threads',id,'messages'));
+  const msgs = snap.docs.map(d=>d.data()).sort((a,c)=>{
+    const ta=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate().getTime():0;
+    const tc=c.createdAt&&c.createdAt.toDate?c.createdAt.toDate().getTime():0;
+    return ta-tc;
+  });
+  modal(`<div style="max-height:40vh;overflow:auto;margin-bottom:12px">
+      ${msgs.map(m=>`<div style="border-top:1px solid var(--line);padding:8px 0;font-size:13px">
+        <div style="color:var(--mut);font-size:11px">${m.from==='owner'?'الصيدلية':'العميل'}</div>${(m.text||'').replace(/</g,'&lt;')}</div>`).join('') || '<div class="empty">مفيش رسائل.</div>'}
+    </div>
+    <textarea id="reply" placeholder="اكتب رد…"></textarea>
+    <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn pri" id="sendReply">إرسال</button></div>`, 'محادثة');
+  $('sendReply').onclick = async () => {
+    const text = $('reply').value.trim(); if (!text) return;
+    try {
+      await addDoc(collection(db,'threads',id,'messages'), {text, from:'owner', createdAt: serverTimestamp()});
+      toast('اتبعتت الرسالة');
+      $('modal').classList.remove('on');
+    } catch(err){ toast('الإرسال ما نجحش', true); }
+  };
+};
+</script>
+</body>
+</html>
