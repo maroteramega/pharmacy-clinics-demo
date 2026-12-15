@@ -301,6 +301,18 @@ function tile(p){
   return `<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic}</svg></div>`;
 }
 
+/* «اشتري الآن»: add the item, then let the link go to checkout. */
+window.buyNow = function(el){
+  try {
+    if (!window.CART) return true;
+    var id = el.getAttribute('data-buynow'), cart = window.CART.read(), hit = null;
+    for (var i=0;i<cart.length;i++){ if (cart[i].id===id){ hit=cart[i]; break; } }
+    if (hit) { hit.qty = (hit.qty||1)+1; }
+    else { cart.push({ id:id, name: el.getAttribute('data-name')||'', price: Number(el.getAttribute('data-price'))||0, rx: el.getAttribute('data-rx')==='1', qty:1 }); }
+    window.CART.write(cart);
+  } catch(e){}
+  return true;
+};
 const money = n => Number(n||0).toLocaleString('en-US') + ' ج.م';
 const el = id => document.getElementById(id);
 
