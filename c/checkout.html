@@ -220,7 +220,7 @@ let ITEMS = [];          // {id,name,price,rx,qty}
 let mode = 'delivery', pay = 'cash';
 let receiptB64 = '', receiptKB = 0, rxB64 = '', rxKB = 0;
 let receiptFile = null, receiptUrl = '';
-const CLOUD = { cloud:'e9ea8ef296206a4cbe283280f53135', preset:'pharmacy-receipts', folder:'pharmacy-receipts' };
+const CLOUD = { cloud:'vkdrxjy', preset:'pharmacy-receipts', folder:'pharmacy-receipts' };
 
 function cart(){ try { return JSON.parse(localStorage.getItem('cart')||'[]'); } catch(e){ return []; } }
 function saveCart(c){ try { localStorage.setItem('cart', JSON.stringify(c)); } catch(e){} }
