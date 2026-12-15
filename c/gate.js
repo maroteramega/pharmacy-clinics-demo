@@ -17,5 +17,5 @@
 document.addEventListener('click', function(e){
   var b = e.target.closest('[data-buy]');
   if (!b) return;
-  setTimeout(function(){ location.href = 'checkout.html'; }, 120);
-});
+  setTimeout(function(){ location.href = 'checkout.html'; }, 150);
+}, true);
