@@ -156,8 +156,8 @@ function wireForms(){
 function boot(){
   headerButton();
   wireForms();
-  if (!valid(read()) && !sessionStorage.getItem('pfAsked')) {
-    sessionStorage.setItem('pfAsked', '1');
+  if (!valid(read()) && !localStorage.getItem('pfSeen')) {
+    localStorage.setItem('pfSeen', '1');
     setTimeout(() => open(false), 600);
   }
 }
