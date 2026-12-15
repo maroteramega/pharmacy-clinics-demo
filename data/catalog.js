@@ -20,7 +20,7 @@ window.SITE_DATA={
    "price": 48,
    "rx": true,
    "stock": true,
-   "image": null
+   "image": "assets/products/p02.webp"
   },
   {
    "id": "p15",
@@ -30,7 +30,7 @@ window.SITE_DATA={
    "price": 62,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p15.webp"
   },
   {
    "id": "p03",
@@ -50,7 +50,7 @@ window.SITE_DATA={
    "price": 75,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p04.webp"
   },
   {
    "id": "p21",
@@ -80,7 +80,7 @@ window.SITE_DATA={
    "price": 90,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p23.webp"
   },
   {
    "id": "p24",
@@ -100,7 +100,7 @@ window.SITE_DATA={
    "price": 145,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p05.webp"
   },
   {
    "id": "p26",
@@ -110,7 +110,7 @@ window.SITE_DATA={
    "price": 135,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p26.webp"
   },
   {
    "id": "p27",
@@ -120,7 +120,7 @@ window.SITE_DATA={
    "price": 210,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p27.webp"
   },
   {
    "id": "p07",
@@ -130,7 +130,7 @@ window.SITE_DATA={
    "price": 185,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p07.webp"
   },
   {
    "id": "p08",
@@ -140,7 +140,7 @@ window.SITE_DATA={
    "price": 260,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p08.webp"
   },
   {
    "id": "p17",
@@ -150,7 +150,7 @@ window.SITE_DATA={
    "price": 95,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p17.webp"
   },
   {
    "id": "p29",
@@ -160,7 +160,7 @@ window.SITE_DATA={
    "price": 130,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p29.webp"
   },
   {
    "id": "p34",
@@ -200,7 +200,7 @@ window.SITE_DATA={
    "price": 420,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p30.webp"
   },
   {
    "id": "p31",
@@ -210,7 +210,7 @@ window.SITE_DATA={
    "price": 85,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p31.webp"
   },
   {
    "id": "p11",
@@ -230,7 +230,7 @@ window.SITE_DATA={
    "price": 95,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p12.webp"
   },
   {
    "id": "p20",
@@ -240,7 +240,7 @@ window.SITE_DATA={
    "price": 120,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p20.webp"
   },
   {
    "id": "p32",
@@ -250,7 +250,7 @@ window.SITE_DATA={
    "price": 180,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p32.webp"
   },
   {
    "id": "p33",
@@ -260,7 +260,7 @@ window.SITE_DATA={
    "price": 65,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p33.webp"
   },
   {
    "id": "p13",
@@ -270,7 +270,7 @@ window.SITE_DATA={
    "price": 45,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p13.webp"
   },
   {
    "id": "p14",
@@ -280,7 +280,7 @@ window.SITE_DATA={
    "price": 70,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p14.webp"
   },
   {
    "id": "p18",
@@ -290,7 +290,7 @@ window.SITE_DATA={
    "price": 55,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p18.webp"
   },
   {
    "id": "p19",
@@ -300,7 +300,7 @@ window.SITE_DATA={
    "price": 35,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p19.webp"
   },
   {
    "id": "p28",
@@ -310,7 +310,7 @@ window.SITE_DATA={
    "price": 155,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p28.webp"
   },
   {
    "id": "p16",
@@ -320,7 +320,7 @@ window.SITE_DATA={
    "price": 190,
    "rx": false,
    "stock": true,
-   "image": null
+   "image": "assets/products/p16.webp"
   }
  ],
  "doctors": [
