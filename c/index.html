@@ -143,6 +143,13 @@ footer p,footer a{font-size:13px;color:var(--mut);margin:4px 0}
 .brand .mk{width:48px;height:48px;border-radius:14px;background:#f4f0ea;display:grid;place-items:center;border:1px solid rgba(0,0,0,.10);box-shadow:0 1px 2px rgba(0,0,0,.35);padding:4px;overflow:hidden;flex:0 0 auto}
 .brand .mk img{width:100%;height:100%;object-fit:contain;border-radius:9px}
 .brand .mk.haslogo span{display:none}
+
+@media(max-width:860px){
+  .card .row{flex-wrap:wrap;gap:6px}
+  .card .row .price{flex:1 0 100%;margin:0 0 2px;font-size:14px}
+  .card .order.buy{flex:1 1 0;min-width:0;font-size:12.5px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .order.cartico{flex:0 0 38px;width:38px;min-width:38px}
+}
 </style>
 </head>
 <body>
