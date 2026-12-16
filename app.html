@@ -81,7 +81,7 @@ button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 <script type="module">
 import { auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged,
   doc, getDoc, setDoc, addDoc, getDocs, collection, query, where, orderBy, serverTimestamp, el, money, timeAr,
-  storage, storageRef, uploadBytes, getDownloadURL } from './app-live.js';
+  } from './app-live.js';
 
 const setMsg=(id,t)=>{ const n=el(id); if(n) n.textContent=t; };
 function show(on){ ['shopBox','orderBox','bookBox','inboxBox'].forEach(id=>el(id).classList.toggle('hide', !on)); }
@@ -95,6 +95,40 @@ el('signinBtn').onclick = async () => {
   catch(e){ setMsg('authMsg', e.code); }
 };
 el('logoutBtn').onclick = () => signOut(auth);
+
+
+function shrinkReceipt(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      let side = 1400, q = 0.72;
+      const draw = () => {
+        const sc = Math.min(1, side / Math.max(img.width, img.height));
+        cv.width = Math.max(1, Math.round(img.width * sc));
+        cv.height = Math.max(1, Math.round(img.height * sc));
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        return cv.toDataURL('image/jpeg', q);
+      };
+      let url = draw();
+      while (url.length * 0.75 > 240 * 1024 && q > 0.4) { q -= 0.08; url = cv.toDataURL('image/jpeg', q); }
+      while (url.length * 0.75 > 240 * 1024 && side > 700) { side = Math.round(side * 0.8); url = draw(); }
+      resolve({ dataUrl: url, kb: Math.round(url.length * 0.75 / 1024) });
+    };
+    img.onerror = () => reject(new Error('image read failed'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'vcCopy2') {
+    const b = e.target;
+    const done = () => { b.textContent = 'تم النسخ'; setTimeout(() => { b.textContent = 'انسخ الرقم'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText('01143198563').then(done).catch(done); else done();
+  }
+});
 
 let products = [];
 async function loadProducts(){
@@ -131,25 +165,17 @@ el('placeOrder').onclick = async () => {
       const file = el('receiptFile').files[0];
       if (!file) { setMsg('orderMsg','ارفع صورة أو PDF للإيصال الأول'); return; }
       setMsg('orderMsg','جاري رفع الإيصال…');
-      const orderRef = doc(collection(db,'orders'));
-      const path = 'receipts/' + u.uid + '/' + orderRef.id + '/' + file.name;
-      const snap = await uploadBytes(storageRef(storage, path), file, { contentType: file.type });
-      const url = await getDownloadURL(snap.ref);
-      await setDoc(orderRef, {
+      const shrunk = await shrinkReceipt(file);
+      const recRef = await addDoc(collection(db,'receipts'), {
+        dataUrl: shrunk.dataUrl, kb: shrunk.kb, code: '', userId: u.uid, createdAt: serverTimestamp()
+      });
+      await addDoc(collection(db,'orders'), {
         userId: u.uid, userName: u.email, items:[{productId:p.id,name:p.name,qty,price:p.price}],
         total: (p.price||0)*qty, mode: el('orderMode').value, address: el('orderAddr').value,
-        payment:'transfer', status:'awaiting_transfer',
-        receiptPath: path, receiptUrl: url, receiptName: file.name, receiptType: file.type,
+        payment:'transfer', status:'new',
+        receiptId: recRef.id, receiptKB: shrunk.kb, receiptName: file.name, receiptType: file.type,
         createdAt: serverTimestamp()
       });
-      document.addEventListener('click',e=>{
-  if(e.target && e.target.id==='vcCopy2'){
-    const b=e.target;
-    (navigator.clipboard?navigator.clipboard.writeText('01143198563'):Promise.reject()).catch(()=>{}).then(()=>{
-      b.textContent='تم النسخ'; setTimeout(()=>{b.textContent='انسخ الرقم'},1600);
-    });
-  }
-});
 setMsg('orderMsg','تم تسجيل الطلب مع الإيصال — بانتظار تأكيد التحويل من الصيدلية. الإيصال لوحده مش إثبات إن الفلوس وصلت.');
     } else {
       await addDoc(collection(db,'orders'), {

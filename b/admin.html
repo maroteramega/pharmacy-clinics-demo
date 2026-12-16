@@ -273,19 +273,33 @@ function renderOrders(){
   if (!ORDERS.length) { $('ordersBox').innerHTML = '<div class="empty">مفيش طلبات.</div>'; return; }
   $('ordersBox').innerHTML = `<table><thead><tr><th>العميل</th><th>الطلب</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
     ${ORDERS.map(o=>`<tr>
-      <td>${o.name||''}<div style="color:var(--mut);font-size:11.5px">${o.phone||''} · ${when(o.createdAt)}</div>
+      <td>${o.name||o.userName||''}<div style="color:var(--mut);font-size:11.5px">${o.phone||''}${o.phone?' · ':''}${when(o.createdAt)}</div>
         ${o.rx?'<span class="chip pending">روشتة</span>':''}</td>
       <td>${(o.items||[]).map(i=>`${i.name} × ${i.qty||1}`).join('<br>')}
         ${o.mode==='delivery'?`<div style="color:var(--mut);font-size:11.5px">توصيل: ${o.address||''}</div>`:'<div style="color:var(--mut);font-size:11.5px">استلام</div>'}</td>
-      <td><b>${money(o.total)}</b><div style="color:var(--mut);font-size:11.5px">${o.payment==='transfer'?'تحويل':'كاش'}</div></td>
+      <td><b>${money(o.total)}</b><div style="color:var(--mut);font-size:11.5px">${o.payment==='transfer'?'تحويل':'كاش'}</div>
+        ${o.receiptId?`<img class="rec-thumb" data-rec="${o.receiptId}" alt="إيصال" width="46" height="46" style="width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--line);margin-top:6px;cursor:zoom-in;display:block">`:''}</td>
       <td><span class="chip ${o.status||'new'}">${LABEL[o.status]||o.status||''}</span></td>
       <td class="row">
         <button class="btn pri" data-ost="done" data-id="${o.id}">تم</button>
         <button class="btn" data-ost="new" data-id="${o.id}">رجوع لجديد</button>
       </td></tr>`).join('')}
   </tbody></table>`;
+  document.querySelectorAll('#ordersBox img.rec-thumb').forEach(async img => {
+    try {
+      const snap = await getDoc(doc(db,'receipts',img.dataset.rec));
+      if (snap.exists() && snap.data().dataUrl) img.src = snap.data().dataUrl;
+      else img.style.display = 'none';
+    } catch(e) { img.style.display = 'none'; }
+  });
 }
 $('ordersBox').onclick = async e => {
+  const thumb = e.target.closest('img.rec-thumb');
+  if (thumb && thumb.src) {
+    const w = window.open('', '_blank');
+    if (w) { w.document.write('<title>إيصال التحويل</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="' + thumb.src + '" style="max-width:100%;max-height:100vh"></body>'); }
+    return;
+  }
   const b = e.target.closest('button[data-ost]'); if (!b) return;
   b.disabled = true; b.textContent = '…';
   try {
