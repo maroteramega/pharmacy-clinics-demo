@@ -25,11 +25,12 @@ button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 <span style="margin-inline-start:auto" id="whoami" class="empty"></span>
 <button class="ghost" id="logoutBtn" style="display:none">خروج</button></header>
 <main>
-  <section id="authBox">
-    <h2>دخول العميل</h2>
-    <label>الإيميل</label><input id="email" value="customer1@demo.test">
-    <label>كلمة السر</label><input id="pass" type="password" value="demo1234">
-    <div class="row" style="margin-top:12px"><button id="signupBtn">حساب جديد</button><button class="ghost" id="signinBtn">دخول</button></div>
+  <section id="authBox" class="hide">
+    <h2>حساب العميل</h2>
+    <p class="empty" style="margin:0 0 6px">الحساب مطلوب بس عند تأكيد الطلب. تقدر تتفرج وتجهز طلبك الأول.</p>
+    <label>الإيميل</label><input id="email" placeholder="name@example.com">
+    <label>كلمة السر (8 حروف على الأقل)</label><input id="pass" type="password" placeholder="********">
+    <div class="row" style="margin-top:12px"><button id="signupBtn">حساب جديد</button><button class="ghost" id="signinBtn">دخول</button><button class="ghost" id="authLater">بعدين</button></div>
     <p class="empty" id="authMsg" style="margin-top:10px"></p>
   </section>
 
@@ -95,6 +96,14 @@ el('signinBtn').onclick = async () => {
   catch(e){ setMsg('authMsg', e.code); }
 };
 el('logoutBtn').onclick = () => signOut(auth);
+let pendingConfirm = false;
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'authLater') {
+    pendingConfirm = false;
+    el('authBox').classList.add('hide');
+    setMsg('orderMsg','طلبك محفوظ زي ما هو. لما تضغط تأكيد الطلب تاني هنطلب منك الحساب.');
+  }
+});
 
 
 function shrinkReceipt(file){
@@ -142,8 +151,9 @@ async function loadProducts(){
 }
 
 onAuthStateChanged(auth, async (user) => {
-  if(!user){ show(false); el('authBox').classList.remove('hide'); el('logoutBtn').style.display='none'; el('whoami').textContent=''; return; }
+  if(!user){ show(true); el('logoutBtn').style.display='none'; el('whoami').textContent=''; if(!products.length) await loadProducts(); return; }
   el('authBox').classList.add('hide'); el('logoutBtn').style.display='inline-block';
+  if (pendingConfirm) { pendingConfirm = false; setTimeout(()=>el('placeOrder').click(), 300); }
   el('whoami').textContent = user.email;
   await setDoc(doc(db,'users/'+user.uid), { email:user.email, name:user.email.split('@')[0] }, { merge:true });
   show(true);
@@ -156,7 +166,15 @@ el('orderPay').onchange = () => {
 };
 
 el('placeOrder').onclick = async () => {
-  const u = auth.currentUser; if(!u) return;
+  const u = auth.currentUser;
+  if (!u) {
+    pendingConfirm = true;
+    el('authBox').classList.remove('hide');
+    el('authBox').scrollIntoView({ block:'center' });
+    setMsg('orderMsg','عشان تأكد الطلب، اعمل حساب جديد أو ادخل — وطلبك زي ما هو مستني.');
+    el('authMsg').textContent = '';
+    return;
+  }
   const p = products.find(x=>x.id===el('orderProduct').value) || {};
   const qty = Number(el('orderQty').value||1);
   const pay = el('orderPay').value;
