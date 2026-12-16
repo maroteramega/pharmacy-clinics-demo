@@ -48,6 +48,15 @@ button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
       <option value="transfer">تحويل بنكي (مع رفع إيصال)</option>
     </select>
     <div id="transferBox" class="hide" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--panel2)">
+      <div style="border:1px solid #1E3A28;background:#0F1A14;border-radius:14px;padding:12px;text-align:center;margin-bottom:10px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:9px">
+          <img src="assets/vodafone-cash.png" alt="Vodafone Cash" width="34" height="34" style="width:34px;height:34px;flex:0 0 34px;display:block;border-radius:9px;object-fit:contain;background:#E60000">
+          <span style="font-weight:800;color:#EAF3EE;font-size:14.5px">فودافون كاش</span>
+        </div>
+        <div style="font-size:24px;font-weight:800;letter-spacing:1.5px;color:var(--green);direction:ltr;margin:6px 0 8px">01143198563</div>
+        <button id="vcCopy2" style="min-height:40px;padding:0 16px;border-radius:11px;border:1px solid #1E3A28;background:#102A1B;color:#85DFA6;font-weight:700;font-size:13.5px">انسخ الرقم</button>
+        <p style="margin:8px 0 0;font-size:12px;color:#9AA5A0;line-height:1.5">حوّل مبلغ الطلب على الرقم ده، وبعدها ارفع صورة التحويل تحت.</p>
+      </div>
       <div class="empty" style="margin-bottom:8px">بيانات تحويل تجريبية (نسخة اختبار — لا تُحوّل أي فلوس):<br>بنك تجريبي — حساب 0000 1111 2222 3333</div>
       <label>صورة أو PDF للإيصال</label><input id="receiptFile" type="file" accept="image/*,application/pdf">
       <p class="empty" style="margin:8px 0 0">الإيصال مش إثبات إن الفلوس وصلت. الطلب يفضل «بانتظار تأكيد التحويل» لحد ما الصيدلية تراجعه وتأكده.</p>
@@ -133,7 +142,15 @@ el('placeOrder').onclick = async () => {
         receiptPath: path, receiptUrl: url, receiptName: file.name, receiptType: file.type,
         createdAt: serverTimestamp()
       });
-      setMsg('orderMsg','تم تسجيل الطلب مع الإيصال — بانتظار تأكيد التحويل من الصيدلية. الإيصال لوحده مش إثبات إن الفلوس وصلت.');
+      document.addEventListener('click',e=>{
+  if(e.target && e.target.id==='vcCopy2'){
+    const b=e.target;
+    (navigator.clipboard?navigator.clipboard.writeText('01143198563'):Promise.reject()).catch(()=>{}).then(()=>{
+      b.textContent='تم النسخ'; setTimeout(()=>{b.textContent='انسخ الرقم'},1600);
+    });
+  }
+});
+setMsg('orderMsg','تم تسجيل الطلب مع الإيصال — بانتظار تأكيد التحويل من الصيدلية. الإيصال لوحده مش إثبات إن الفلوس وصلت.');
     } else {
       await addDoc(collection(db,'orders'), {
         userId: u.uid, userName: u.email, items:[{productId:p.id,name:p.name,qty,price:p.price}],
